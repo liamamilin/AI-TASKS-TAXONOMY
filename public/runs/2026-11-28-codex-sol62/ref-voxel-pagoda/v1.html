@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Garden of Five Roofs</title><style>
+*{box-sizing:border-box}body{margin:0;background:#112b35;color:#f7e7cc;font:15px system-ui;overflow:hidden}canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}header,footer{position:fixed;left:clamp(16px,4vw,58px);right:clamp(16px,4vw,58px);pointer-events:none}header{top:clamp(16px,4vw,55px)}footer{bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font:500 clamp(28px,6vw,66px)/.98 Georgia,serif;max-width:430px;margin:7px 0;text-shadow:0 2px 12px #0f2736}small{letter-spacing:.16em;color:#f8c7a1}.caption{background:#12323ad9;border:1px solid #597f77;border-radius:7px;padding:8px 12px}button{font:inherit;pointer-events:auto;color:#f6e4cd;background:#21434b;border:1px solid #77948b;border-radius:5px;padding:7px 11px;cursor:pointer}</style><canvas id="art" aria-label="A rotatable isometric voxel scene of a five-story pagoda, a garden pond and cherry blossoms"></canvas><header><small>SPRING EVENING · VOXEL STUDY</small><h1>The Garden of Five Roofs</h1></header><footer><span class="caption">Drag to orbit · Scroll to zoom</span><span><button id="turn">Rotate</button> <button id="home">Reset view</button></span></footer><script>
+const ctx=art.getContext('2d'),voxels=new Map(),petals=[],palette={earth:['#5b6854','#607659','#6b795b'],grass:['#799456','#83a659','#749650','#71a05d','#92a962'],bank:['#859569','#a1a176','#a8a784'],stone:['#b9ae8b','#c9b997','#aba480'],water:['#29798d','#2e8b9b','#32929f','#44a3a5','#3d98a1'],leaf:['#355f57','#3d795e','#55896a','#4b8c63','#64946a'],blossom:['#a84771','#c65784','#da749b','#ec95ae','#f2abb8','#ffccca'],wood:['#8b594c','#955644','#775043'],roof:['#2a6870','#357985','#42828a','#2a606d','#4b9290'],warm:['#923c40','#a34649','#b6554c','#c16852'],gold:['#e5b766','#eac679','#ffd887']};
+let seed=3743,yaw=.63,zoom=1,drag=null,rotating=false,w,h,dpr,renderNeeded=true;
+const rand=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
+const choose=arr=>arr[Math.floor(rand()*arr.length)];
+function put(x,y,z,kind){voxels.set(x+','+y+','+z,{x,y,z,col:kind[0]==='#'?kind:choose(palette[kind])})}
+function fill(x1,x2,y1,y2,z1,z2,kind){for(let y=y1;y<=y2;y++)for(let z=z1;z<=z2;z++)for(let x=x1;x<=x2;x++)put(x,y,z,kind)}
+function ellipse(x,z,cx,cz,sx,sz){return ((x-cx)/sx)**2+((z-cz)/sz)**2}
+const pond=(x,z)=>ellipse(x,z,9,8,12,8.4);
+for(let x=-24;x<=25;x++)for(let z=-21;z<=22;z++){
+ const edge=Math.abs(x)*.71+Math.abs(z)*.67;if(edge>28+3*Math.sin(x*.39)*Math.sin(z*.35))continue;
+ const p=pond(x,z);put(x,-2,z,'earth');if(p<1)put(x,-1,z,'water');else{put(x,-1,z,'earth');put(x,0,z,p<1.21?'bank':'grass')}
+ if(p<.92&&rand()<.047){put(x,-.33,z,'#649060');if(rand()<.24)put(x,.01,z,choose(['#f4c49c','#f4aeae','#ece0b3']))}
+}
+for(let i=-19;i<23;i++)for(let j=0;j<3;j++){const x=Math.round(1.6*Math.sin(i*.28))-10+j;put(x,0,i,'stone');if(i%4===0)put(x+3,0,i,'bank')}
+for(let x=-13;x<=2;x++)for(let z=0;z<=2;z++)put(x,0,z,'stone');
+// Low ceremonial terraces and the five independent roof decks.
+fill(-16,0,1,1,-11,3,'stone');fill(-15,-1,2,2,-10,2,'stone');fill(-14,-2,3,3,-9,1,'stone');
+const center=-8,cz=-4;let base=4;
+for(let story=0;story<5;story++){
+ const r=5-Math.floor(story*.7), top=base+3;
+ for(let x=-r;x<=r;x++)for(let z=-r;z<=r;z++)if(Math.abs(x)===r||Math.abs(z)===r){
+  for(let y=base;y<top;y++){const corner=Math.abs(x)===r&&Math.abs(z)===r,window=(Math.abs(x)===r?z:x)%3===0;
+   put(center+x,y,cz+z,corner?'wood':window&&y===base+1?'gold':y===base?'wood':'warm')}
+  put(center+x,top,cz+z,'warm');
+ }
+ for(let x=-r-1;x<=r+1;x++)for(let z=-r-1;z<=r+1;z++)if(Math.abs(x)===r+1||Math.abs(z)===r+1){
+  if((x+z)%2===0)put(center+x,base-1,cz+z,'wood');
+ }
+ for(let x=-r-2;x<=r+2;x++)for(let z=-r-2;z<=r+2;z++){
+  const edge=Math.max(Math.abs(x),Math.abs(z)),corner=Math.min(Math.abs(x),Math.abs(z))>=r+1;
+  const y=top+Math.min(3,Math.floor((r+2-edge)*.65))+(corner?1:0);
+  if(edge>=r-2){put(center+x,y,cz+z,edge===r+2&&corner?'gold':'roof');if(edge%2===0&&edge===r+2&&!corner)put(center+x,y-1,cz+z,'warm')}
+ }
+ put(center-r-1,base+1,cz+r+1,'gold');put(center+r+1,base+1,cz+r+1,'gold');base+=5;
+}
+for(let y=base-1;y<=base+5;y++){const r=y===base||y===base+2?1:0;fill(center-r,center+r,y,y,cz-r,cz+r,'gold')}
+// Stepped bridge, western arch and lamp posts.
+for(let x=-1;x<=17;x++){
+ const y=x<3||x>13?1:x<5||x>11?2:3;
+ for(let z=7;z<=10;z++)put(x,y,z,'stone');for(let z of [7,10]){put(x,y+1,z,'wood');if(x%3===0)put(x,y+2,z,'warm')}
+ if(x%5===0)for(let z of [7,10])for(let p=0;p<y;p++)put(x,p,z,'wood');
+}
+for(let x of [-22,-17]){fill(x,x,1,6,8,8,'warm');put(x,0,8,'stone')}
+fill(-23,-16,6,6,8,8,'wood');fill(-24,-15,7,7,8,8,'roof');
+for(const [x,z] of [[-20,-4],[-15,12],[-5,5],[3,14],[16,2],[18,14],[22,4]]){put(x,1,z,'stone');put(x,2,z,'wood');put(x,3,z,'gold');put(x,4,z,'roof')}
+function tree(x,z,h,kind){
+ for(let y=1;y<=h;y++)put(x,y,z,'wood');
+ const points=[[0,0,h],[3,0,h-1],[-2,2,h],[0,-3,h-1],[1,2,h+1]];
+ for(const [dx,dz,yy] of points){
+  for(let j=1;j<=3;j++)put(x+Math.round(dx*j/3),yy-2+Math.round(j/2),z+Math.round(dz*j/3),'wood');
+  const r=kind==='blossom'?3:2.6;
+  for(let i=-3;i<=3;i++)for(let j=-2;j<=3;j++)for(let k=-3;k<=3;k++)
+   if(i*i+j*j*1.4+k*k<r*r+rand()*4&&rand()>.19)put(x+dx+i,yy+j,z+dz+k,kind)
+ }
+}
+for(const [x,z,h,kind] of [[-18,13,9,'blossom'],[-20,-12,11,'blossom'],[13,-8,9,'blossom'],[21,12,8,'blossom'],[-2,17,7,'blossom'],[5,-15,8,'leaf'],[18,-12,10,'leaf'],[-2,-16,8,'leaf'],[-19,5,5,'leaf'],[-12,19,6,'leaf'],[21,-3,6,'leaf']])tree(x,z,h,kind);
+for(let i=0;i<120;i++){const x=Math.round(rand()*47-23),z=Math.round(rand()*40-19);if(pond(x,z)>1.06&&voxels.has(x+',0,'+z)&&!voxels.has(x+',1,'+z)&&rand()>.32)put(x,1,z,choose(['#8c9f62','#456b5e','#d4b579','#d989a1']))}
+for(let i=0;i<66;i++)petals.push({x:rand()*43-21,y:rand()*17+2,z:rand()*31-10,p:rand()*6,sz:rand()*.23+.08});
+const items=[...voxels.values()];let raster=document.createElement('canvas'),rc=raster.getContext('2d'),project,unit;
+function resize(){dpr=Math.min(devicePixelRatio,1.5);w=innerWidth;h=innerHeight;art.width=w*dpr;art.height=h*dpr;raster.width=art.width;raster.height=art.height;ctx.setTransform(dpr,0,0,dpr,0,0);rc.setTransform(dpr,0,0,dpr,0,0);renderNeeded=true}
+function poly(c,points,fill){c.fillStyle=fill;c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fill()}
+const tone=(hex,f)=>'rgb('+[1,3,5].map(i=>Math.round(Math.min(255,parseInt(hex.slice(i,i+2),16)*f))).join(',')+')';
+for(const v of items){v.left=tone(v.col,.72);v.right=tone(v.col,.84);v.top=tone(v.col,1.07)}
+function redraw(){
+ const c=Math.cos(yaw),s=Math.sin(yaw);unit=Math.min(w/65,h/52)*zoom;
+ project=(x,y,z)=>[w*.53+(x*c-z*s)*unit,h*.65+((x*s+z*c)*.49-y*.87)*unit];
+ rc.clearRect(0,0,w,h);const sky=rc.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#102c40');sky.addColorStop(.58,'#40736e');sky.addColorStop(1,'#162c3c');rc.fillStyle=sky;rc.fillRect(0,0,w,h);
+ const moon=rc.createRadialGradient(w*.82,h*.23,0,w*.82,h*.23,h*.12);moon.addColorStop(0,'#f5cfb7');moon.addColorStop(.34,'#f5cfb7');moon.addColorStop(.35,'#e8baa658');moon.addColorStop(1,'#e8baa600');rc.fillStyle=moon;rc.fillRect(0,0,w,h);
+ const verts=(x,y,z)=>project(x,y,z);
+ items.sort((a,b)=>(a.x-b.x)*s+(a.z-b.z)*c+(a.y-b.y)*.91);
+ for(const v of items){const {x,y,z}=v,a=verts(x,y+1,z),b=verts(x+1,y+1,z),d=verts(x,y+1,z+1),e=verts(x+1,y+1,z+1);
+  if(a[0]<-unit*2||a[0]>w+unit*2||a[1]<-unit*2||a[1]>h+unit*2)continue;
+  if(s>=0)poly(rc,[b,e,verts(x+1,y,z+1),verts(x+1,y,z)],v.left);else poly(rc,[a,d,verts(x,y,z+1),verts(x,y,z)],v.left);
+  if(c>=0)poly(rc,[d,e,verts(x+1,y,z+1),verts(x,y,z+1)],v.right);else poly(rc,[a,b,verts(x+1,y,z),verts(x,y,z)],v.right);
+  poly(rc,[a,b,e,d],v.top);
+ }
+ renderNeeded=false;
+}
+function draw(t){if(rotating&&!drag){yaw+=.0035;renderNeeded=true}if(renderNeeded)redraw();ctx.drawImage(raster,0,0,w,h);
+ for(const p of petals){const f=t/1000+p.p,[x,y]=project(p.x+sin(f)*1.8,(p.y-f*.29+100)%16+2,p.z+cos(f*.7));ctx.save();ctx.translate(x,y);ctx.rotate(f);ctx.fillStyle='#ffd0cd';ctx.globalAlpha=.65;ctx.fillRect(0,0,unit*p.sz,unit*p.sz);ctx.restore()}
+ requestAnimationFrame(draw)
+}
+art.onpointerdown=e=>{drag=e.clientX;art.setPointerCapture(e.pointerId)};art.onpointermove=e=>{if(drag!==null){yaw+=(e.clientX-drag)*.008;drag=e.clientX;renderNeeded=true}};art.onpointerup=art.onpointercancel=()=>drag=null;
+art.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.63,Math.min(1.8,zoom-e.deltaY*.00075));renderNeeded=true},{passive:false});
+turn.onclick=()=>{rotating=!rotating;turn.textContent=rotating?'Pause rotation':'Rotate'};home.onclick=()=>{yaw=.63;zoom=1;rotating=false;turn.textContent='Rotate';renderNeeded=true};
+addEventListener('resize',resize);resize();requestAnimationFrame(draw)
+</script></html>

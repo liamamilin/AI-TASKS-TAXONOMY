@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>失物登记 · 清洗台</title><style>
+*{box-sizing:border-box}body{background:#f3f0e8;color:#293f3d;font:16px system-ui;margin:0}main{max-width:1040px;margin:auto;padding:32px 18px}h1{font-size:42px;margin:8px 0}textarea,pre{width:100%;background:#fffcf5;border:1px solid #a3b5a7;border-radius:7px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}textarea{height:160px}button{font:inherit;padding:9px 13px;color:#fff;background:#2e655d;border:0;border-radius:5px;margin:8px 5px 8px 0;cursor:pointer}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}h2{font-size:20px}</style>
+<main><small>问笺馆 · 合成失物登记</small><h1>CSV 清洗台</h1><label for="input">原始 CSV</label><textarea id="input" spellcheck="false"></textarea><button id="run">清洗</button><button id="downloadCSV">下载 cleaned.csv</button><button id="downloadIssues">下载 issues.json</button><p id="status" role="status"></p><article><section><h2>原始记录</h2><pre id="source"></pre></section><section><h2>规范化记录</h2><pre id="output"></pre></section></article><h2>问题清单</h2><pre id="problem"></pre></main><script>
+const sample='id,item,date,zone,count\n A01 ,"纸伞,蓝色",2026/04/01,东门,1\nA02,手套,2026-04-02,West,0\nA01,"纸伞,蓝色",2026-04-03,East,2\nA03,围巾,04/05/26,西门,\nA04,帽子,2026-02-30,北门,-1\n';
+function parseCSV(input){
+ let records=[], row=[], field='', quoted=false, closed=false, line=1, start=1;
+ function finish(){row.push(field);field='';closed=false}
+ function record(){finish();records.push({line:start,row});row=[];start=line+1}
+ for(let i=0;i<input.length;i++){
+  const ch=input[i];
+  if(quoted){if(ch==='"'){if(input[i+1]==='"'){field+='"';i++}else{quoted=false;closed=true}}else{field+=ch;if(ch==='\n'||ch==='\r'&&input[i+1]!=='\n')line++}continue}
+  if(ch===','){finish();continue}
+  if(ch==='\r'||ch==='\n'){if(ch==='\r'&&input[i+1]==='\n')i++;record();line++;continue}
+  if(closed)throw Error('第 '+line+' 行引号后应为分隔符')
+  if(ch==='"'){if(field)throw Error('第 '+line+' 行引号位置有误');quoted=true}
+  else field+=ch
+ }
+ if(quoted)throw Error('第 '+start+' 行有未闭合引号')
+ if(row.length||field||closed)record()
+ return records
+}
+const columns=['id','item','date','zone','count'];
+const encode=rows=>rows.map(row=>row.map(v=>/[",\r\n]/.test(v)?'"'+v.replaceAll('"','""')+'"':v).join(',')).join('\r\n')+'\r\n';
+function clean(raw){
+ const [head,...records]=parseCSV(raw.replace(/^\uFEFF/,''));
+ if(head?.row.join(',')!==columns.join(','))throw Error('表头应为 '+columns.join(','))
+ const latest=new Map(),issues=[];
+ for(const {line,row} of records){
+  if(row.length!==5){issues.push({line,field:'row',value:row,reason:'列数不为 5'});continue}
+  const [id,item,date,zone,count]=row, key=id.trim(), prev=latest.get(key);
+  const issue=(field,value,reason)=>issues.push({line,field,value,reason});
+  if(prev)issues.push({line,field:'id',value:id,reason:'重复 ID，保留最后出现行',replacedLine:prev.line});
+  const zoneMap=new Map([['东门','East'],['East','East'],['西门','West'],['West','West']]);
+  const normalizedZone=zoneMap.get(zone.trim())||'unknown';
+  if(normalizedZone==='unknown')issue('zone',zone,'未知区域');
+  let normalizedDate='';
+  if(/^\d{4}([-\/])\d{2}\1\d{2}$/.test(date)&&date.slice(0,4)!=='0000'){
+   const candidate=date.replaceAll('/','-'),day=new Date(candidate+'T00:00:00Z');
+   if(!Number.isNaN(+day)&&day.toISOString().slice(0,10)===candidate)normalizedDate=candidate;
+  }
+  if(!normalizedDate)issue('date',date,'日期缺失、格式错误或日历无效');
+  let normalizedCount='';
+  if(/^\d+$/.test(count.trim()))normalizedCount=count.trim().replace(/^0+(?=\d)/,'');
+  else issue('count',count,'数量须为非负整数');
+  latest.set(key,{line,row:[key,item.trim(),normalizedDate,normalizedZone,normalizedCount]})
+ }
+ return {csv:encode([columns,...Array.from(latest.values(),record=>record.row)]),issues,count:latest.size}
+}
+if(typeof module!=='undefined')module.exports={sample,clean,parseCSV};
+if(typeof document!=='undefined'){
+ input.value=sample;let result;
+ function refresh(){source.textContent=input.value;try{result=clean(input.value);output.textContent=result.csv;problem.textContent=JSON.stringify(result.issues,null,2);status.textContent=result.count+' 条规范化记录 · '+result.issues.length+' 项问题'}catch(e){result=null;output.textContent=problem.textContent='';status.textContent=e.message}return result}
+ function download(filename,value,type){const link=document.createElement('a');link.download=filename;link.href=URL.createObjectURL(new Blob([value],{type}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+ run.onclick=refresh;downloadCSV.onclick=()=>{if(refresh())download('cleaned.csv',result.csv,'text/csv;charset=utf-8')};downloadIssues.onclick=()=>{if(refresh())download('issues.json',JSON.stringify(result.issues,null,2),'application/json')};refresh()
+}
+</script></html>

@@ -1,0 +1,162 @@
+{
+  "slots": [
+    {
+      "id": "S1",
+      "time": "09:00–10:00"
+    },
+    {
+      "id": "S2",
+      "time": "10:00–11:00"
+    },
+    {
+      "id": "S3",
+      "time": "11:00–12:00"
+    },
+    {
+      "id": "S4",
+      "time": "12:00–13:00"
+    }
+  ],
+  "people": [
+    {
+      "id": "甲",
+      "key": true,
+      "available": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "乙",
+      "key": true,
+      "available": [
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "id": "丙",
+      "key": false,
+      "available": [
+        "S1",
+        "S4"
+      ]
+    },
+    {
+      "id": "丁",
+      "key": false,
+      "available": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "戊",
+      "key": false,
+      "available": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "己",
+      "key": false,
+      "available": [
+        "S2",
+        "S4"
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "slot": "S1",
+      "people": [
+        "甲",
+        "丙"
+      ]
+    },
+    {
+      "slot": "S2",
+      "people": [
+        "乙",
+        "丁"
+      ]
+    },
+    {
+      "slot": "S3",
+      "people": [
+        "甲",
+        "戊"
+      ]
+    },
+    {
+      "slot": "S4",
+      "people": [
+        "乙",
+        "丙"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "rule": "四班合计八个人次",
+      "passed": true
+    },
+    {
+      "rule": "S1 有两名不同成员",
+      "passed": true
+    },
+    {
+      "rule": "S1 至少一名钥匙员",
+      "passed": true
+    },
+    {
+      "rule": "S1 所有成员均可用",
+      "passed": true
+    },
+    {
+      "rule": "S2 有两名不同成员",
+      "passed": true
+    },
+    {
+      "rule": "S2 至少一名钥匙员",
+      "passed": true
+    },
+    {
+      "rule": "S2 所有成员均可用",
+      "passed": true
+    },
+    {
+      "rule": "S3 有两名不同成员",
+      "passed": true
+    },
+    {
+      "rule": "S3 至少一名钥匙员",
+      "passed": true
+    },
+    {
+      "rule": "S3 所有成员均可用",
+      "passed": true
+    },
+    {
+      "rule": "S4 有两名不同成员",
+      "passed": true
+    },
+    {
+      "rule": "S4 至少一名钥匙员",
+      "passed": true
+    },
+    {
+      "rule": "S4 所有成员均可用",
+      "passed": true
+    },
+    {
+      "rule": "每人最多两班",
+      "passed": true
+    },
+    {
+      "rule": "没有人连上相邻班",
+      "passed": true
+    }
+  ]
+}

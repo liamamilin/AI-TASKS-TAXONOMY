@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>问笺馆 · 值班排程</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:clamp(18px,5vw,62px);background:#f2ede3;color:#24342d;font:16px system-ui}main{margin:auto;max-width:1000px}h1{font:700 clamp(34px,6vw,58px) Georgia,serif;margin:0}p{line-height:1.6}.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}.card{min-width:0;background:#fffcf4;border:1px solid #cfcdc0;border-radius:12px;padding:20px}h2{font-size:18px;margin-top:0}table{width:100%;border-collapse:collapse}td,th{text-align:center;padding:9px 3px;border-bottom:1px solid #e1ded2}td:first-child,th:first-child{text-align:left}label{display:block;padding:3px;cursor:pointer}input{accent-color:#245747}button{font:inherit;border-radius:6px;padding:8px 12px;border:1px solid #245747;background:white;color:#184939;cursor:pointer}button:first-child{background:#245747;color:white}button:disabled{opacity:.45;cursor:default}.bar{margin:16px 0 0;display:flex;gap:8px;flex-wrap:wrap}ul{padding-left:20px;line-height:1.7}.bad{color:#a43124}.good{color:#245747}@media(max-width:720px){.layout{grid-template-columns:1fr}}
+</style>
+<main><h1>值班排程</h1><p>勾选成员可上的班次。每班安排两位成员，其中至少一人持有钥匙。</p>
+<div class="layout"><section class="card"><h2>可用性</h2><table><thead id="header"></thead><tbody id="availability"></tbody></table>
+<div class="bar"><button id="generate">生成排班</button><button id="clear">清空可用性</button><button id="download">下载 roster.json</button></div></section>
+<section class="card"><h2>排班与检查</h2><p id="status" role="status"></p><div id="assignments"></div><ul id="checks"></ul></section></div></main>
+<script>
+const slots=[['S1','09:00–10:00'],['S2','10:00–11:00'],['S3','11:00–12:00'],['S4','12:00–13:00']].map(([id,time])=>({id,time}));
+const people=[
+ ['甲',true,['S1','S3']],['乙',true,['S2','S4']],['丙',false,['S1','S4']],
+ ['丁',false,['S2','S3']],['戊',false,['S1','S3']],['己',false,['S2','S4']]
+].map(([id,key,available])=>({id,key,available}));
+const get=id=>document.getElementById(id);
+function findSchedule(slots, people){
+ const pairs=slots.map(s=>{
+  const p=people.filter(person=>person.available.includes(s.id)), result=[];
+  for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)if(p[i].key||p[j].key)result.push([p[i].id,p[j].id]);
+  return result;
+ });
+ const schedule=[], counts=new Map();
+ function search(i){
+  if(i===slots.length)return true;
+  for(const pair of pairs[i]){
+   if(pair.some(id=>schedule[i-1]?.includes(id)||(counts.get(id)||0)>=2))continue;
+   schedule.push(pair);for(const id of pair)counts.set(id,(counts.get(id)||0)+1);
+   if(search(i+1))return true;
+   schedule.pop();for(const id of pair)counts.set(id,counts.get(id)-1);
+  }
+  return false;
+ }
+ return search(0)?schedule:null;
+}
+function calculate(people){
+ const schedule=findSchedule(slots,people);
+ if(!schedule)return null;
+ const checks=[];
+ const members=new Map(people.map(p=>[p.id,p]));
+ const check=(rule,passed)=>checks.push({rule,passed});
+ check('四班合计八个人次',schedule.length===4&&schedule.flat().length===8);
+ schedule.forEach((pair,i)=>{
+  const id=slots[i].id;
+  check(id+' 有两名不同成员',new Set(pair).size===2&&pair.length===2);
+  check(id+' 至少一名钥匙员',pair.some(p=>members.get(p).key));
+  check(id+' 所有成员均可用',pair.every(p=>members.get(p).available.includes(id)));
+ });
+ check('每人最多两班',people.every(({id})=>schedule.filter(pair=>pair.includes(id)).length<=2));
+ check('没有人连上相邻班',schedule.every((pair,i)=>!pair.some(id=>schedule[i-1]?.includes(id))));
+ return {slots,people,assignments:slots.map((s,i)=>({slot:s.id,people:schedule[i]})),checks};
+}
+function node(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;return n}
+get('header').append(node('tr'));get('header').firstChild.append(node('th','成员'),...slots.map(s=>node('th',s.id)));
+for(const p of people){
+ const row=node('tr');row.append(node('th',p.id+(p.key?' · 钥匙':'')));
+ for(const s of slots){
+  const input=node('input');input.type='checkbox';input.checked=p.available.includes(s.id);
+  input.setAttribute('aria-label',p.id+' '+s.id);input.dataset.person=p.id;input.dataset.slot=s.id;
+  input.onchange=()=>render('待生成。可用性已改变。',false,[],null);
+  const label=node('label'), td=node('td');label.append(input);td.append(label);row.append(td);
+ }
+ get('availability').append(row);
+}
+let current;
+function render(status,ok,messages,result){
+ current=result;get('download').disabled=!current;
+ get('status').textContent=status;get('status').className=ok?'good':'bad';
+ get('assignments').replaceChildren();
+ if(result){
+  const table=node('table');
+  result.assignments.forEach(({slot,people},i)=>{const row=node('tr');row.append(node('th',slot+' · '+slots[i].time),node('td',people.join('、')));table.append(row)});
+  get('assignments').append(table);
+ }
+ get('checks').replaceChildren(...messages.map(m=>node('li',m)));
+}
+function generate(){
+ const edited=people.map(p=>({...p,available:slots.filter(s=>document.querySelector('input[data-person="'+p.id+'"][data-slot="'+s.id+'"]').checked).map(s=>s.id)}));
+ const result=calculate(edited);
+ if(result)return render('已生成 · 8 个排班人次',true,result.checks.map(c=>(c.passed?'✓ ':'✗ ')+c.rule),result);
+ const failures=[];
+ for(const s of slots){
+  const available=edited.filter(p=>p.available.includes(s.id));
+  if(available.length<2)failures.push(s.id+' 可用人员不足两名。');
+  if(!available.some(p=>p.key))failures.push(s.id+' 没有可用的钥匙员。');
+ }
+ if(!failures.length)failures.push('每班可单独成组，但每人最多两班与相邻班不重叠的规则无法同时满足。');
+ render('无解 · 无法分配全部 8 个人次',false,failures,null);
+}
+get('generate').onclick=generate;
+get('clear').onclick=()=>{document.querySelectorAll('input:checked').forEach(x=>x.checked=false);render('已清空可用性。',false,[],null)};
+get('download').onclick=()=>{
+ if(!current)return;
+ const a=node('a'),url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)+'\n'],{type:'application/json'}));
+ a.href=url;a.download='roster.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+generate();
+</script></html>

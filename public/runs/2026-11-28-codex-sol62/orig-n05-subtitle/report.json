@@ -1,0 +1,40 @@
+{
+  "delta_ms": -700,
+  "dropped": [
+    {
+      "sourceId": 1,
+      "start": 0,
+      "end": 0,
+      "reason": "修正后结束时间不晚于开始时间"
+    }
+  ],
+  "overlaps": [
+    {
+      "sourceIds": [
+        2,
+        3
+      ],
+      "overlapMs": 200
+    }
+  ],
+  "cues": [
+    {
+      "number": 1,
+      "sourceId": 2,
+      "start": 300,
+      "end": 2300
+    },
+    {
+      "number": 2,
+      "sourceId": 3,
+      "start": 2100,
+      "end": 3300
+    },
+    {
+      "number": 3,
+      "sourceId": 4,
+      "start": 4300,
+      "end": 6300
+    }
+  ]
+}

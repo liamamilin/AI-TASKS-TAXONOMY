@@ -1,0 +1,39 @@
+[
+  {
+    "line": 4,
+    "field": "id",
+    "value": "A01",
+    "reason": "重复 ID，保留最后出现行",
+    "replacedLine": 2
+  },
+  {
+    "line": 5,
+    "field": "date",
+    "value": "04/05/26",
+    "reason": "日期缺失、格式错误或日历无效"
+  },
+  {
+    "line": 5,
+    "field": "count",
+    "value": "",
+    "reason": "数量须为非负整数"
+  },
+  {
+    "line": 6,
+    "field": "zone",
+    "value": "北门",
+    "reason": "未知区域"
+  },
+  {
+    "line": 6,
+    "field": "date",
+    "value": "2026-02-30",
+    "reason": "日期缺失、格式错误或日历无效"
+  },
+  {
+    "line": 6,
+    "field": "count",
+    "value": "-1",
+    "reason": "数量须为非负整数"
+  }
+]

@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>远星弹弓</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101728;color:#cce9f4;font:16px system-ui}main{width:min(96%,970px);margin:auto;padding:20px 0}h1{margin:.2em 0}.control{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}canvas{display:block;width:100%;border:1px solid #425974;border-radius:10px}button{padding:8px 14px;border:0;border-radius:5px;background:#86d4e3;color:#112940;font:inherit;cursor:pointer}button:disabled{opacity:.4}input{accent-color:#89d8ed}small{color:#92aec0}output{min-width:44px;display:inline-block}</style><main><small>远星探测计划</small><h1>远星弹弓</h1><p id="level"></p><canvas id="space" width="850" height="470" aria-label="行星、金色信标与探测器轨迹"></canvas><div class="control"><label>发射仰角 <input id="angle" type="range" min="-65" max="65" value="29"><output id="angleOut"></output></label><label>初速度 <input id="speed" type="range" min="65" max="245" value="157"><output id="speedOut"></output></label><button id="launch">发射</button><button id="retry">复位</button><button id="next">下一关</button></div><p id="status" role="status"></p></main><script>
+const ctx=space.getContext('2d'),W=850,H=470,dt=1/180,start=[74,315],levels=[
+ {name:'粉尘海',planets:[[380,240,63,560000,'#bb6c79']],solution:[-11,116]},
+ {name:'双星走廊',planets:[[315,286,57,443000,'#769bd2'],[555,148,47,347000,'#ad6990']],solution:[-11,161]},
+ {name:'琥珀回转',planets:[[303,203,61,565000,'#b98756'],[555,327,58,420000,'#5a9aaa']],solution:[48,110]}];
+function init(deg,speed){const radians=deg*Math.PI/180;return{x:start[0],y:start[1],vx:Math.cos(radians)*speed,vy:-Math.sin(radians)*speed}}
+function tick(p,planets,target){let ax=0,ay=0;for(const [x,y,r,mu] of planets){const dx=x-p.x,dy=y-p.y,q=dx*dx+dy*dy;if(q<r*r)return '撞上行星 · 请重新瞄准';const f=mu/(q*Math.sqrt(q));ax+=dx*f;ay+=dy*f}
+ p.vx+=ax*dt;p.vy+=ay*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(target&&Math.hypot(p.x-target.x,p.y-target.y)<24)return 'success';if(p.x<0||p.x>W||p.y<0||p.y>H)return '飞出边界 · 请重新瞄准';}
+function targetFor(configuration){const [a,s]=configuration.solution,p=init(a,s);for(let i=0;i<1200;i++){if(tick(p,configuration.planets))break;if(p.x>700)return{x:p.x,y:p.y}}throw Error('Target path unavailable: '+configuration.name)}
+for(const l of levels)l.target=targetFor(l);
+let index=0,mode,probe,trail,steps,preview;
+function recalc(){angleOut.textContent=angle.value+'°';speedOut.textContent=speed.value;const l=levels[index],p=init(+angle.value,+speed.value);preview=[[p.x,p.y]];for(let i=0;i<2000;i++){const outcome=tick(p,l.planets,l.target);if(i%6===0||outcome)preview.push([p.x,p.y]);if(outcome)break}}
+function reset(){mode='ready';steps=0;probe=null;trail=[];level.textContent=(index+1)+' / '+levels.length+' · '+levels[index].name;status.textContent='调整角度和速度，使虚线轨迹进入金色信标。';launch.disabled=false;next.disabled=true;recalc()}
+onload=reset;angle.oninput=speed.oninput=recalc;retry.onclick=reset;next.onclick=()=>{index=(index+1)%levels.length;reset()};launch.onclick=()=>{if(mode!=='ready')return;probe=init(+angle.value,+speed.value);mode='flight';launch.disabled=true;status.textContent='探测器飞行中';trail=[[probe.x,probe.y]]};
+function circle(x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=fill;ctx.fill()}
+function path(points,color,dash){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash(dash);ctx.beginPath();for(const [x,y] of points)ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([])}
+let last=0,acc=0;
+function draw(t){acc+=Math.min((t-last)/1000,.04);last=t;const current=levels[index];while(acc>=dt){acc-=dt;if(mode!=='flight')continue;const outcome=tick(probe,current.planets,current.target);steps++;if(steps%5===0)trail.push([probe.x,probe.y]);if(outcome||steps>2350){mode=outcome==='success'?'won':'failed';status.textContent=mode==='won'?(index===2?'完成全部关卡':'抵达信标 · 本关完成'):outcome||'信号失联 · 请重新瞄准';next.textContent=index===2?'从第一关再玩':'下一关';next.disabled=mode!=='won'}}
+ const sky=ctx.createLinearGradient(0,0,W,H);sky.addColorStop(0,'#132a45');sky.addColorStop(1,'#151628');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);for(let i=0;i<165;i++)circle((i*177.189)%W,(i*i*1.13)%H,i%8===0?1.3:.65,i%3?'#6f879d':'#b1c6d6');
+ for(const [x,y,r,mu,color] of current.planets){const g=ctx.createRadialGradient(x-r*.37,y-r*.41,2,x,y,r);g.addColorStop(0,color);g.addColorStop(.65,color);g.addColorStop(1,'#263047');circle(x,y,r,g);ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();for(let j=-3;j<4;j++){ctx.strokeStyle='#e7dcf021';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(x,y+j*15,r*1.18,8,-.17,0,7);ctx.stroke()}ctx.restore()}
+ const {x,y}=current.target;circle(x,y,25,'#ffc55029');circle(x,y,14,'#e7a63e');circle(x,y,7,'#ffdf80');ctx.strokeStyle='#ffdf80';ctx.strokeRect(x-18,y-18,36,36);
+ if(mode==='ready')path(preview,'#a5d8e6',[7,7]);path(trail,'#6af0db',[]);circle(start[0],start[1],10,'#426d86');if(probe)circle(probe.x,probe.y,5,'#d8fff3');requestAnimationFrame(draw)
+}
+reset();requestAnimationFrame(draw);
+</script></html>

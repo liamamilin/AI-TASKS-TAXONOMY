@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>风筝纸工坊 · 活动修订</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:clamp(18px,5vw,64px);background:#f4eddf;color:#2b3230;font:16px system-ui}main{max-width:1100px;margin:auto}h1{margin:0;font:700 clamp(38px,7vw,64px) Georgia,serif}.grid{display:grid;grid-template-columns:1fr 1.15fr .85fr;gap:16px}section{min-width:0;border:1px solid #ccc1ab;background:#fffcf5;border-radius:12px;padding:20px}section h2{margin:0 0 15px;font-size:18px}p,li{line-height:1.6}ul{padding-left:19px}.bar{margin:16px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,input{font:inherit;padding:7px;border-radius:6px;border:1px solid #957f65;background:white;color:#373333}button{cursor:pointer}button[aria-pressed=true]{background:#803f24;color:white}input{width:85px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 0;border-bottom:1px solid #dfd5c4}dl>div{display:flex;justify-content:space-between;border-bottom:1px solid #dfd5c4;padding:7px 0}dd{margin:0;font-weight:bold}#details{margin-top:16px}.accent{color:#803f24}@media(max-width:760px){.grid{grid-template-columns:1fr}} 
+</style>
+<main><h1 id="title"></h1>
+<div class="bar"><button id="original" aria-pressed="true">原版</button><button id="revised" aria-pressed="false">修订版</button></div>
+<form class="bar" id="inputs"><label>修订人数 <input id="people" type="number" min="0" max="1000000" step="1" required></label><label>每人纸数 <input id="paper" type="number" min="0" max="1000000" step="1" required></label><button>重算修订版</button></form>
+<div class="grid"><section><h2>公告</h2><div id="announcement"></div></section><section><h2>流程表</h2><table><thead><tr><th>环节</th><th>时间</th><th>分钟</th></tr></thead><tbody id="schedule"></tbody></table></section><section><h2>物资单</h2><dl id="supplies"></dl></section></div>
+<section id="details"><h2>修订记录</h2><ul id="log"></ul><div class="bar"><button id="saveRevised">下载 revised.json</button><button id="saveLog">下载 change-log.json</button></div></section></main>
+<script>
+const original={title:'风筝纸工坊',date:'2026-04-18',place:'云尾室',host_id:'HOST-SYN-01',people:8,paper_per_person:3,paper_in_stock:10,
+ schedule:[{name:'签到',start:'10:00',minutes:10},{name:'制作',start:'10:10',minutes:40},{name:'收拾',start:'10:50',minutes:10}]};
+const changes={people:12,start_shift_minutes:30,making_duration_minutes:50};
+const fromTime=s=>{const [h,m]=s.split(':').map(Number);return h*60+m};
+const toTime=n=>[Math.floor(n/60)%24,n%60].map(v=>String(v).padStart(2,'0')).join(':');
+function materialize(record){
+ const total=record.people*record.paper_per_person;
+ return {...record,paper_required:total,paper_to_purchase:Math.max(0,total-record.paper_in_stock),
+ schedule:record.schedule.map(item=>({...item,end:toTime(fromTime(item.start)+item.minutes)}))};
+}
+function revise(people,paper){
+ let cursor=fromTime(original.schedule[0].start)+changes.start_shift_minutes;
+ const schedule=original.schedule.map(item=>{
+  const minutes=item.name==='制作'?changes.making_duration_minutes:item.minutes;
+  const step={...item,start:toTime(cursor),minutes};cursor+=minutes;return step;
+ });
+ return materialize({...original,people,paper_per_person:paper,schedule});
+}
+function difference(before,after){
+ const log=[];
+ function entry(path,label,kind,from,to){if(from!==to)log.push({path,label,kind,from,to})}
+ entry('people','人数','直接',before.people,after.people);
+ entry('paper_per_person','每人纸数','直接',before.paper_per_person,after.paper_per_person);
+ before.schedule.forEach((step,i)=>{
+  const next=after.schedule[i],path='schedule.'+i;
+  entry(path+'.start',step.name+'开始',i===0?'直接':'衍生',step.start,next.start);
+  entry(path+'.minutes',step.name+'时长','直接',step.minutes,next.minutes);
+  entry(path+'.end',step.name+'结束','衍生',step.end,next.end);
+ });
+ entry('paper_required','总需纸张','衍生',before.paper_required,after.paper_required);
+ entry('paper_to_purchase','需补纸张','衍生',before.paper_to_purchase,after.paper_to_purchase);
+ return log;
+}
+const $=id=>document.getElementById(id), before=materialize(original);
+let after=revise(changes.people,original.paper_per_person), view='original';
+function tag(name,value){const node=document.createElement(name);if(value!=null)node.textContent=value;return node}
+function render(){
+ const data=view==='original'?before:after, period=data.schedule[0].start+'–'+data.schedule.at(-1).end;
+ $('original').setAttribute('aria-pressed',view==='original');$('revised').setAttribute('aria-pressed',view==='revised');
+ $('title').textContent=data.title;
+ $('announcement').replaceChildren(...[data.date+' · '+period,data.place,'参加人数 '+data.people+' 人','主持编号 '+data.host_id].map(s=>tag('p',s)));
+ $('schedule').replaceChildren(...data.schedule.map(item=>{const row=tag('tr');row.append(tag('th',item.name),tag('td',item.start+'–'+item.end),tag('td',item.minutes));return row}));
+ const supplies=[['人数',data.people],['每人纸数',data.paper_per_person],['总需纸张',data.paper_required],['已有纸张',data.paper_in_stock],['需补纸张',data.paper_to_purchase]];
+ $('supplies').replaceChildren(...supplies.map(([label,value])=>{const row=tag('div');row.append(tag('dt',label),tag('dd',value));return row}));
+ $('log').replaceChildren(...difference(before,after).map(r=>tag('li',r.kind+' · '+r.label+' '+r.from+' → '+r.to)));
+}
+function download(name,object){
+ const a=tag('a'),url=URL.createObjectURL(new Blob([JSON.stringify(object,null,2)+'\n'],{type:'application/json'}));
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('people').value=changes.people;$('paper').value=original.paper_per_person;
+$('original').onclick=()=>{view='original';render()};$('revised').onclick=()=>{view='revised';render()};
+$('inputs').onsubmit=e=>{e.preventDefault();after=revise($('people').valueAsNumber,$('paper').valueAsNumber);view='revised';render()};
+$('saveRevised').onclick=()=>download('revised.json',after);
+$('saveLog').onclick=()=>download('change-log.json',difference(before,after));
+render();
+</script></html>

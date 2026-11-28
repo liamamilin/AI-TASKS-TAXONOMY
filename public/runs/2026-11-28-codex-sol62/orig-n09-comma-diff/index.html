@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>问笺馆 · 字句校对</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui;background:#f3eee0;color:#252924;margin:0;padding:clamp(16px,5vw,56px)}main{max-width:1020px;margin:auto}h1{font:700 clamp(35px,6vw,60px) Georgia,serif;margin:0}p{line-height:1.5}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{min-width:0;background:#fffcf3;padding:18px;border:1px solid #aba698;border-radius:10px}label{display:block;font-weight:700;margin-bottom:10px}textarea,pre{font:17px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea{display:block;background:white;width:100%;min-height:125px;border:1px solid #aba698;border-radius:5px;padding:9px;resize:vertical}pre{border-top:1px solid #dcd6c6;padding-top:14px;min-height:110px;margin-bottom:0}del{background:#ffdcd6;color:#7d1a18}ins{background:#d7ebdb;color:#175a3b;text-decoration:underline}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{font:inherit;cursor:pointer;background:#fffdf6;padding:8px 12px;border:1px solid #aba698;border-radius:7px}button:last-child{background:#253e33;color:#fffdf6}small{font-family:system-ui;font-weight:bold;margin:0 .14em;white-space:nowrap}#copyFallback{min-height:100px}@media(max-width:640px){.pair{grid-template-columns:1fr}}
+</style>
+<main><h1>字句校对</h1><p>按 Unicode 字符比较两个版本。替换记作一次删除和一次插入。</p>
+<div class="bar"><button id="swap">互换版本</button><button id="copy">复制纯文本差异</button><button id="probe">载入安全探针</button><button id="tiny">载入极小样例</button><button id="export">下载 diff.json</button></div>
+<p id="cost" role="status"></p>
+<div class="pair">
+<section class="card"><label for="old">原文</label><textarea id="old" spellcheck="false"></textarea><pre id="removed" aria-label="删除对照"></pre></section>
+<section class="card"><label for="new">改文</label><textarea id="new" spellcheck="false"></textarea><pre id="added" aria-label="插入对照"></pre></section></div>
+<p id="copyStatus" role="status"></p><textarea id="copyFallback" aria-label="可手动复制的纯文本差异" hidden readonly></textarea>
+</main>
+<script>
+const primary={old:'星港📮开门了\n周六 10:00见。\n请带纸船。',new:'星港📮开门啦\n周日 10:30见。\n请带纸船！'};
+const probe={old:'<b>纸船</b>',new:'<scr'+'ipt>合成文本</scr'+'ipt>'};
+const LIMIT=4000000;
+function diff(old,newText){
+ const a=Array.from(old),b=Array.from(newText),width=b.length+1,area=(a.length+1)*width;
+ if(area>LIMIT)throw Error('输入过长。请缩短任一版本，直到字符长度乘积低于 400 万。');
+ const dp=new Uint32Array(area);
+ for(let i=a.length;i>=0;i--)for(let j=b.length;j>=0;j--){
+  const k=i*width+j;
+  if(i===a.length)dp[k]=b.length-j;
+  else if(j===b.length)dp[k]=a.length-i;
+  else dp[k]=a[i]===b[j]?dp[k+width+1]:1+Math.min(dp[k+width],dp[k+1]);
+ }
+ const segments=[];let i=0,j=0;
+ function append(op,char){
+  const last=segments.at(-1);
+  if(last?.op===op)last.text+=char;else segments.push({op,text:char});
+ }
+ while(i<a.length||j<b.length){
+  if(i<a.length&&j<b.length&&a[i]===b[j]){append('equal',a[i]);i++;j++}
+  else if(i<a.length&&(j===b.length||dp[(i+1)*width+j]<=dp[i*width+j+1]))append('delete',a[i++]);
+  else append('insert',b[j++]);
+ }
+ return {old,new:newText,segments,cost:dp[0]};
+}
+const $=id=>document.getElementById(id);
+let current;
+function render(){
+ $('removed').replaceChildren();$('added').replaceChildren();$('copyFallback').hidden=true;$('copyStatus').textContent='';
+ try{current=diff($('old').value,$('new').value)}
+ catch(error){current=null;$('cost').textContent=error.message;return}
+ $('cost').textContent='最短编辑代价 · '+current.cost;
+ for(const {op,text} of current.segments){
+  if(op==='equal'){
+   $('removed').append(document.createTextNode(text));$('added').append(document.createTextNode(text));continue;
+  }
+  const isInsert=op==='insert', block=document.createElement(isInsert?'ins':'del'), label=document.createElement('small');
+  label.textContent=isInsert?'〔＋插入〕':'〔−删除〕';block.append(label,document.createTextNode(text));$(isInsert?'added':'removed').append(block);
+ }
+}
+function load(input){$('old').value=input.old;$('new').value=input.new;render()}
+for(const id of ['old','new'])$(id).addEventListener('input',render);
+$('probe').onclick=()=>load(probe);$('tiny').onclick=()=>load({old:'纸船',new:'小纸船'});
+$('swap').onclick=()=>load({old:$('new').value,new:$('old').value});
+$('export').onclick=()=>{
+ if(!current)return;
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)+'\n'],{type:'application/json'}));
+ a.href=url;a.download='diff.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('copy').onclick=async()=>{
+ if(!current)return;
+ const plain=current.segments.map(({op,text})=>op==='equal'?text:(op==='insert'?'〔＋':'〔−')+text+'〕').join('');
+ try{await navigator.clipboard.writeText(plain);$('copyStatus').textContent='已复制纯文本。'}
+ catch(error){const area=$('copyFallback');area.hidden=false;area.value=plain;area.select();$('copyStatus').textContent='已选中纯文本，可按系统复制快捷键。'}
+};
+load(primary);
+</script></html>

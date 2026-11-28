@@ -43,9 +43,11 @@ export function modelsView() {
   const grokRuns = runs.filter((r) => runModelKey(r) === "grok")
   const geminiRuns = runs.filter((r) => runModelKey(r) === "gemini")
   const lunaRuns = runs.filter((r) => runModelKey(r) === "luna")
+  const solRuns = runs.filter((r) => runModelKey(r) === "sol62")
   const grokTasks = new Set(grokRuns.map((r) => r.taskId))
   const geminiTasks = new Set(geminiRuns.map((r) => r.taskId))
   const lunaTasks = new Set(lunaRuns.map((r) => r.taskId))
+  const solTasks = new Set(solRuns.map((r) => r.taskId))
   const compareCount = taskList.filter((t) => new Set(runsForTask(t.id).map(runModelKey)).size >= 2).length
   const geminiOnlyCount = taskList.filter((t) => geminiTasks.has(t.id) && !grokTasks.has(t.id)).length
   const partialTaskCount = taskList.filter((t) => runsForTask(t.id).some((r) => r.status === "partial")).length
@@ -78,6 +80,15 @@ export function modelsView() {
       tasks: lunaTasks.size,
       desc: `已收录 ${lunaTasks.size}/${taskList.length} 道作品任务的首次产物，由主 Agent 按原有验收点独立复核。`,
     },
+    {
+      key: "sol62",
+      name: "GPT-6.2 Sol",
+      title: "GPT-6.2 Sol（gpt-6.2-sol）",
+      provider: "OpenAI Codex · Sol 子 Agent 辅助执行",
+      runs: solRuns,
+      tasks: solTasks.size,
+      desc: `已收录 ${solTasks.size}/${taskList.length} 道作品任务的首次产物，由主 Agent 按原有验收点独立复核。`,
+    },
   ]
 
   const rows = taskList.map((task) => {
@@ -89,6 +100,7 @@ export function modelsView() {
       canCompare ? "multi" : "",
       keys.has("gemini") && !keys.has("grok") ? "gemini-only" : "",
       keys.has("luna") ? "luna" : "",
+      keys.has("sol62") ? "sol62" : "",
       hasPartial ? "partial" : "",
     ].filter(Boolean).join(" ")
     const searchBlob = `${task.id} ${task.title} ${kindLabel(task.kind)}`.toLowerCase()
@@ -150,6 +162,7 @@ export function modelsView() {
           <button type="button" class="chip" data-matrix-filter="multi">多模型对比 <span class="chip-n">${compareCount}</span></button>
           <button type="button" class="chip" data-matrix-filter="gemini-only">待补 Grok <span class="chip-n">${geminiOnlyCount}</span></button>
           <button type="button" class="chip" data-matrix-filter="luna">GPT-6 Luna <span class="chip-n">${lunaTasks.size}</span></button>
+          <button type="button" class="chip" data-matrix-filter="sol62">GPT-6.2 Sol <span class="chip-n">${solTasks.size}</span></button>
           <button type="button" class="chip" data-matrix-filter="partial">含部分验证 <span class="chip-n">${partialTaskCount}</span></button>
         </div>
         <div class="search-tools">
@@ -207,7 +220,7 @@ export function methodView() {
     <h2>提示词不要改</h2>
     <p>引用来的题面按原页文字复制。问笺馆原创任务也整段复制。不要把验收清单或别人的答案贴回提示里。</p>
     <h2>多模型辅助执行与记录规范</h2>
-    <p>馆内收录 <strong>Gemini</strong>、<strong>Grok（Cursor）</strong> 与 <strong>GPT-6 Luna（Codex 子 Agent）</strong> 的工具辅助执行。每次运行记录执行环境、平台模型名、起止时间以及题面与产物的 SHA-256 摘要。只通过部分验收点的运行标为「部分验证」，后续修复单列版本。</p>
+    <p>馆内收录 <strong>Gemini</strong>、<strong>Grok（Cursor）</strong>、<strong>GPT-6 Luna</strong> 和 <strong>GPT-6.2 Sol</strong> 的工具辅助执行。Codex 批次由子 Agent 制作产物，由主 Agent 验收。每次运行记录执行环境、平台模型名、起止时间以及题面与产物的 SHA-256 摘要。只通过部分验收点的运行标为「部分验证」，后续修复单列版本。</p>
     <h2>个例不是排名</h2>
     <p>做对一道，不能说明一个模型整体更强；做错一道，也不能给它排座次。同题并排对比是为了让不同模型在交互、物理、审美与代码完整度上的差异一眼可见。</p>
     <h2>这里拒绝做什么</h2>

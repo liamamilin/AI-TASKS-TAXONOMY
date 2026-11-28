@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solar Atlas · Eight Orbits</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141820;color:#f7eddb;font:15px system-ui}main{max-width:1340px;margin:auto;padding:clamp(16px,4vw,42px)}header{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}h1{font:500 clamp(37px,7vw,76px) Georgia,serif;margin:0;letter-spacing:-.055em}p{margin:5px 0;color:#bebdca}.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}label{display:flex;align-items:center;gap:7px}input{width:110px;accent-color:#e9ad60}button{font:inherit;border:1px solid #5e6373;border-radius:7px;padding:8px 12px;background:#212936;color:#f7eddb;cursor:pointer}button[aria-pressed=true]{border-color:#e9ad60;color:#ffe0af}.layout{display:grid;grid-template-columns:1fr 214px;gap:14px;margin-top:16px}canvas{width:100%;height:clamp(370px,66vh,740px);display:block;border:1px solid #525b6a;border-radius:13px}aside{padding:13px;background:#1c2230;border:1px solid #525b6a;border-radius:13px}aside button{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:8px;text-align:left;width:100%;background:transparent;border-color:transparent;padding:7px 4px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%}.period{font-size:12px;color:#b9bdc8;font-variant-numeric:tabular-nums}h2{font-size:16px;margin:0 0 8px}footer{color:#b9bdc8;margin-top:12px;line-height:1.5}a{color:#edbe83}#day{font-variant-numeric:tabular-nums}@media(max-width:780px){.layout{grid-template-columns:1fr}#planets{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}}
+</style>
+<main><header><div><h1>Solar atlas</h1><p>Eight planets orbiting at their relative speeds</p></div><div class="bar"><label>Days per second <input id="speed" type="range" min="1" max="2400" value="90"><output id="rate">90</output></label><button id="toggle">Pause</button><button id="reset">Reset</button></div></header>
+<div class="layout"><canvas aria-label="Eight planets in orbit around the Sun"></canvas><aside><h2>Orbital periods</h2><div id="planets"></div><p id="info" role="status"></p></aside></div>
+<footer><span id="day">Elapsed day 0</span> · Orbital distances and planet sizes are compressed for display. Periods are expressed in Earth days. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">NASA Planetary Fact Sheet</a></footer></main>
+<script>
+const canvas=document.querySelector('canvas'), g=canvas.getContext('2d'), $=id=>document.getElementById(id);
+const planets=[
+ ['Mercury',88.0,65,4.4,'#d2b3a4','#745851',4.20],['Venus',224.7,96,7,'#f9ce9d','#ac7253',1.06],
+ ['Earth',365.2,128,8,'#9ed7fe','#174e9c',4.84],['Mars',687.0,161,6.2,'#f8ac7b','#9f503b',.32],
+ ['Jupiter',4331,205,19.8,'#e9c29c','#9c6956',2.11],['Saturn',10747,250,15.4,'#ffe2a8','#a37957',5.43],
+ ['Uranus',30589,293,11,'#a5e1e5','#497980',3.75],['Neptune',59800,330,10.4,'#739df8','#23398f',.70]
+].map(([name,days,d,r,color,shadow,phase],i)=>({name,days,d,r,color,shadow,phase,i}));
+const fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
+let w,h,dpr,last,time=0,paused=false,selected=null,points=[];
+const sky=Array.from({length:250},(_,i)=>[i*.6180339%1,i*.3819691%1,((i*67)%97)/97]);
+function select(p){
+ selected=selected===p?null:p;
+ document.querySelectorAll('#planets button').forEach((b,i)=>b.setAttribute('aria-pressed',selected===planets[i]));
+ $('info').textContent=selected?selected.name+' completes one orbit every '+fmt.format(selected.days)+' Earth days.':'';
+}
+for(const p of planets){
+ const b=document.createElement('button'),dot=document.createElement('span'),name=document.createElement('span'),period=document.createElement('span');
+ b.type='button';b.setAttribute('aria-pressed','false');dot.className='dot';dot.style.background=p.color;name.textContent=p.name;period.className='period';period.textContent=fmt.format(p.days)+' d';
+ b.append(dot,name,period);b.onclick=()=>select(p);$('planets').append(b);
+}
+function resize(){dpr=Math.min(devicePixelRatio,2);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+function circle(x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+function render(){
+ g.setTransform(dpr,0,0,dpr,0,0);
+ const cx=w*.5,cy=h*.50,s=Math.min(w/800,h/465),slant=.49;
+ const bg=g.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.72);bg.addColorStop(0,'#262c3c');bg.addColorStop(1,'#101621');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ for(const [x,y,a] of sky)circle(x*w,y*h,a>.955?1.22:.45,'rgba(207,215,241,'+(a*.30+.10)+')');
+ for(const p of planets){
+  g.strokeStyle=selected===p?'#e3b070':'#8491a45f';g.lineWidth=selected===p?1.5:.8;
+  g.beginPath();g.ellipse(cx,cy,p.d*s,p.d*s*slant,0,0,Math.PI*2);g.stroke();
+ }
+ for(let i=0;i<170;i++){
+  const phase=i*2.399,timeFactor=time/3200;
+  const ra=(181+((i*37)%17))*s,x=cx+Math.cos(phase+timeFactor)*ra,y=cy+Math.sin(phase+timeFactor)*ra*slant;
+  circle(x,y,.55+((i*17)%5)*.08,'#b8a59057');
+ }
+ points=planets.map(p=>{
+  const a=p.phase+time/p.days*Math.PI*2;return {p,x:cx+Math.cos(a)*p.d*s,y:cy+Math.sin(a)*p.d*s*slant,z:Math.sin(a)*p.d};
+ });
+ function sprite(item){
+  const {p,x,y}=item,r=Math.max(p.r*s,3);
+  if(p.name==='Saturn'){
+   g.save();g.translate(x,y);g.rotate(-.30);
+   for(let i=0;i<5;i++){
+    g.strokeStyle=i%2?'#ad8d72c4':'#ebcf9cc4';g.lineWidth=Math.max(.6,s*1.6);g.beginPath();g.ellipse(0,0,r*(1.4+i*.12),r*(.39+i*.04),0,0,Math.PI*2);g.stroke();
+   }g.restore();
+  }
+  const angle=Math.atan2(cy-y,cx-x),dx=Math.cos(angle),dy=Math.sin(angle);
+  const fill=g.createRadialGradient(x+dx*r*.41,y+dy*r*.41,0,x,y,r);
+  fill.addColorStop(0,'#fff3d9');fill.addColorStop(.29,p.color);fill.addColorStop(.78,p.color);fill.addColorStop(1,p.shadow);
+  circle(x,y,r,fill);
+  g.save();g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.clip();
+  if([4,5,6,7].includes(p.i)){
+   g.save();g.translate(x,y);g.rotate(-.12);
+   for(let j=-3;j<=3;j++){g.fillStyle=j%2===0?p.shadow+'4a':p.shadow+'25';g.fillRect(-r*1.1,j*r*.24,r*2.3,Math.max(.6,r*.098))}
+   if(p.i===4){g.fillStyle='#a45b4b8a';g.beginPath();g.ellipse(r*.32,r*.24,r*.24,r*.12,.02,0,Math.PI*2);g.fill()}
+   g.restore();
+  }else if(p.i===2){
+   for(let i=0;i<9;i++){
+    const a=i*2.4,rad=r*(.29+i*.054);
+    g.fillStyle=i%3?'#5f986aa9':'#deeed6a9';g.beginPath();g.ellipse(x+Math.cos(a)*rad,y+Math.sin(a)*rad,r*.24,r*.11,a*.6,0,Math.PI*2);g.fill()
+   }
+  }
+  g.restore();
+  if(p.name==='Saturn'){
+   g.save();g.translate(x,y);g.rotate(-.30);
+   g.strokeStyle='#ebcf9cc4';g.lineWidth=Math.max(.7,s*1.8);g.beginPath();g.ellipse(0,0,r*1.75,r*.49,0,0,Math.PI);g.stroke();g.restore();
+  }
+  if(selected===p){
+   g.strokeStyle='#f4c586';g.lineWidth=1.15;g.beginPath();g.arc(x,y,r+5,0,Math.PI*2);g.stroke();
+  }
+  g.font=(p===selected?'600 ':'')+Math.max(11,Math.min(15,w*.014))+'px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#151b25';g.strokeText(p.name,x,y+r+15);g.fillStyle=p===selected?'#ffe0a6':'#f0efeb';g.fillText(p.name,x,y+r+15);
+ }
+ const order=points.slice().sort((a,b)=>a.z-b.z);
+ order.filter(o=>o.z<0).forEach(sprite);
+ const sunRadius=29*s,halo=g.createRadialGradient(cx,cy,sunRadius*.22,cx,cy,sunRadius*3.2);
+ halo.addColorStop(0,'#ffe79fee');halo.addColorStop(.28,'#ffab5262');halo.addColorStop(1,'#ff945000');circle(cx,cy,sunRadius*3.2,halo);
+ const sun=g.createRadialGradient(cx-sunRadius*.28,cy-sunRadius*.30,sunRadius*.05,cx,cy,sunRadius);
+ sun.addColorStop(0,'#fff9d0');sun.addColorStop(.62,'#ffc975');sun.addColorStop(1,'#e78a3d');circle(cx,cy,sunRadius,sun);
+ order.filter(o=>o.z>=0).forEach(sprite);
+}
+function loop(ms){
+ if(last==null)last=ms;if(!paused)time+=Math.min(.1,(ms-last)/1000)*(+$('speed').value);
+ last=ms;$('day').textContent='Elapsed day '+fmt.format(Math.floor(time));render();requestAnimationFrame(loop);
+}
+canvas.onclick=e=>{
+ const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+ const hit=points.map(q=>({...q,dist:Math.hypot(q.x-x,q.y-y)})).filter(q=>q.dist<22).sort((a,b)=>a.dist-b.dist)[0];
+ if(hit)select(hit.p);
+};
+$('speed').oninput=()=>$('rate').value=fmt.format(+$('speed').value);
+$('toggle').onclick=e=>{paused=!paused;e.currentTarget.textContent=paused?'Play':'Pause'};
+$('reset').onclick=()=>{time=0};
+resize();new ResizeObserver(resize).observe(canvas);requestAnimationFrame(loop);
+</script></html>

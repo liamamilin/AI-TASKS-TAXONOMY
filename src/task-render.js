@@ -19,7 +19,7 @@ export function kindLabel(kind) {
 
 export const kindEntries = Object.entries(KINDS)
 
-const MODEL_NAMES = { gemini: "Gemini", grok: "Grok", luna: "GPT-6 Luna" }
+const MODEL_NAMES = { gemini: "Gemini", grok: "Grok", luna: "GPT-6 Luna", sol62: "GPT-6.2 Sol" }
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]))
@@ -44,6 +44,7 @@ export function runModelKey(run) {
   if (blob.includes("gemini")) return "gemini"
   if (blob.includes("grok") || blob.includes("cursor")) return "grok"
   if (run.model === "gpt-6-luna") return "luna"
+  if (run.model === "gpt-6.2-sol") return "sol62"
   return (run.model || run.provider || "other").toLowerCase()
 }
 
@@ -383,7 +384,7 @@ function statusPillClass(status) {
 }
 
 function renderCompareView(groupedModels) {
-  return `<div class="compare-grid" id="compare-view">
+  return `<div class="compare-grid" id="compare-view" data-model-count="${groupedModels.length}">
     ${groupedModels.map(([modelKey, list]) => {
       const latestIdx = list.length - 1
       const cardId = `cmp-card-${modelKey}`

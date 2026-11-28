@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blue Hour Delivery</title><style>
+*{box-sizing:border-box}body{margin:0;background:#14243a;color:#d2f0f5;font:15px system-ui;overflow:hidden}canvas{width:100vw;height:100vh;display:block}header,footer{position:fixed;left:20px;right:20px;pointer-events:none;text-shadow:0 2px 8px #102333}header{top:20px;display:flex;justify-content:space-between;align-items:start;gap:12px}h1{margin:0;font-size:clamp(24px,5vw,51px);letter-spacing:.03em}small{letter-spacing:.14em;color:#90ebec}footer{bottom:18px;display:flex;justify-content:space-between;align-items:end;gap:10px}button{pointer-events:auto;background:#bcf1e2;border:0;border-radius:6px;color:#122d39;padding:10px 14px;font:inherit;cursor:pointer}.readout{background:#14273de6;padding:9px 14px;border-left:2px solid #8ff1da;min-width:135px}.touch{position:fixed;right:20px;bottom:82px;display:none;grid-template-columns:repeat(3,1fr);touch-action:none}.touch button{opacity:.8;margin:3px}@media(pointer:coarse){.touch{display:grid}}</style><canvas id="view"></canvas><header><div><small>HARBOR DISTRICT / NIGHT MAIL</small><h1>Blue Hour Delivery</h1></div><output class="readout" id="telemetry"></output></header><footer><div class="readout" id="status" role="status"></div><button id="restart">Restart</button></footer><div class="touch"><i></i><button data-key="ArrowUp">↑</button><i></i><button data-key="ArrowLeft">←</button><button data-key="ArrowDown">↓</button><button data-key="ArrowRight">→</button></div><script>
+const ctx=view.getContext('2d'), keys=new Set(), city=[], gates=[[0,68,510],[-97,104,1120],[95,121,1720],[-80,98,2330],[95,139,2940],[0,167,3570]];
+let player, gate, outcome, last=0, w,h, scale, focal;
+const rnd=(a,b)=>{const q=Math.sin(a*57.3+b*173.37)*18357.45;return q-Math.floor(q)};
+for(let z=165;z<4400;z+=160)for(let x=-735;x<=735;x+=105){
+ if(Math.abs(x)<164&&(Math.abs(x)<60||rnd(x,z)>.24))continue;
+ const wide=43+45*rnd(z,x),deep=53+52*rnd(z,x+3),tall=(Math.abs(x)<169?42:65)+(Math.abs(x)<169?65:270)*rnd(x+3,z);
+ city.push({x:x+rnd(z,x+6)*13,z,h:tall,w:wide,d:deep,theme:Math.floor(rnd(x,z+8)*4),window:rnd(x+9,z)});
+}
+function reset(){player={x:0,y:68,z:20,yaw:0,pitch:0,bank:0,speed:132};gate=0;outcome='';status.textContent='Fly through the illuminated gates. Arrows or WASD steer · Shift boosts · X slows.'}
+function resize(){scale=Math.min(devicePixelRatio||1,1.6);view.width=innerWidth*scale;view.height=innerHeight*scale;w=innerWidth;h=innerHeight;focal=Math.min(w,h)*.93;ctx.setTransform(scale,0,0,scale,0,0)}
+addEventListener('resize',resize);resize();reset();restart.onclick=reset;
+addEventListener('keydown',e=>{if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault();keys.add(e.code);if(e.code==='KeyR')reset()});addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
+for(const button of document.querySelectorAll('[data-key]')){button.onpointerdown=e=>{button.setPointerCapture(e.pointerId);keys.add(button.dataset.key)};button.onpointerup=button.onpointercancel=()=>keys.delete(button.dataset.key)}
+function camera(x,y,z){
+ const p=player,dx=x-p.x,dy=y-p.y,dz=z-p.z, c=Math.cos(p.yaw),s=Math.sin(p.yaw),yy=Math.cos(p.pitch),ys=Math.sin(p.pitch),xx=dx*c-dz*s,zz=dx*s+dz*c,wy=dy*yy-zz*ys,depth=dy*ys+zz*yy;
+ const b=Math.cos(p.bank),bs=Math.sin(p.bank);return [xx*b-wy*bs,xx*bs+wy*b,depth];
+}
+function screen(p){return [w*.5+focal*p[0]/p[2],h*.48-focal*p[1]/p[2]]}
+function polygon(points,fill,stroke){const next=[];for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];if(a[2]>=5)next.push(a);if((a[2]>=5)!==(b[2]>=5)){const f=(5-a[2])/(b[2]-a[2]);next.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,5])}}if(next.length<3)return;
+ ctx.beginPath();next.forEach(p=>ctx.lineTo(...screen(p)));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
+const colors=[['#31536b','#243d59','#4f6c7f'],['#384464','#28364e','#506480'],['#275669','#1f414e','#497581'],['#514958','#393b52','#696777']];
+function update(dt){
+ if(outcome)return;
+ const p=player,yaw=(keys.has('ArrowRight')||keys.has('KeyD')?1:0)-(keys.has('ArrowLeft')||keys.has('KeyA')?1:0),pitch=(keys.has('ArrowUp')||keys.has('KeyW')?1:0)-(keys.has('ArrowDown')||keys.has('KeyS')?1:0);
+ p.yaw=Math.max(-.68,Math.min(.68,p.yaw+yaw*.8*dt));p.pitch+=(pitch*.53-p.pitch)*dt*3.6;p.bank+=(-yaw*.35-p.bank)*dt*4.6;
+ const target=keys.has('ShiftLeft')||keys.has('ShiftRight')?225:keys.has('KeyX')?81:133;p.speed+=(target-p.speed)*dt*2.8;
+ const before=p.z;p.x+=Math.sin(p.yaw)*p.speed*dt;p.y+=Math.sin(p.pitch)*p.speed*dt;p.z+=Math.cos(p.yaw)*Math.cos(p.pitch)*p.speed*dt;
+ if(p.y<3||Math.abs(p.x)>810||city.some(b=>Math.abs(p.x-b.x)<b.w/2+3&&p.z>b.z-3&&p.z<b.z+b.d+3&&p.y<b.h+3)){outcome='Delivery interrupted';status.textContent='Collision or out of airspace. Press R to restart.';return}
+ const g=gates[gate];if(before<g[2]&&p.z>=g[2]){if(Math.hypot(p.x-g[0],p.y-g[1])<40){gate++;if(gate===gates.length){outcome='Delivery complete';status.textContent='All six gates cleared. Press R to fly again.'}}else{outcome='Gate missed';status.textContent='Return to the departure point with R and aim for the center of the gate.'}}
+}
+function draw(time){
+ const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#1b2f53');sky.addColorStop(.68,'#7a86a1');sky.addColorStop(1,'#da9e90');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ const sun=camera(-780,430,4200);if(sun[2]>0){const [sx,sy]=screen(sun);ctx.fillStyle='#f3b69c';ctx.beginPath();ctx.arc(sx,sy,Math.min(w,h)*.068,0,7);ctx.fill()}
+ const quad=(verts,fill,stroke)=>polygon(verts.map(v=>camera(...v)),fill,stroke);
+ const groundStart=Math.floor(player.z/160)*160-160;
+ quad([[-1100,0,groundStart],[1100,0,groundStart],[1100,0,5300],[-1100,0,5300]],'#1d3849');
+ for(let z=groundStart;z<4900;z+=160){quad([[-875,.1,z],[875,.1,z],[875,.1,z+17],[-875,.1,z+17]],'#2d4b5c');quad([[-4,.2,z],[4,.2,z],[4,.2,z+54],[-4,.2,z+54]],'#779698')}
+ const visible=city.filter(b=>b.z+b.d>player.z-12&&b.z<player.z+1360).sort((a,b)=>Math.hypot(b.x-player.x,b.z-player.z)-Math.hypot(a.x-player.x,a.z-player.z));
+ for(const b of visible){const lo=b.x-b.w/2,hi=b.x+b.w/2,back=b.z+b.d,cl=colors[b.theme],facade=b.z+.01;
+  const shade=player.x>b.x?hi:lo;
+  quad([[shade,0,b.z],[shade,0,back],[shade,b.h,back],[shade,b.h,b.z]],cl[1]);
+  if(player.y>b.h)quad([[lo,b.h,b.z],[hi,b.h,b.z],[hi,b.h,back],[lo,b.h,back]],cl[2]);
+  quad([[lo,0,b.z],[hi,0,b.z],[hi,b.h,b.z],[lo,b.h,b.z]],cl[0]);
+  if(b.z>player.z+17&&b.z<player.z+870)for(let i=7;i<b.h-4;i+=12)for(let j=7;j<b.w-4;j+=11){const c=rnd(i+b.z,j+b.x);if(c>.22)quad([[lo+j,i,facade],[lo+j+5,i,facade],[lo+j+5,i+4,facade],[lo+j,i+4,facade]],c>.78?'#d0a678':'#739ca7')}
+ }
+ for(let i=gates.length-1;i>=gate;i--){const [x,y,z]=gates[i];if(z<player.z+9||z>player.z+1050)continue;const pts=Array.from({length:32},(_,j)=>{const a=j*Math.PI/16;return [x+44*Math.cos(a),y+44*Math.sin(a),z]});ctx.lineWidth=i===gate?4:1.5;quad(pts,null,i===gate?'#aef9d6':'#5cacab');ctx.lineWidth=1;const p=camera(x,y-49,z);const [sx,sy]=screen(p);ctx.fillStyle='#e3fae4';ctx.textAlign='center';ctx.font='14px monospace';ctx.fillText('GATE '+(i+1),sx,sy)}
+ ctx.strokeStyle='#a4f3e4';ctx.beginPath();ctx.moveTo(w/2-18,h*.48);ctx.lineTo(w/2-6,h*.48);ctx.moveTo(w/2+6,h*.48);ctx.lineTo(w/2+18,h*.48);ctx.moveTo(w/2,h*.48+6);ctx.lineTo(w/2,h*.48+15);ctx.stroke();
+ ctx.fillStyle='#192e45';ctx.beginPath();ctx.moveTo(w*.5,h*.72);ctx.lineTo(w*.5+72,h*.81);ctx.lineTo(w*.5+29,h*.806);ctx.lineTo(w*.5,h*.835);ctx.lineTo(w*.5-29,h*.806);ctx.lineTo(w*.5-72,h*.81);ctx.closePath();ctx.fill();ctx.fillStyle='#8eead7';ctx.fillRect(w*.5-13,h*.814,26,3);
+ telemetry.textContent='GATES '+gate+'/6 · '+Math.round(player.speed)+' m/s · '+Math.round(player.y)+' m';
+ if(outcome){ctx.fillStyle='#112238e0';ctx.fillRect(w/2-135,h*.4-28,270,64);ctx.fillStyle='#d0f7ee';ctx.textAlign='center';ctx.font='bold 23px system-ui';ctx.fillText(outcome,w/2,h*.4+12)}
+}
+function frame(t){update(Math.min((t-last)/1000,.035));last=t;draw(t);requestAnimationFrame(frame)}requestAnimationFrame(frame)
+</script></html>

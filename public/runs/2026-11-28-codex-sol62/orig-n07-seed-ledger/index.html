@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>种子借还台</title><style>
+*{box-sizing:border-box}body{margin:0;background:#efe9d5;color:#233d34;font:16px system-ui}main{max-width:960px;margin:auto;padding:34px 20px}h1{font-size:44px;margin:6px 0}.cards{display:flex;gap:12px;margin:22px 0}.cards button{flex:1;text-align:left;padding:18px;background:#d7dfb8;color:#233d34;border:1px solid #7e926a}.cards strong{display:block;font-size:40px}.cards button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #48663d}section{padding:15px 0;border-top:1px solid #9d9f80}input,select,button{font:inherit;padding:7px;margin:3px;border-radius:5px}button{cursor:pointer;border:0;background:#365e4b;color:white}input{max-width:100px}small{color:#4b6750}li{padding:5px}</style><main><small>问笺馆 · 合成数据 · 浏览器本地保存 · 无姓名登记</small><h1>种子借还台</h1><div id="cards" class="cards"></div><section><form id="entry"><label>种类 <select id="item"><option>豆星</option><option>月瓜</option></select></label><label>动作 <select id="type"><option value="borrow">借出</option><option value="return">归还</option></select></label><label>数量 <input id="qty" inputmode="numeric" autocomplete="off"></label><button>记入账本</button></form><button id="demo">执行下个演示动作</button><button id="undo">撤销最后动作</button><button id="reset">重置</button><button id="download">下载 ledger.json</button><p role="status" id="status"></p></section><section><h2>库存事件</h2><button id="all">显示所有种类</button><ol id="history"></ol></section></main>
+<script>
+const initial={'豆星':3,'月瓜':1};
+const demoActions=[{type:'borrow',item:'豆星',qty:'2'},{type:'borrow',item:'豆星',qty:'2'},{type:'return',item:'月瓜',qty:'2'},{type:'undo'}];
+const fresh=()=>({events:[],undoMarks:[],demoIndex:0});
+function inventory(ledger){
+ const current={...initial},undone=new Set(ledger.undoMarks.map(mark=>mark.eventId));
+ for(const event of ledger.events)if(!undone.has(event.id))current[event.item]+=event.type==='borrow'?-event.qty:event.qty;
+ return current
+}
+function apply(ledger,action){
+ if(action.type==='undo'){
+  const undone=new Set(ledger.undoMarks.map(mark=>mark.eventId)),last=ledger.events.findLast(event=>!undone.has(event.id));
+  if(!last)return '没有可撤销的有效动作';
+  ledger.undoMarks.push({eventId:last.id,item:last.item,description:'撤销事件 '+last.id+'（'+last.item+'）'});
+  return '已撤销事件 '+last.id
+ }
+ const current=inventory(ledger),qty=Number(action.qty);
+ if(!Object.hasOwn(initial,action.item)||!['borrow','return'].includes(action.type))return '拒绝入账：动作或种类无效';
+ if(!/^\d+$/.test(String(action.qty).trim())||!Number.isSafeInteger(qty)||qty<=0)return '拒绝入账：数量须为正整数';
+ if(action.type==='borrow'&&current[action.item]<qty)return '拒绝入账：库存不足';
+ if(action.type==='return'&&!Number.isSafeInteger(current[action.item]+qty))return '拒绝入账：库存超出整数范围';
+ ledger.events.push({id:ledger.events.length+1,item:action.item,type:action.type,qty});
+ return '已入账：'+action.item+' '+qty
+}
+const exportLedger=ledger=>({initial,events:ledger.events,current:inventory(ledger),undoMarks:ledger.undoMarks});
+if(typeof module!=='undefined')module.exports={fresh,demoActions,apply,exportLedger};
+if(typeof document!=='undefined'){
+ const key='paperhall-seed-ledger-v1';let ledger=fresh(),filter='';
+ try{ledger=JSON.parse(localStorage.getItem(key))||ledger}catch{}
+ function save(){try{localStorage.setItem(key,JSON.stringify(ledger))}catch{status.textContent+=' · 当前浏览器拒绝本地保存'}}
+ function render(){const current=inventory(ledger);cards.replaceChildren(...Object.keys(initial).map(name=>{const button=document.createElement('button'),amount=document.createElement('strong');amount.textContent=current[name];button.append(name,amount);button.setAttribute('aria-pressed',String(filter===name));button.onclick=()=>{filter=name;render()};return button}));
+  const undone=new Set(ledger.undoMarks.map(mark=>mark.eventId));history.replaceChildren(...ledger.events.filter(event=>!filter||filter===event.item).map(event=>{const row=document.createElement('li');row.textContent=event.item+' · '+(event.type==='borrow'?'借出':'归还')+' '+event.qty+(undone.has(event.id)?' · 已撤销':'');return row}),...ledger.undoMarks.filter(mark=>!filter||filter===mark.item).map(mark=>{const row=document.createElement('li');row.textContent=mark.description;return row}));
+  if(!history.children.length){const row=document.createElement('li');row.textContent='暂无事件';history.append(row)}
+  demo.disabled=ledger.demoIndex>=demoActions.length;demo.textContent=demo.disabled?'演示已完成':'执行演示动作 '+(ledger.demoIndex+1)+' / 4'
+ }
+ function act(action){status.textContent=apply(ledger,action);save();render()}
+ entry.onsubmit=e=>{e.preventDefault();act({type:type.value,item:item.value,qty:qty.value})};demo.onclick=()=>{const action=demoActions[ledger.demoIndex++];act(action)};undo.onclick=()=>act({type:'undo'});all.onclick=()=>{filter='';render()};reset.onclick=()=>{ledger=fresh();filter='';status.textContent='已恢复起始库存';save();render()};
+ download.onclick=()=>{const link=document.createElement('a');link.download='ledger.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(exportLedger(ledger),null,2)+'\n'],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};render()
+}
+</script></html>

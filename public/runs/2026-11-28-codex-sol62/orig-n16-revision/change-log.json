@@ -1,0 +1,72 @@
+[
+  {
+    "path": "people",
+    "label": "人数",
+    "kind": "直接",
+    "from": 8,
+    "to": 12
+  },
+  {
+    "path": "schedule.0.start",
+    "label": "签到开始",
+    "kind": "直接",
+    "from": "10:00",
+    "to": "10:30"
+  },
+  {
+    "path": "schedule.0.end",
+    "label": "签到结束",
+    "kind": "衍生",
+    "from": "10:10",
+    "to": "10:40"
+  },
+  {
+    "path": "schedule.1.start",
+    "label": "制作开始",
+    "kind": "衍生",
+    "from": "10:10",
+    "to": "10:40"
+  },
+  {
+    "path": "schedule.1.minutes",
+    "label": "制作时长",
+    "kind": "直接",
+    "from": 40,
+    "to": 50
+  },
+  {
+    "path": "schedule.1.end",
+    "label": "制作结束",
+    "kind": "衍生",
+    "from": "10:50",
+    "to": "11:30"
+  },
+  {
+    "path": "schedule.2.start",
+    "label": "收拾开始",
+    "kind": "衍生",
+    "from": "10:50",
+    "to": "11:30"
+  },
+  {
+    "path": "schedule.2.end",
+    "label": "收拾结束",
+    "kind": "衍生",
+    "from": "11:00",
+    "to": "11:40"
+  },
+  {
+    "path": "paper_required",
+    "label": "总需纸张",
+    "kind": "衍生",
+    "from": 24,
+    "to": 36
+  },
+  {
+    "path": "paper_to_purchase",
+    "label": "需补纸张",
+    "kind": "衍生",
+    "from": 14,
+    "to": 26
+  }
+]

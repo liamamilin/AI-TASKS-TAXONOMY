@@ -1,0 +1,57 @@
+{
+  "date": "all",
+  "categories": [
+    {
+      "item": "月牙饼",
+      "made": 32,
+      "knownSold": 15,
+      "remaining": 5,
+      "denominator": 20,
+      "remainingRate": 0.25,
+      "missingRows": 1
+    },
+    {
+      "item": "星星酥",
+      "made": 26,
+      "knownSold": 22,
+      "remaining": 4,
+      "denominator": 26,
+      "remainingRate": 0.15384615384615385,
+      "missingRows": 0
+    }
+  ],
+  "total": {
+    "made": 58,
+    "knownSold": 37,
+    "remaining": 9,
+    "denominator": 46,
+    "remainingRate": 0.1956521739130435,
+    "missingRows": 1
+  },
+  "rows": [
+    {
+      "day": "2026-04-01",
+      "item": "月牙饼",
+      "made": 20,
+      "sold": 15
+    },
+    {
+      "day": "2026-04-01",
+      "item": "星星酥",
+      "made": 10,
+      "sold": 10
+    },
+    {
+      "day": "2026-04-02",
+      "item": "月牙饼",
+      "made": 12,
+      "sold": null
+    },
+    {
+      "day": "2026-04-02",
+      "item": "星星酥",
+      "made": 16,
+      "sold": 12
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Afterlight · A Supernova</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101323;color:#fff0e3;font:15px system-ui}main{max-width:1280px;margin:auto;padding:clamp(16px,4vw,40px)}header{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}h1{font:500 clamp(38px,7vw,75px) Georgia,serif;margin:0;letter-spacing:-.06em}p{margin:4px 0;color:#c3bdd3}.controls{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;border:1px solid #7b657c;border-radius:7px;background:#282037;color:#fff0e3;padding:8px 13px;cursor:pointer}canvas{width:100%;height:clamp(360px,69vh,760px);margin-top:14px;display:block;border:1px solid #55516d;border-radius:13px}.seek{margin-top:13px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}input{accent-color:#f7a66f;width:100%}output{font-variant-numeric:tabular-nums;min-width:5ch}#stage{font-weight:600;margin-top:9px}
+</style>
+<main><header><div><h1>Afterlight</h1><p>From stellar core collapse to expanding remnant</p></div><div class="controls"><button id="play">Pause</button><button id="again">Replay</button></div></header>
+<canvas aria-label="Animated supernova and expanding ejecta"></canvas>
+<div class="seek"><input id="timeline" type="range" min="0" max="13" value="0" step=".01" aria-label="Animation time"><output id="time">0.0 s</output></div><p id="stage" aria-live="polite">Unstable star</p>
+</main>
+<script>
+const canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),timeline=document.querySelector('#timeline'),play=document.querySelector('#play');
+let w,h,dpr,last,time=0,paused=false,lastStage='';
+let seed=1876557;
+const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+const stars=Array.from({length:440},()=>[rand(),rand(),rand(),rand()]);
+const dust=Array.from({length:640},()=>{const x=rand(),y=rand();return [x,y,rand(),rand(),Math.exp(-Math.pow((y-.64+x*.35)*4.2,2))]});
+const palettes=['244,104,66','255,147,87','255,214,147','197,96,167','111,129,226','117,193,240'];
+const vents=Array.from({length:13},()=>({angle:rand()*Math.PI*2,w:.045+rand()*.19,fast:.45+rand()*.65}));
+const debris=Array.from({length:4200},(_,i)=>{
+ const z=rand()*2-1, v=vents[i%vents.length],theta=i%3?rand()*Math.PI*2:v.angle+(rand()-.5)*v.w*8;
+ const radial=Math.sqrt(1-z*z),r=rand(),v0=(i%3?.65:v.fast)+r*.45;
+ const kind=i%17<8?i%3:3+i%3;
+ return {x:Math.cos(theta)*radial,y:Math.sin(theta)*radial,z,v:v0,kind,seed:rand()*Math.PI*2,size:rand(),spark:i%23===0};
+});
+function resize(){dpr=Math.min(2,devicePixelRatio);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+function glow(x,y,r,rgb,peak,middle=.18){
+ const paint=g.createRadialGradient(x,y,0,x,y,r);
+ paint.addColorStop(0,'rgba('+rgb+','+peak+')');paint.addColorStop(.28,'rgba('+rgb+','+peak*middle+')');paint.addColorStop(1,'rgba('+rgb+',0)');
+ g.fillStyle=paint;g.fillRect(x-r,y-r,r*2,r*2);
+}
+function circle(x,y,r,fill){g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+function draw(t){
+ g.setTransform(dpr,0,0,dpr,0,0);
+ const m=Math.min(w,h),x=w*.52,y=h*.47;
+ const field=g.createRadialGradient(x,y,0,x,y,Math.max(w,h)*.65);
+ field.addColorStop(0,'#21192f');field.addColorStop(.52,'#15162a');field.addColorStop(1,'#080d1c');g.fillStyle=field;g.fillRect(0,0,w,h);
+ g.globalCompositeOperation='screen';
+ for(const [u,v,a,d,f] of dust){const lum=a*f*.11;g.fillStyle='rgba(121,101,158,'+lum+')';g.fillRect(u*w,v*h,d*7.5+1,d*4+1)}
+ for(const [u,v,a,n] of stars){
+  const lum=a*(.37+.27*Math.sin(t*(.7+n)+a*100)**2);
+  circle(u*w,v*h,n>.978?1.65:.24+n*.61,'rgba(220,219,246,'+lum+')');
+  if(n>.987)glow(u*w,v*h,7,'140,158,216',.24);
+ }
+ const event=t-2.3;
+ if(event<0){
+  const contraction=Math.max(0,(t-1.35)/.95), pulsation=.92+.12*Math.sin(t*9+t*t*2);
+  const r=m*.13*(1-.69*contraction)*pulsation;
+  glow(x,y,r*2.9,'239,112,84',.63);
+  glow(x,y,r*1.58,'246,179,103',.91,.40);
+  const hot=g.createRadialGradient(x-r*.22,y-r*.22,0,x,y,r);
+  hot.addColorStop(0,'#fffbe1');hot.addColorStop(.46,'#ffd986');hot.addColorStop(.83,'#f79552');hot.addColorStop(1,'#a82953');
+  circle(x,y,r,hot);
+  g.save();g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.clip();
+  for(let i=0;i<125;i++){
+   const a=i*2.399+t*.30,d=Math.sqrt((i+.5)/125),shift=.5+.5*Math.sin(t*7+i);
+   circle(x+Math.cos(a)*r*d,y+Math.sin(a)*r*d,r*(.022+.065*shift),'rgba(255,77,42,'+shift*.34+')');
+  }
+  g.restore();
+ }else{
+  const fade=Math.exp(-event*.115), blast=Math.pow(event+.015,.63)*m*.151;
+  for(let i=0;i<14;i++){
+   const a=i*2.40,dist=blast*(.20+(i%5)*.16);
+   const px=x+Math.cos(a)*dist,py=y+Math.sin(a)*dist*.78;
+   glow(px,py,blast*(.23+(i%4)*.095)+12,palettes[i%palettes.length],fade*(.11+(i%5)*.03),.47);
+  }
+  for(const p of debris){
+   const spread=blast*p.v, twist=p.seed*.044+event*.016,cos=Math.cos(twist),sin=Math.sin(twist);
+   const sx=p.x*cos-p.y*sin,sy=p.x*sin+p.y*cos,k=1+.20*p.z;
+   const flutter=1+.064*Math.sin(2.4*p.seed+event*2)*Math.min(1,event*.45);
+   const px=x+sx*spread*k*flutter,py=y+sy*spread*k*.84;
+   const alpha=(.095+p.size*.51)*(.82+.18*p.z)*fade*Math.min(1,event*5+.5);
+   const rgb=event<.9&&p.kind>=3?'255,216,168':palettes[p.kind];
+   if(p.spark){
+    const length=1+event*1.8*p.size;g.strokeStyle='rgba('+rgb+','+alpha*.79+')';g.lineWidth=.45+p.size*.65;
+    g.beginPath();g.moveTo(px-sx*length,py-sy*length);g.lineTo(px,py);g.stroke();
+   }
+   circle(px,py,.32+p.size*(p.spark?2.30:1.48)*Math.min(1,event*.20+.45),'rgba('+rgb+','+alpha+')');
+  }
+  const f=Math.exp(-event*2.45);
+  glow(x,y,Math.max(m*.085,blast*.55),'255,214,170',Math.min(1,f*1.4+.053));
+  if(event<2.6){
+   const r=m*(.065+event*.22),ring=.55*Math.exp(-event*1.55);
+   for(let i=0;i<5;i++){
+    g.strokeStyle='rgba('+(i%2?'230,131,155':'252,204,147')+','+ring*(1-i*.16)+')';g.lineWidth=1+i*.58;
+    g.beginPath();g.ellipse(x,y,r+i*1.6,r*.84+i*1.6,.11,0,Math.PI*2);g.stroke();
+   }
+   const flare=f*m*.35;g.strokeStyle='rgba(255,224,172,'+f*.55+')';g.lineWidth=1.3;
+   g.beginPath();g.moveTo(x-flare,y);g.lineTo(x+flare,y);g.moveTo(x,y-flare*.56);g.lineTo(x,y+flare*.56);g.stroke();
+  }
+  circle(x,y,1.5+f*11,'rgba(255,245,218,'+(.68+f*.32)+')');
+  glow(x,y,15+f*m*.30,'255,220,184',.54+f*.44);
+ }
+ g.globalCompositeOperation='source-over';
+}
+function setPaused(value){paused=value;play.textContent=paused?'Play':'Pause'}
+function loop(ms){
+ if(last==null)last=ms;
+ if(!paused){time=Math.min(13,time+Math.min((ms-last)/1000,.07));if(time>=13)setPaused(true)}
+ last=ms;timeline.value=String(time);document.querySelector('#time').value=time.toFixed(1)+' s';
+ const name=time<1.35?'Unstable star':time<2.3?'Core collapse':time<3.18?'Shock breakout':time<6.8?'Expanding ejecta':'Supernova remnant';
+ if(lastStage!==name){document.querySelector('#stage').textContent=name;lastStage=name}
+ draw(time);requestAnimationFrame(loop);
+}
+timeline.oninput=()=>{time=+timeline.value;setPaused(true)};
+play.onclick=()=>{if(time===13)time=0;setPaused(!paused)};
+document.querySelector('#again').onclick=()=>{time=0;setPaused(false)};
+resize();new ResizeObserver(resize).observe(canvas);requestAnimationFrame(loop);
+</script></html>

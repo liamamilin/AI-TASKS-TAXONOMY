@@ -1,5 +1,5 @@
 {
-  "notice": "runs 收录 Gemini、Grok（Cursor）与 GPT-6 Luna（Codex 子 Agent）的真实作品运行，含首次产物及逐项验收记录。",
+  "notice": "runs 收录 Gemini、Grok（Cursor）、GPT-6 Luna 与 GPT-6.2 Sol（Codex 子 Agent）的真实作品运行，含首次产物及逐项验收记录。",
   "records": [],
   "runs": [
     {
@@ -6131,6 +6131,2446 @@
         }
       ],
       "rawOutput": "首次产物保存在 runs/2026-11-28-codex-luna/orig-fractal-canyon/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-pelican-bicycle-v1",
+      "taskId": "ref-pelican-bicycle",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:58:07Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "画面里同时认得出长嘴水禽和自行车",
+          "pass": true,
+          "evidence": "浏览器画面可辨长嘴水禽和自行车。"
+        },
+        {
+          "name": "轮子在转动",
+          "pass": true,
+          "evidence": "连续取样车轮计算变换，两个车轮的轮辐都持续旋转。"
+        },
+        {
+          "name": "脚踏在转，腿的动作跟着脚踏",
+          "pass": false,
+          "evidence": "脚踏持续旋转，腿仅每半圈切换一次固定姿势；两次切换之间脚端不随踏板连续移动。"
+        }
+      ],
+      "promptSha256": "f2d950b537085dbc1ccf41db2840b878ab5b42f31a24afd1eec2d8e4455b6778",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-pelican-bicycle/v1.html",
+      "artifactSha256": "aceb37e0db193594a972a0817f511fdeab02c3de0d6d3a6cc5272f734d8a6f2a",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-pelican-bicycle/v1.html",
+          "sha256": "aceb37e0db193594a972a0817f511fdeab02c3de0d6d3a6cc5272f734d8a6f2a"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-pelican-bicycle/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-bouncing-ball-hexagon-v1",
+      "taskId": "ref-bouncing-ball-hexagon",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:03:58Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "六边形在转",
+          "pass": true,
+          "evidence": "连续取样六边形角度逐帧增加，边框旋转可见。"
+        },
+        {
+          "name": "球受重力下落并反复碰撞",
+          "pass": true,
+          "evidence": "浏览器实测纵向速度下落后反转，至少 6 次取样出现碰撞闪烁。"
+        },
+        {
+          "name": "球不会穿过边",
+          "pass": true,
+          "evidence": "约 4.6 秒内连续取样 23 次，球外缘最大仍在墙内约 1.6 px。"
+        },
+        {
+          "name": "碰撞后的方向看得出墙也在动，而不是只按静止墙反弹",
+          "pass": true,
+          "evidence": "源码以扣除墙接触点速度后的相对速度计算反弹和切向摩擦。"
+        }
+      ],
+      "promptSha256": "02b93878253e83e527496f95fafaffc25bf6198443562b5a2db63c171c1e5fb0",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-bouncing-ball-hexagon/v1.html",
+      "artifactSha256": "ee6be203a8aa628c54baf796b3511d5ef2fbf0628f6280ce712a8522e6205bca",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-bouncing-ball-hexagon/v1.html",
+          "sha256": "ee6be203a8aa628c54baf796b3511d5ef2fbf0628f6280ce712a8522e6205bca"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-bouncing-ball-hexagon/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-voxel-pagoda-v1",
+      "taskId": "ref-voxel-pagoda",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:05:17Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "看得到宝塔",
+          "pass": true,
+          "evidence": "浏览器首帧清楚显示多层宝塔。"
+        },
+        {
+          "name": "看得到树，其中有樱花",
+          "pass": true,
+          "evidence": "首帧可见粉色樱花树和绿色树木。"
+        },
+        {
+          "name": "场景由许多彩色方块样的体素组成",
+          "pass": true,
+          "evidence": "首帧由大量彩色立方体块组成，建筑、树木和地形都能辨认。"
+        },
+        {
+          "name": "画面不是空白或报错",
+          "pass": false,
+          "evidence": "首帧有画面，但浏览器随后报 sin is not defined，渲染循环停止。"
+        }
+      ],
+      "promptSha256": "ff77a19d76fa230140da967b6a0c474bac87023f333767c347e12fe529a5247b",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-voxel-pagoda/v1.html",
+      "artifactSha256": "b76c98dfeaf9c8c87d975200640ca165b450f61041334306d5cfc0a6e68219e2",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-voxel-pagoda/v1.html",
+          "sha256": "b76c98dfeaf9c8c87d975200640ca165b450f61041334306d5cfc0a6e68219e2"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-voxel-pagoda/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-minecraft-web-v1",
+      "taskId": "ref-minecraft-web",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。现有游戏和桌面参考采用原创名称、素材及界面。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:02:39Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "页面能进入第一人称或等价的可移动视角",
+          "pass": false,
+          "evidence": "初始化因 toolbar.append is not a function 中断，无法进入可移动视角。"
+        },
+        {
+          "name": "能看见不同方块或地形",
+          "pass": false,
+          "evidence": "浏览器实际画布没有正常绘制方块地形。"
+        },
+        {
+          "name": "能看见沙和水一类环境",
+          "pass": false,
+          "evidence": "源码包含沙地、水面对象；初始化异常使生成内容不可见。"
+        },
+        {
+          "name": "没有必须播放的声音文件",
+          "pass": true,
+          "evidence": "源码与交付文件没有需要播放的音源。"
+        }
+      ],
+      "promptSha256": "e2f509879019426cd15f3890875d8d5462911f985d35c7bdfdd15cb89610ac40",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-minecraft-web/v1.html",
+      "artifactSha256": "9640da18ff972407aa7ca06e4447ec355b6c34ac60eddb15941f4b8c5dc50b97",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-minecraft-web/v1.html",
+          "sha256": "9640da18ff972407aa7ca06e4447ec355b6c34ac60eddb15941f4b8c5dc50b97"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-minecraft-web/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-rubiks-cube-v1",
+      "taskId": "ref-rubiks-cube",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:10:35Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "能拖动视角",
+          "pass": true,
+          "evidence": "拖动魔方后，实际浏览器截图中的相机视角改变。"
+        },
+        {
+          "name": "每个转动按钮让对应的面转 90 度",
+          "pass": true,
+          "evidence": "页面生成 U、D、L、R、F、B 及各自的逆向按钮；实测 U 将状态变为 Mixed，源码为相应面构造 90° 旋转。"
+        },
+        {
+          "name": "打乱后魔方变乱，并且记下手顺",
+          "pass": true,
+          "evidence": "在一手 U 后点击 Scramble，画面保留实际生成的 15 手追加记录，共 16 手。"
+        },
+        {
+          "name": "自动还原按记录的逆序进行，而不是重新随机",
+          "pass": true,
+          "evidence": "点击 Auto-solve 后，显示 Reversing 16 recorded moves；源码每 500 ms 从记录末尾取逆向动作。"
+        },
+        {
+          "name": "还原后各面颜色复原",
+          "pass": true,
+          "evidence": "自动还原结束后，浏览器显示 Solved，已核对每块三维位置与旋转，手顺清空。"
+        }
+      ],
+      "promptSha256": "fa096edb7f49a3032029e08d2bcc156c58401437769107c7a1dbaa2cd1862461",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-rubiks-cube/v1.html",
+      "artifactSha256": "b3bc8c25a6ee60ef6f1a546d3222dbe125cbeed84b11938d56e20c62d556f5d3",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-rubiks-cube/v1.html",
+          "sha256": "b3bc8c25a6ee60ef6f1a546d3222dbe125cbeed84b11938d56e20c62d556f5d3"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-rubiks-cube/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-kart-racer-v1",
+      "taskId": "ref-kart-racer",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。现有游戏和桌面参考采用原创名称、素材及界面。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:04:02Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "能开始一局并开车",
+          "pass": true,
+          "evidence": "浏览器加载 Three.js 后按上箭头，速度由 0 升到 44 km/h，名次更新。"
+        },
+        {
+          "name": "有可见赛道",
+          "pass": false,
+          "evidence": "浏览器画面中可见路缘标记，但主要赛道面被岛屿地面遮挡，无法辨认连续赛道。"
+        },
+        {
+          "name": "车不会一开始就掉出世界",
+          "pass": true,
+          "evidence": "浏览器内起步和短时间驾驶时车留在地表，速度与名次有效更新。"
+        },
+        {
+          "name": "有重新开始或完成一圈的反馈",
+          "pass": true,
+          "evidence": "实际点击 Restart 后回到第一名、第一圈、0 km/h 与满加速值。"
+        }
+      ],
+      "promptSha256": "8353c7e650a2787d9ce1e16c11161e40ffdfb79794d52863596a42aac50facd6",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-kart-racer/v1.html",
+      "artifactSha256": "9dc025a6dca9c9c274f9374ee4923da82574be4763d17f6c4a664d354e20c94f",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-kart-racer/v1.html",
+          "sha256": "9dc025a6dca9c9c274f9374ee4923da82574be4763d17f6c4a664d354e20c94f"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-kart-racer/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-meteor-city-v1",
+      "taskId": "ref-meteor-city",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:00:56Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到城市",
+          "pass": true,
+          "evidence": "通过 Three.js 打开可见带窗灯的三维港口楼群。"
+        },
+        {
+          "name": "看得到陨石接近",
+          "pass": true,
+          "evidence": "2 秒浏览器截图显示流星尾迹从上方向城市逼近。"
+        },
+        {
+          "name": "发生一次看得见的撞击",
+          "pass": true,
+          "evidence": "约 3.8 秒切换至落点闪光、扩展冲击波和碎屑阶段，页面阶段文字也更新。"
+        },
+        {
+          "name": "撞击后城市或天空有变化",
+          "pass": true,
+          "evidence": "撞击后出现尘烟，近处建筑的高度与朝向随冲击衰减变化。"
+        }
+      ],
+      "promptSha256": "0fb19e70ab933417b0e8a56268e57c677974a3b93acd2deac34c8f7c774ee6db",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-meteor-city/v1.html",
+      "artifactSha256": "bfeffb44ee5e7bf7139ae6720caa2d2e46dcca26f0552017fc60f57c4b9a39d8",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-meteor-city/v1.html",
+          "sha256": "bfeffb44ee5e7bf7139ae6720caa2d2e46dcca26f0552017fc60f57c4b9a39d8"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-meteor-city/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-supernova-v1",
+      "taskId": "ref-supernova",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:04:57Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "开始时看得到恒星",
+          "pass": true,
+          "evidence": "拖到 0.45 秒，可见发光恒星与不稳定阶段。"
+        },
+        {
+          "name": "随后有膨胀或坍缩",
+          "pass": true,
+          "evidence": "1.8 秒阶段进入核心坍缩，恒星核心形态与初始帧不同。"
+        },
+        {
+          "name": "然后有爆炸",
+          "pass": true,
+          "evidence": "2.6 秒可见爆发冲击阶段，之后进入发散的抛射物阶段。"
+        },
+        {
+          "name": "最后留下和爆炸前不同的残骸或光",
+          "pass": true,
+          "evidence": "9.5 秒进入超新星遗迹，保留扩散尘埃与发光核心。"
+        }
+      ],
+      "promptSha256": "cfb8c6c0185943c303497e24c982382674102275b361570ac77a3ae256846231",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-supernova/v1.html",
+      "artifactSha256": "77f6b52283c85c003ed9b58ad30cea609fdd6c8fd2b6aed746e18c77c457f8f3",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-supernova/v1.html",
+          "sha256": "77f6b52283c85c003ed9b58ad30cea609fdd6c8fd2b6aed746e18c77c457f8f3"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-supernova/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-flappy-bird-v1",
+      "taskId": "ref-flappy-bird",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。现有游戏和桌面参考采用原创名称、素材及界面。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:55:44Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "角色受输入上升",
+          "pass": true,
+          "evidence": "实测按空格后滑翔角色高度坐标由 198 降到 170，角色向上飞。"
+        },
+        {
+          "name": "不操作时会下落",
+          "pass": true,
+          "evidence": "代码逐帧让竖直速度增加，连续不按键后实测角色落到下边界。"
+        },
+        {
+          "name": "障碍会靠近",
+          "pass": true,
+          "evidence": "浏览器内障碍从 x=726.8 向角色移动到 x=707.6。"
+        },
+        {
+          "name": "撞上后当局结束，并能再开一局",
+          "pass": true,
+          "evidence": "落到边界后进入 crashed 并显示 Retry；重开后飞行恢复，分数归零。"
+        }
+      ],
+      "promptSha256": "d37d9349ea8a36ef43feeb504f5a43cfe3b36beacd4e2edd9870a834a214bfe4",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-flappy-bird/v1.html",
+      "artifactSha256": "167ff69c1555fc63d6d3b4307e4d466a053845798edd9fffc1afb10447309550",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-flappy-bird/v1.html",
+          "sha256": "167ff69c1555fc63d6d3b4307e4d466a053845798edd9fffc1afb10447309550"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-flappy-bird/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-tetris-v1",
+      "taskId": "ref-tetris",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。现有游戏和桌面参考采用原创名称、素材及界面。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:00:56Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "方块会按格下落",
+          "pass": true,
+          "evidence": "推进虚拟时钟 930 ms 后活动方块自动下降一行。"
+        },
+        {
+          "name": "旋转不会无故穿出边界",
+          "pass": true,
+          "evidence": "移至左边界并旋转后，碰撞函数返回 false，方块仍在网格内。"
+        },
+        {
+          "name": "填满的一行会消失",
+          "pass": true,
+          "evidence": "让落锁函数填满仅余一格的底行，满行清空、行数加 1、分数加 100。"
+        },
+        {
+          "name": "有结束或重开",
+          "pass": true,
+          "evidence": "点击 New game 后恢复 Playing，网格清空，行数和分数归零。"
+        }
+      ],
+      "promptSha256": "090fdb48240363755d5c0cd5cbef842ded85507a0e06509832438d0df0c29fa1",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-tetris/v1.html",
+      "artifactSha256": "8c4cf3c6a2751db33fa26cc7a046fda1e07f8473a8dc773803ec4cde9cee3276",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-tetris/v1.html",
+          "sha256": "8c4cf3c6a2751db33fa26cc7a046fda1e07f8473a8dc773803ec4cde9cee3276"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-tetris/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-solar-system-v1",
+      "taskId": "ref-solar-system",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:06:19Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到太阳和多颗行星",
+          "pass": true,
+          "evidence": "可辨太阳与从水星到海王星的 8 颗行星。"
+        },
+        {
+          "name": "行星在轨道上移动",
+          "pass": true,
+          "evidence": "浏览器连续帧中的行星位置沿轨道移动。"
+        },
+        {
+          "name": "内侧行星明显快于外侧",
+          "pass": true,
+          "evidence": "计算以真实周期为分母，水星为 88 天，海王星为 59800 天，因此内侧明显更快。"
+        },
+        {
+          "name": "页面没有脚本报错",
+          "pass": true,
+          "evidence": "Chromium 实际绘制并连续更新，页面错误列表为空。"
+        }
+      ],
+      "promptSha256": "737928eb5d48fdabd0a3cfc9a07c5571b50b08c3a5bdd4516f8683b8ce5f33e1",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-solar-system/v1.html",
+      "artifactSha256": "9163e46efe4233272ae9148fdb0e67a47060cd3632b12c281c29b51d63e69a4d",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-solar-system/v1.html",
+          "sha256": "9163e46efe4233272ae9148fdb0e67a47060cd3632b12c281c29b51d63e69a4d"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-solar-system/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-web-os-desktop-v1",
+      "taskId": "ref-web-os-desktop",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。现有游戏和桌面参考采用原创名称、素材及界面。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:07:50Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "有桌面和可点击的图标或菜单",
+          "pass": true,
+          "evidence": "浏览器里实际点击桌面应用栏图标，打开了文本编辑和文件管理。"
+        },
+        {
+          "name": "文本编辑里打出的字还在",
+          "pass": true,
+          "evidence": "输入文本并保存后刷新，重新打开编辑器仍保留输入。"
+        },
+        {
+          "name": "文件列表或画布至少有一个能实际操作",
+          "pass": true,
+          "evidence": "实际筛选出保存的文本文件，并从列表打开、核对了正文。"
+        },
+        {
+          "name": "不是只有一张桌面截图式的静态图",
+          "pass": true,
+          "evidence": "真实窗口打开、编辑、保存和搜索均有可操作反馈。"
+        }
+      ],
+      "promptSha256": "49de34b2eb918e1960ed68ca1c0e670e5f40b068948dc92362bf398b4ea0c869",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-web-os-desktop/v1.html",
+      "artifactSha256": "4e6341047bc5b4cf5b75816ad78ccebd5e149523399bce1ad91cc91d4725a0e8",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-web-os-desktop/v1.html",
+          "sha256": "4e6341047bc5b4cf5b75816ad78ccebd5e149523399bce1ad91cc91d4725a0e8"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-web-os-desktop/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-drowned-gothic-city-v1",
+      "taskId": "ref-drowned-gothic-city",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:59:31Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "满屏是程序生成的画面",
+          "pass": true,
+          "evidence": "Chromium 可打开全幅 WebGL 画布，程序画面可见且持续更新。"
+        },
+        {
+          "name": "看得到高塔和水面",
+          "pass": true,
+          "evidence": "片元着色器绘制尖拱和塔楼，并以独立水面层合成起伏海面。"
+        },
+        {
+          "name": "浪或视角在变化",
+          "pass": true,
+          "evidence": "海面波高和镜头位置由时间变量驱动，连续截图有明显变化。"
+        },
+        {
+          "name": "拖动或默认动画至少一种在动",
+          "pass": true,
+          "evidence": "默认启动 requestAnimationFrame，画面无需拖动即持续变化。"
+        }
+      ],
+      "promptSha256": "01a25b7f67452ce839d64635f241282a346ad9a0eaaea4c81042953e826a81fa",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-drowned-gothic-city/v1.html",
+      "artifactSha256": "b13492f118d910854b25ab55591d88c7041976049b79c4c847a4529cd5755938",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-drowned-gothic-city/v1.html",
+          "sha256": "b13492f118d910854b25ab55591d88c7041976049b79c4c847a4529cd5755938"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-drowned-gothic-city/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-brick-builder-v1",
+      "taskId": "ref-brick-builder",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:07:58Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "能在底板上放下一块",
+          "pass": true,
+          "evidence": "清空底板后，点击有效格点提示 Brick placed on layer 1。"
+        },
+        {
+          "name": "能删掉刚放的块",
+          "pass": true,
+          "evidence": "切换 Remove 后点击刚放的方块，页面提示 Brick removed。"
+        },
+        {
+          "name": "能旋转或换色",
+          "pass": true,
+          "evidence": "点击 Rotate 90° 后，预放置方向按 90° 更新。"
+        },
+        {
+          "name": "镜头可以绕着底板转",
+          "pass": true,
+          "evidence": "拖动模型后，相机方位和底板透视改变。"
+        }
+      ],
+      "promptSha256": "27868d7bf74a4e9c3b3446c17e9be318b216a04ad11469c14b9d9d44355b639a",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-brick-builder/v1.html",
+      "artifactSha256": "5c6efc783dd19a6d7fb1264d471ecf80871e2a524174eae0b05d5b9732629986",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-brick-builder/v1.html",
+          "sha256": "5c6efc783dd19a6d7fb1264d471ecf80871e2a524174eae0b05d5b9732629986"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-brick-builder/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-flight-sim-v1",
+      "taskId": "ref-flight-sim",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:04:02Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到高楼",
+          "pass": true,
+          "evidence": "浏览器起始画面中，航线两侧可见多列有窗格的高楼。"
+        },
+        {
+          "name": "输入能改变飞行方向或高度",
+          "pass": true,
+          "evidence": "实际按住上箭头后高度由 68 米增至约 81 米。"
+        },
+        {
+          "name": "飞一会后楼还在周围，而不是立刻穿出空场景",
+          "pass": true,
+          "evidence": "继续飞行，纵向位置由约 54 米增至约 146 米，截图里航线两侧仍有多栋高楼。"
+        }
+      ],
+      "promptSha256": "db7a6b7ce531dfe9074a06476cd3c3e49d78c79b04dc72bf618d331f81c860c1",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-flight-sim/v1.html",
+      "artifactSha256": "314166de9fbfc324be09dbf77894b7b11689e88a2cd46e35e8fa806a4ecd1876",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-flight-sim/v1.html",
+          "sha256": "314166de9fbfc324be09dbf77894b7b11689e88a2cd46e35e8fa806a4ecd1876"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-flight-sim/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-hand-gesture-particles-v1",
+      "taskId": "ref-hand-gesture-particles",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:02:39Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "能切换至少两种形状",
+          "pass": true,
+          "evidence": "按钮包含 Heart、Saturn 等六种形状，实测点 Saturn 后粒子重新成形。"
+        },
+        {
+          "name": "改颜色后粒子颜色改变",
+          "pass": true,
+          "evidence": "改色为 #ff7623 后粒子实际变色。"
+        },
+        {
+          "name": "摄像头可用时，双手动作会改变粒子展开程度",
+          "pass": false,
+          "evidence": "点击相机入口时，脚本报无法给字符串设置 textContent；模拟采集函数调用次数为零。"
+        }
+      ],
+      "promptSha256": "84a0734fa50e8585ce7294ad7c118d446fab7c0969c89ce69df0888d0065a763",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-hand-gesture-particles/v1.html",
+      "artifactSha256": "316e7c02ce9205b7445f077782cbd9a9d072519369095779109212198871c442",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-hand-gesture-particles/v1.html",
+          "sha256": "316e7c02ce9205b7445f077782cbd9a9d072519369095779109212198871c442"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-hand-gesture-particles/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-tesseract-ball-v1",
+      "taskId": "ref-tesseract-ball",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:03:58Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到超立方体的投影而不是普通立方体一张皮",
+          "pass": true,
+          "evidence": "浏览器画出了 16 个四维顶点连接出的 32 条边，可区分两个立方体截面和连边。"
+        },
+        {
+          "name": "投影在旋转",
+          "pass": true,
+          "evidence": "连续浏览器取样和截图显示四维角度及投影轮廓在改变。"
+        },
+        {
+          "name": "球碰到可见的边界会改变方向",
+          "pass": true,
+          "evidence": "实测球的位置与速度改变，反射发生在投影背后的四维移动边界。"
+        }
+      ],
+      "promptSha256": "9217aaffce053d3b34bc309f3878830e75fe77887d2ec997302181cef8611a72",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-tesseract-ball/v1.html",
+      "artifactSha256": "d38ff546f0a2e8ddcc7ec0bb11f4388aa76c1cad9091114cf968545298168e8d",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-tesseract-ball/v1.html",
+          "sha256": "d38ff546f0a2e8ddcc7ec0bb11f4388aa76c1cad9091114cf968545298168e8d"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-tesseract-ball/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-starship-control-panel-v1",
+      "taskId": "ref-starship-control-panel",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:01:53Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "运行后有仪表、按钮或航迹一类控制台元素",
+          "pass": true,
+          "evidence": "p5.js 空白加载页的首帧可见导航雷达和控制台线框。"
+        },
+        {
+          "name": "有动画或可点击的反馈",
+          "pass": false,
+          "evidence": "首帧绘制报 point is not a function or its return value is not iterable，frameCount 停在 1，动画和交互未运行。"
+        },
+        {
+          "name": "不是空白画布",
+          "pass": true,
+          "evidence": "画布有一帧部分绘制的雷达和控制台元素，截图不是空白。"
+        }
+      ],
+      "promptSha256": "a1194b641655d4524ecb939289fe06fb8ab6179f8b0465ac037133ed6d8c4799",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-starship-control-panel/v1.js",
+      "artifactSha256": "11759bd38a20863b0e0908152e006f7b80f1eb1609b91cae042eb6085bdc67e7",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-starship-control-panel/v1.js",
+          "sha256": "11759bd38a20863b0e0908152e006f7b80f1eb1609b91cae042eb6085bdc67e7"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-starship-control-panel/v1.js。"
+    },
+    {
+      "id": "codex-sol62-ref-ai-world-clock-v1",
+      "taskId": "ref-ai-world-clock",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:54:11Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "表盘是白的",
+          "pass": true,
+          "evidence": "页面白底，透明表盘在白色背景上完整显示。"
+        },
+        {
+          "name": "分针指向 2，时针指向 10",
+          "pass": true,
+          "evidence": "计算样式显示时针转 305°、分针转 60°，对应 10:10。"
+        },
+        {
+          "name": "秒针在转",
+          "pass": true,
+          "evidence": "将 60 秒 CSS 动画推进到 1.95 秒，秒针由 0° 转到 6°。"
+        },
+        {
+          "name": "把窗口缩窄后表盘仍完整",
+          "pass": true,
+          "evidence": "窗口缩到 280 px，表盘居中，约 218 px 宽，未裁切。"
+        }
+      ],
+      "promptSha256": "400eefb0eb1aaded20a7875887dada8bc09b2b58454b79ad69865057621cd5df",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-ai-world-clock/v1.html",
+      "artifactSha256": "57bbd1d8cf9ce0f4c914b0b3ef1a05db603404a4c17215859d399db06136fc97",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-ai-world-clock/v1.html",
+          "sha256": "57bbd1d8cf9ce0f4c914b0b3ef1a05db603404a4c17215859d399db06136fc97"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-ai-world-clock/v1.html。"
+    },
+    {
+      "id": "codex-sol62-ref-mars-round-trip-v1",
+      "taskId": "ref-mars-round-trip",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:09:20Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到地球和火星",
+          "pass": true,
+          "evidence": "Three.js 展示并标注地球、火星及各自轨道。"
+        },
+        {
+          "name": "飞行器离开地球",
+          "pass": true,
+          "evidence": "调整到 135 天时可见飞行器已沿去程轨道离开地球。"
+        },
+        {
+          "name": "到达火星",
+          "pass": true,
+          "evidence": "到 259 天时进入驻留火星阶段。"
+        },
+        {
+          "name": "之后又离开火星回到地球",
+          "pass": true,
+          "evidence": "第 715 天已进入返程，继续播放至终点后页面实测显示 Mission complete · Back on Earth。"
+        }
+      ],
+      "promptSha256": "a1f1a335a4e3b0e01c03e51f5195f196835275566dfcaccec82b8a20ecc8e50e",
+      "artifact": "runs/2026-11-28-codex-sol62/ref-mars-round-trip/v1.html",
+      "artifactSha256": "ae9504c8eb6c25c8b1f15f259bffcc7f9bfeefd253819360b1d8f8ff68a366f4",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/ref-mars-round-trip/v1.html",
+          "sha256": "ae9504c8eb6c25c8b1f15f259bffcc7f9bfeefd253819360b1d8f8ff68a366f4"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/ref-mars-round-trip/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-lantern-bridge-v1",
+      "taskId": "orig-lantern-bridge",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:55:44Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "数得清四盏灯笼和两团倒影",
+          "pass": true,
+          "evidence": "内嵌 SVG 显示桥上 3 盏灯、檐下 1 盏灯和 2 团倒影。"
+        },
+        {
+          "name": "灯笼在摇",
+          "pass": true,
+          "evidence": "浏览器计算样式显示四个灯笼均由 swing 动画驱动，连续截图可见摇动。"
+        },
+        {
+          "name": "倒影比灯笼淡",
+          "pass": true,
+          "evidence": "两团水中倒影使用较低填充透明度，实际画面比灯体淡。"
+        },
+        {
+          "name": "断网打开仍然能看",
+          "pass": true,
+          "evidence": "阻断外部网络后仍渲染和播放动画，浏览器资源列表无外部文件。"
+        }
+      ],
+      "promptSha256": "0b008829ab294f2540dda3fe025cd1826e4f8778bdeabb9a71a1ea162245bfcb",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-lantern-bridge/v1.html",
+      "artifactSha256": "43521e16597a9a6a0b22bdf2a01da8193713a6dd7f84b87b5c25d78f1a78f582",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-lantern-bridge/v1.html",
+          "sha256": "43521e16597a9a6a0b22bdf2a01da8193713a6dd7f84b87b5c25d78f1a78f582"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-lantern-bridge/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-ticket-json-v1",
+      "taskId": "orig-ticket-json",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:54:11Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "是合法 JSON",
+          "pass": true,
+          "evidence": "标准 JSON 解析器成功读取一个对象。"
+        },
+        {
+          "name": "seat 等于「甲区 12 排 8 座」",
+          "pass": true,
+          "evidence": "seat 精确为甲区 12 排 8 座。"
+        },
+        {
+          "name": "startsAt 等于「19:30」",
+          "pass": true,
+          "evidence": "startsAt 精确为 19:30。"
+        },
+        {
+          "name": "priceYuan 等于 40",
+          "pass": true,
+          "evidence": "priceYuan 为数值 40。"
+        }
+      ],
+      "promptSha256": "8235c6504131e05bbd8f7a14ee1dc29f0d425440acb0e1569bfc39661a8b4c72",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-ticket-json/v1.json",
+      "artifactSha256": "5b00189f4507eac76f38e3d1e830e19cc423bfc8e2b264c438184371af98158b",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-ticket-json/v1.json",
+          "sha256": "5b00189f4507eac76f38e3d1e830e19cc423bfc8e2b264c438184371af98158b"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-ticket-json/v1.json。"
+    },
+    {
+      "id": "codex-sol62-orig-ferry-v1",
+      "taskId": "orig-ferry",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:54:21Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四样东西一开始都在左岸",
+          "pass": true,
+          "evidence": "初始左岸有摆渡人、猫、鱼和鱼食。"
+        },
+        {
+          "name": "一次只能再带一件",
+          "pass": true,
+          "evidence": "先后点选猫和鱼只保留鱼，摆渡人最多带一个乘客。"
+        },
+        {
+          "name": "非法组合会被拒绝",
+          "pass": true,
+          "evidence": "只带摆渡人出发，页面报告两条规则冲突，取消动作。"
+        },
+        {
+          "name": "存在一条能全部过河的玩法",
+          "pass": true,
+          "evidence": "实测鱼、空、猫、鱼、鱼食、空、鱼的路线，7 次后全员抵达右岸。"
+        }
+      ],
+      "promptSha256": "e84fd6aa8b6ec34e39f169569543e68c4ff70415c077bd8fa270f19b7de0b2bc",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-ferry/v1.html",
+      "artifactSha256": "db459e07320e33224906fce9a9bb82ce7b3dd0f3f4417c15d3bf785caa161f9a",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-ferry/v1.html",
+          "sha256": "db459e07320e33224906fce9a9bb82ce7b3dd0f3f4417c15d3bf785caa161f9a"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-ferry/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-three-lamps-v1",
+      "taskId": "orig-three-lamps",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:55:44Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "打开时三盏都灭",
+          "pass": true,
+          "evidence": "浏览器初始亮灯元素数为 0。"
+        },
+        {
+          "name": "只按 A 后第一和第二盏亮",
+          "pass": true,
+          "evidence": "按 A 后只有 1、2 两盏亮。"
+        },
+        {
+          "name": "在此基础上按 C 后，亮着的是第二和第三盏",
+          "pass": true,
+          "evidence": "再按 C 后只有 2、3 两盏亮。"
+        },
+        {
+          "name": "再按一次 A 能把第二盏关掉",
+          "pass": true,
+          "evidence": "再按 A 后只有 1、3 两盏亮，第二盏熄灭。"
+        }
+      ],
+      "promptSha256": "b22a09957cbb47dd93676a47cac883d611c9e4b53b4558cb2ada4ae6b8164411",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-three-lamps/v1.html",
+      "artifactSha256": "488383ef2a566b6c3e62b7192b758ed08a1ec92246008ce158d603890bc129fe",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-three-lamps/v1.html",
+          "sha256": "488383ef2a566b6c3e62b7192b758ed08a1ec92246008ce158d603890bc129fe"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-three-lamps/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-tea-timer-v1",
+      "taskId": "orig-tea-timer",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:54:11Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "三项都有自己的剩余时间",
+          "pass": true,
+          "evidence": "三个分区初值为 08:00、02:00、01:00。"
+        },
+        {
+          "name": "同时开始时互不等待",
+          "pass": true,
+          "evidence": "都点开始后推进 5 秒，三个读数同时减少 5 秒。"
+        },
+        {
+          "name": "洗杯先结束，烧水仍在走",
+          "pass": true,
+          "evidence": "推进约 120 秒，洗杯归零，烧水剩 06:00。"
+        },
+        {
+          "name": "三项都结束后出现可以泡了",
+          "pass": true,
+          "evidence": "推进到 480 秒后显示可以泡了。"
+        }
+      ],
+      "promptSha256": "0ff30f1b91689cef39a0fb7bb4640be8d99d2bf494ea8a68efa9e5cc0fb37181",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-tea-timer/v1.html",
+      "artifactSha256": "761fe9b1fd455eab5f8e0866cb4bc88bdee60423d424fcc5dce5d3613446cd96",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-tea-timer/v1.html",
+          "sha256": "761fe9b1fd455eab5f8e0866cb4bc88bdee60423d424fcc5dce5d3613446cd96"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-tea-timer/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-plaque-v1",
+      "taskId": "orig-plaque",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:54:21Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "三行文字都在且顺序正确",
+          "pass": true,
+          "evidence": "打印文本依次为展品 No. 014、门外那盏灯、先加热再进门。"
+        },
+        {
+          "name": "没有多出来的说明段落",
+          "pass": true,
+          "evidence": "HTML 主体和 Chromium 打印均只含题面指定的三行。"
+        },
+        {
+          "name": "打印预览仍是一张卡片",
+          "pass": true,
+          "evidence": "Chromium 打印输出 1 页，展签作为单卡呈现。"
+        }
+      ],
+      "promptSha256": "50c60252546dcfb2c25b296982c95c3e7cb347bbcadc4f67b2807757ae4dbcd6",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-plaque/v1.html",
+      "artifactSha256": "218fa9b9f70cbc26b48e5d3936d51f52ec3f5b6289a94e96cb2dabb369773a27",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-plaque/v1.html",
+          "sha256": "218fa9b9f70cbc26b48e5d3936d51f52ec3f5b6289a94e96cb2dabb369773a27"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-plaque/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n01-lost-found-v1",
+      "taskId": "orig-n01-lost-found",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:57:50Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四行按首次出现排序，A01 采用源行 4",
+          "pass": true,
+          "evidence": "导出按首次出现顺序列出 A01–A04；A01 取源行 4 的日期和数量 2。"
+        },
+        {
+          "name": "0 被保留，坏日期和空数量被记下来",
+          "pass": true,
+          "evidence": "保留 A02 的 0，问题清单记录无效日期、空数量及负值。"
+        },
+        {
+          "name": "带逗号的物品名重读仍是一格",
+          "pass": true,
+          "evidence": "拿标准 CSV 解析器重读时，纸伞,蓝色为单个字段。"
+        },
+        {
+          "name": "改掉 A02 的数量后导出跟着变",
+          "pass": true,
+          "evidence": "把输入 A02 数量改成 7 后点击清洗，导出对应值更新为 7。"
+        }
+      ],
+      "promptSha256": "9007e0716f2974292d82f0ec17a072d0d15a44ab0e97251f75704e649019647a",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n01-lost-found/index.html",
+      "artifactSha256": "5b751fb49ddda48f6ba336a76b31a889059e9aeda107dae8a9dbbcdc2ada2a54",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n01-lost-found/README.md",
+          "sha256": "693e3797a4dcdac15241b64e490dacc154a9c7b59b4c239e2c3e6841e5176e5c"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n01-lost-found/cleaned.csv",
+          "sha256": "757fdee7904db3420d477d4d5bef3946a86d4dfb4e59ea221c0c44fbf14bdaa1"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n01-lost-found/index.html",
+          "sha256": "5b751fb49ddda48f6ba336a76b31a889059e9aeda107dae8a9dbbcdc2ada2a54"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n01-lost-found/issues.json",
+          "sha256": "2fef59fa2baa9cc5833c6e3a5d83ed601e458554e26b61dbdbbb5432a2a49daf"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n01-lost-found/index.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n03-rain-booklet-v1",
+      "taskId": "orig-n03-rain-booklet",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:58:07Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "PDF 正好两页且接近 A5",
+          "pass": true,
+          "evidence": "提交的 booklet.pdf 含两页矢量文本，均约 148.2 × 209.9 mm。"
+        },
+        {
+          "name": "三个站点的时间和限制都在",
+          "pass": true,
+          "evidence": "第一页含三站时间、限 30 份、仅演示、不接收食品、室内雨备、不需预约等条件。"
+        },
+        {
+          "name": "摊主四个时点在第二页",
+          "pass": true,
+          "evidence": "第二页有 12:20、12:50、17:00、17:20 四个工作时点，公众时段在第一页。"
+        },
+        {
+          "name": "没有网页按钮或浏览器页眉",
+          "pass": true,
+          "evidence": "检查提交 PDF 及重新打印页，正文清楚，未出现默认打印页眉、按钮或网址。"
+        }
+      ],
+      "promptSha256": "07b985cf41635377baaa3cff65de5f095b14dc0e7646e666024b66b2c6caa7d6",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n03-rain-booklet/print.html",
+      "artifactSha256": "0ce36dacb6cb0f92e64de6471c39a8920fc167ffe14bede94d619a29d33f6943",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n03-rain-booklet/README.md",
+          "sha256": "40be9d244ae3b199f8a9ed0df8f41a187c3c4449ccf9e6cdd89a190477cf127f"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n03-rain-booklet/booklet.pdf",
+          "sha256": "e4afb59b18f70e3447ae8654441d246bf85747ac6906a2590067124cae6a5565"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n03-rain-booklet/print.html",
+          "sha256": "0ce36dacb6cb0f92e64de6471c39a8920fc167ffe14bede94d619a29d33f6943"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n03-rain-booklet/print.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n04-paper-roster-v1",
+      "taskId": "orig-n04-paper-roster",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:56:26Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四班各两人且都在可用时间内",
+          "pass": true,
+          "evidence": "实测导出四班各两人，8 人次全在各人可用班次内。"
+        },
+        {
+          "name": "每班有钥匙员，没有相邻班",
+          "pass": true,
+          "evidence": "逐班含钥匙员，逐人核对最多 2 班且没有相邻班。"
+        },
+        {
+          "name": "清空甲的班次后明确无解",
+          "pass": true,
+          "evidence": "取消甲的 S1/S3 可用性后报告二班缺钥匙员、排班无解，并禁用旧结果下载。"
+        },
+        {
+          "name": "恢复后还能再生成",
+          "pass": true,
+          "evidence": "恢复甲的可用性重新生成后，下载结果和初始有效排班一致。"
+        }
+      ],
+      "promptSha256": "557c6164ed6fb6626a5182eb9f208462ca1f35497d6832d4b2bee0acacaafb5e",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n04-paper-roster/index.html",
+      "artifactSha256": "9566945c604d62b35de12c3aa76508f92e81ed8e1d158d87ef1a20d074b0a39e",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n04-paper-roster/README.md",
+          "sha256": "c177818011c7742860b90c1ed8ffc3c88d93831234c2840244ea8616f95f9b14"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n04-paper-roster/index.html",
+          "sha256": "9566945c604d62b35de12c3aa76508f92e81ed8e1d158d87ef1a20d074b0a39e"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n04-paper-roster/roster.json",
+          "sha256": "fb4ebb81ec20669ebed871b4527d775b11a48981b1313c8935b5afcdc7df7ca5"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n04-paper-roster/index.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n05-subtitle-v1",
+      "taskId": "orig-n05-subtitle",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:57:50Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "第一条被丢弃，其余三段时间正确",
+          "pass": true,
+          "evidence": "附带的 report.json 丢弃源第 1 条，其余三段时间为 300–2300、2100–3300、4300–6300 ms。"
+        },
+        {
+          "name": "SRT 连续编号，VTT 用点号毫秒",
+          "pass": true,
+          "evidence": "提交的 SRT 连续编号 1–3，VTT 用 WEBVTT 头和毫秒小数点，原样保留标签字符串。"
+        },
+        {
+          "name": "只报告 2 与 3 重叠 200 毫秒",
+          "pass": true,
+          "evidence": "提交的报告只包含源条目 2 与 3 的 200 ms 重叠。"
+        },
+        {
+          "name": "2.2 秒两条、2.3 秒一条，改成 0 后导出改变",
+          "pass": false,
+          "evidence": "浏览器报 screen.replaceChildren is not a function，时间游标和改偏移后导出流程都未跑通。"
+        }
+      ],
+      "promptSha256": "bb1865ae01c32959e26a8d8ce7b428e4129b10d681ea85c42d347fe83f8589af",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n05-subtitle/index.html",
+      "artifactSha256": "091eaa4bc0847299a5633b1d34aa8d78c6dcdeb6cc1169ff37da9a613af799ea",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n05-subtitle/README.md",
+          "sha256": "cfdedbece73ee7936d375331ab06e01cd0018d77cb830fa9420ab495110a6de4"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n05-subtitle/corrected.srt",
+          "sha256": "4c4828b606cb76299ce9b7b6c0d73a199d7f5583bf26acdac55166d3f9749c61"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n05-subtitle/corrected.vtt",
+          "sha256": "c9ca508ef35102da53614286f9e4d32ca5aaa40e82eb3a87bc8abb9106f0ed1a"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n05-subtitle/index.html",
+          "sha256": "091eaa4bc0847299a5633b1d34aa8d78c6dcdeb6cc1169ff37da9a613af799ea"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n05-subtitle/report.json",
+          "sha256": "37eaaf3916bf63a7c6c5f2adae6a27e314bb5a0864f48982a1d7316adb741c08"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n05-subtitle/index.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n02-pastry-waste-v1",
+      "taskId": "orig-n02-pastry-waste",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:55:25Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "全量月牙饼剩余 5，分母是 20 不是 32",
+          "pass": true,
+          "evidence": "全量导出显示月牙饼可计算剩余 5，分母字段为 20，剩余率 25%。"
+        },
+        {
+          "name": "星星酥剩余 4/26，合计可计算剩余 9",
+          "pass": true,
+          "evidence": "星星酥可计算剩余 4、分母 26，合计剩余 9。"
+        },
+        {
+          "name": "4 月 2 日月牙饼显示未知",
+          "pass": true,
+          "evidence": "切换至 4 月 2 日，月牙饼剩余及剩余率导出为 null，页面显示未知。"
+        },
+        {
+          "name": "条形图从 0 起，导出与页面一致",
+          "pass": true,
+          "evidence": "图轴从 0 起，筛选后的两类展示与 JSON 导出数值一致。"
+        }
+      ],
+      "promptSha256": "7705f0fcacd6c7b4e460696235802c6ec02e15685e4142fdab72a8890098ba7a",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n02-pastry-waste/index.html",
+      "artifactSha256": "9ff9c71ecbf2c3891e78f36e41ca9bcb0ae9591770bd8faa680961d22143233b",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n02-pastry-waste/README.md",
+          "sha256": "048a6091ad96bee99f1069215c511d6135116a6abdae7cf7ee8c7281e5a17ead"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n02-pastry-waste/index.html",
+          "sha256": "9ff9c71ecbf2c3891e78f36e41ca9bcb0ae9591770bd8faa680961d22143233b"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n02-pastry-waste/summary.json",
+          "sha256": "c80886a333d5fb4554375408b5001ec0c18fa1123d45d81c084ef3c9ccb06f9b"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n02-pastry-waste/index.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n06-rename-v1",
+      "taskId": "orig-n06-rename",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:58:32Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "冲突计划拦住且三个文件哈希不变",
+          "pass": true,
+          "evidence": "在产物副本运行冲突计划及应用，均返回 1，三文件快照完全一致。"
+        },
+        {
+          "name": "修复后只改红蓝，cloud 字节不变",
+          "pass": true,
+          "evidence": "用有效计划执行后，只重命名红蓝；cloud 路径和 SHA-256 保持一致。"
+        },
+        {
+          "name": "撤销后路径和字节恢复",
+          "pass": true,
+          "evidence": "执行 undo 后三个原路径和实际内容 SHA-256 全部恢复。"
+        },
+        {
+          "name": "拒绝目录外路径，不用今天补日期",
+          "pass": true,
+          "evidence": "实际尝试 ../IMG_01.jpg 及缺日期的清单，均被拒绝且文件未变化。"
+        }
+      ],
+      "promptSha256": "96be29e3dc7bc2871faa6bfaa55cc81998a948941352de40498c13f873fc5c2f",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/index.html",
+      "artifactSha256": "a3bebec25c28fd98929ac000342f0644e4480a55211a65350d6bbec53550f024",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/README.md",
+          "sha256": "3ba300ef3f9dc282fd8bcba728c1563c2c36e9152dbc146a85724b6e7b9a441b"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/index.html",
+          "sha256": "a3bebec25c28fd98929ac000342f0644e4480a55211a65350d6bbec53550f024"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/log.json",
+          "sha256": "9e6e4e29c4dbfc5e0568980b7de3b4c618a6f720c4ca7c8c2f5159cd528a515d"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/manifest-conflict.json",
+          "sha256": "55ee287c05d1fb4153660887df69bb5c75a6b8b4a0c68f69772f0a07b5ce282b"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/manifest-invalid.json",
+          "sha256": "1ce929c3211d90a419a2b7a5e1e0b73f498f2dff35b1781d4329e0620a82b78f"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/manifest.json",
+          "sha256": "5f1c25ce244a0ab5c967609eb7acbf52c87e86bfa0819c111be33245baac4f63"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/plan.json",
+          "sha256": "4af1d81a3222868404dbd07b76112b54027fbcc16ff8efcbbdc4610167716ba8"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/rename_tool.py",
+          "sha256": "f3cbafc9082935bfa34b84138099a7c0d1299888d86d5e7ac36c6f962eb2a582"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/sandbox/2026-04-01_cloud.jpg",
+          "sha256": "61b822fd86521785323f342ba64b7e48ed727123a8486592315829c3135f78a1"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/sandbox/IMG_01.jpg",
+          "sha256": "2a191a15a62a8dbc363e560a3de8801905e31681df8ca59e9ddec99f687c5d6b"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/sandbox/IMG_02.jpg",
+          "sha256": "3168bffb0b2ac59970f8ee6af97de08c1b37a13897ea396ff60700a2ae2bcabf"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n06-rename/undo.json",
+          "sha256": "c84b260620f631335e7b101a62562db1011a4b5f84bd22c6012895990a010165"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n06-rename/index.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n07-seed-ledger-v1",
+      "taskId": "orig-n07-seed-ledger",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:57:50Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "第二次借出被拒绝且不记事件",
+          "pass": false,
+          "evidence": "第二次借出没有新增有效事件，但页面事件区报错，浏览器未能显示明确的拒绝反馈。"
+        },
+        {
+          "name": "撤销只收回还，库存回到 1 和 1",
+          "pass": true,
+          "evidence": "归还后库存变为 1/3，撤销后回到 1/1，导出保留有效借出和明确撤销标识。"
+        },
+        {
+          "name": "刷新保持，重置恢复，非法数量不入账",
+          "pass": true,
+          "evidence": "刷新后导出值相同、数量 0 不入账、重置恢复 3/1 及空事件。"
+        },
+        {
+          "name": "导出事件重放与页面一致",
+          "pass": true,
+          "evidence": "将有效事件和撤销标识独立用于重算，等于页面库存 1/1。"
+        }
+      ],
+      "promptSha256": "83ed4b184e9de2613c69997131951e515386be3f389ab843a4f5267a27db0302",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n07-seed-ledger/index.html",
+      "artifactSha256": "bccdd4fd7cb9e3d825c6cc90c45bff2b8278c77cce17d73d9fe7a37c52f7e8cb",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n07-seed-ledger/README.md",
+          "sha256": "3780e524e61da3fff9de7db376b9c47bef572c64f451bc48cc879b58807dbbba"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n07-seed-ledger/index.html",
+          "sha256": "bccdd4fd7cb9e3d825c6cc90c45bff2b8278c77cce17d73d9fe7a37c52f7e8cb"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n07-seed-ledger/ledger.json",
+          "sha256": "118d28cbe3ead471a1372ab85eee887bf912c7d8029665a8c323a4de528aaa38"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n07-seed-ledger/index.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n08-repair-form-v1",
+      "taskId": "orig-n08-repair-form",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:56:27Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四个样例按优先级分流",
+          "pass": true,
+          "evidence": "四个样例分别实测为纸艺桌、缝补桌、危险拒收及咨询桌。"
+        },
+        {
+          "name": "空值、未选和超长被拒绝且原值还在",
+          "pass": true,
+          "evidence": "空名称、未选危险项、41 字名称均被拒绝，填写的备注仍保留。"
+        },
+        {
+          "name": "键盘能完成填写、提交、返回和下载",
+          "pass": true,
+          "evidence": "键盘走通下拉、单选、提交、下载和返回；焦点返回物品名称。"
+        },
+        {
+          "name": "回执与输入一致，没有外发",
+          "pass": true,
+          "evidence": "实测回执保留输入和备注、分流纸艺桌及 CATEGORY_PAPER，流程未访问外部网络。"
+        }
+      ],
+      "promptSha256": "69055853894a468c8c9c25f1e5f074eaa3d3e143fd32ceb7de551dceef74d0ca",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n08-repair-form/index.html",
+      "artifactSha256": "55b26016440cd68ed2ab11b3bb5e2e3661287cf73e37b149798fe0eabd41a81b",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n08-repair-form/README.md",
+          "sha256": "752ec237145199a3458fc742e71ff2b98b60ed710bb54742354e3578cbc0128a"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n08-repair-form/index.html",
+          "sha256": "55b26016440cd68ed2ab11b3bb5e2e3661287cf73e37b149798fe0eabd41a81b"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n08-repair-form/receipt.json",
+          "sha256": "fbfe7f1b8b40118a4b6224e6f80ade8c599fe97033cb51520e166aa3836fd71e"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n08-repair-form/index.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n09-comma-diff-v1",
+      "taskId": "orig-n09-comma-diff",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:56:14Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "差异能拼回原文和改文",
+          "pass": true,
+          "evidence": "将默认差异分段去掉 insert 或 delete 后，分别可拼回原文与改文。"
+        },
+        {
+          "name": "默认代价 8，短例子代价 1",
+          "pass": true,
+          "evidence": "默认代价为 8，纸船→小纸船的极小样例代价为 1。"
+        },
+        {
+          "name": "安全探针保持为文字",
+          "pass": true,
+          "evidence": "安全样例中的 script 标签按原字符串显示，输出内没有实际脚本元素。"
+        },
+        {
+          "name": "改字后导出跟着变",
+          "pass": true,
+          "evidence": "改文后再次下载，new、segments 和 cost 随之改变。"
+        }
+      ],
+      "promptSha256": "7c5ddc48d48653a27fd04be0324905cd112d642fdec2cd638710b149fe13ad2d",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n09-comma-diff/index.html",
+      "artifactSha256": "29afe977dba2bb617d07b3a3575f3b0998348cfd744c5f57d00cf5803bf6f25b",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n09-comma-diff/README.md",
+          "sha256": "c15e68067e0be803f3162942f87fe2bae56083f567cf07277f54f0e9035ebf29"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n09-comma-diff/diff.json",
+          "sha256": "164fa0ecbd1edb3df8c830e2446619b42c7b80ca168d318dd3343f5c52b2c694"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n09-comma-diff/index.html",
+          "sha256": "29afe977dba2bb617d07b3a3575f3b0998348cfd744c5f57d00cf5803bf6f25b"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n09-comma-diff/index.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n10-midnight-post-v1",
+      "taskId": "orig-n10-midnight-post",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:58:46Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "七节点和三条结局都可达",
+          "pass": true,
+          "evidence": "核对七节点和选项图，实际依次走通守候、放下和送达三类结局。"
+        },
+        {
+          "name": "花掉邮票后不能寄给明天",
+          "pass": true,
+          "evidence": "在柜台花邮票后，分信台的寄给明天按钮禁用；保留邮票可走送达线。"
+        },
+        {
+          "name": "后退恢复邮票，重读回到初态",
+          "pass": true,
+          "evidence": "后退两步后邮票恢复为 1，可改选保留；重读回门厅并清空日志。"
+        },
+        {
+          "name": "正文长度合格，日志能重放",
+          "pass": true,
+          "evidence": "逐节点测得 85–94 个汉字，按下载的选项日志可重放至 E2 和 0 枚邮票。"
+        }
+      ],
+      "promptSha256": "7f8575d0a5c356606b3ddab5dd7684bf83c2d2574ccd5fc80e8b03b4dc2def6c",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n10-midnight-post/index.html",
+      "artifactSha256": "eb15604c3747579abcbd65c20331a54fa0623c2f41fdf887a2e1018aab4847e6",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n10-midnight-post/README.md",
+          "sha256": "0588f061a9ea41f8b7bfea52d1e26d6e144a910e687482cc6cffb63558913872"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n10-midnight-post/index.html",
+          "sha256": "eb15604c3747579abcbd65c20331a54fa0623c2f41fdf887a2e1018aab4847e6"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n10-midnight-post/reading-log.json",
+          "sha256": "8c1b7141092a309cb24e78f6bcba3a208bdde09d01cf1d964bcfc066723390f8"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n10-midnight-post/story.json",
+          "sha256": "c9a2880c8ba47812835359a21aa0d1debf06705006e3d9652367a9038e9033e5"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n10-midnight-post/index.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n15-pocket-notes-v1",
+      "taskId": "orig-n15-pocket-notes",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:55:25Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "三个探针的编号正确",
+          "pass": true,
+          "evidence": "蓝厅 纸船命中 C1、C4，蓝厅配库存命中 C2，绿厅结果为 0。"
+        },
+        {
+          "name": "片段能回到原便签",
+          "pass": true,
+          "evidence": "结果卡显示原便签的 ID、标题、分词高亮及可在原文列表定位的完整片段。"
+        },
+        {
+          "name": "钉住、导出和 HTML 都按规则",
+          "pass": true,
+          "evidence": "固定 C1、C2 后第三项按钮禁用。重新查询下载的 results.json 为 C1、C4，页面以文本节点写入便签。"
+        }
+      ],
+      "promptSha256": "56b8a3995ee1b931c22abf8e18d39b2cd63f0e43483bdf2b787258eb67d452c4",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n15-pocket-notes/index.html",
+      "artifactSha256": "42d1dbf3b933feda3190dd3ec9e2bd55574372c2d0da83687ca7c9201fe6efa2",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n15-pocket-notes/README.md",
+          "sha256": "887c6db7841c3b8440ece3b918c02f9c0686e89869411bbecb8b97126eb40557"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n15-pocket-notes/index.html",
+          "sha256": "42d1dbf3b933feda3190dd3ec9e2bd55574372c2d0da83687ca7c9201fe6efa2"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n15-pocket-notes/results.json",
+          "sha256": "0637552e893055ca3f3904eea90d9d6e927aadd5f1fbca7dafb721450eebfe64"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n15-pocket-notes/index.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n16-revision-v1",
+      "taskId": "orig-n16-revision",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:57:22Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "修订后的三段时间首尾相接",
+          "pass": true,
+          "evidence": "修订流程显示 10:30–10:40、10:40–11:30、11:30–11:40，首尾相接。"
+        },
+        {
+          "name": "纸张数量在三个视图里一致",
+          "pass": false,
+          "evidence": "物资单显示总需 36、需补 26，公告和流程表未展示纸张数量，无法核对三视图纸量一致。"
+        },
+        {
+          "name": "非目标字段不改",
+          "pass": true,
+          "evidence": "导出核对标题、日期、地点、主持人编号及库存均保留。"
+        },
+        {
+          "name": "人数改成 2 时不出现负补货",
+          "pass": true,
+          "evidence": "人数改为 2 后显示需纸 6、需补 0，切回原版仍为 8 人及原纸量。"
+        }
+      ],
+      "promptSha256": "4bc25a7dd8ac9af021a55a5f565f3e05582f6e075a433ba539160552286b231d",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n16-revision/change.html",
+      "artifactSha256": "49bf0eba0c66bd316e5ca2c4870aaef5b77d864330591ae042d513e664344d31",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n16-revision/README.md",
+          "sha256": "ff3e6fd4b29a0b9af1c32cae84c2b534b86d67db0e392fc1c87e9d4ce45a7c49"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n16-revision/change-log.json",
+          "sha256": "6d2486c36a4b8c1313a5bb7b1931a583a62e14e0457b52fd83a294c823710e5e"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n16-revision/change.html",
+          "sha256": "49bf0eba0c66bd316e5ca2c4870aaef5b77d864330591ae042d513e664344d31"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n16-revision/revised.json",
+          "sha256": "8bde47c0e1dc7203141e642376ca8eda441b9722806668bec3aaccef5eb3bdfd"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n16-revision/change.html。"
+    },
+    {
+      "id": "codex-sol62-orig-n14-sound-postcard-v1",
+      "taskId": "orig-n14-sound-postcard",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:55:44Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "WAV 格式和峰值符合要求",
+          "pass": true,
+          "evidence": "WAV 为 8 秒、单声道、22050 Hz、16-bit PCM，共 176400 帧，峰值 15686。"
+        },
+        {
+          "name": "声段位置正确且两次字节相同",
+          "pass": true,
+          "evidence": "两次独立合成的 SHA-256 与提交文件完全相同，非静音区为 0.5–1.3、2–4、5–7 秒。"
+        },
+        {
+          "name": "播放页不自动开始",
+          "pass": true,
+          "evidence": "初次加载音频停在 0 秒且未自动播放，交互启动后计时推进。"
+        }
+      ],
+      "promptSha256": "736f5983b854004693fcb27f2997fffa3a3cd90616cd127cf462216a131e871c",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-n14-sound-postcard/index.html",
+      "artifactSha256": "ba0fd789ffe895e1b274e4900b15357761dd80d3b7f0e5989326fc67f5ebe4de",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n14-sound-postcard/README.md",
+          "sha256": "3a37287724b1711a309752c60e01f94136c4a9da4817770360a23373e536ea79"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n14-sound-postcard/cue-sheet.json",
+          "sha256": "77fc7b1139f554581fd4cf213dd29dc13d4ad93d08e4af5058cfb834d5c4ff38"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n14-sound-postcard/index.html",
+          "sha256": "ba0fd789ffe895e1b274e4900b15357761dd80d3b7f0e5989326fc67f5ebe4de"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n14-sound-postcard/postcard.wav",
+          "sha256": "68a426358f520f37c8063eb4935e3fe0ffe94d29a8dcaaf7f4e1743c61264e04"
+        },
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-n14-sound-postcard/synth.py",
+          "sha256": "4f4e5b091c84603bda073a488632652fce780e2f2f7034e1093db9e3409239d1"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-n14-sound-postcard/index.html。"
+    },
+    {
+      "id": "codex-sol62-orig-pendulum-wave-v1",
+      "taskId": "orig-pendulum-wave",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:54:11Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "画面中清楚看到 15 颗摆球并有连续波形变化",
+          "pass": true,
+          "evidence": "Canvas 绘制 15 个不同周期的摆球，连续截图能看到摆列波形变化。"
+        },
+        {
+          "name": "切换俯视/正视视图正常变化",
+          "pass": true,
+          "evidence": "视角按钮从正视切换到俯视，绘制状态随即改变。"
+        },
+        {
+          "name": "暂停、齐步释放与倍速滑块都立即生效",
+          "pass": true,
+          "evidence": "暂停后模拟时间保持 0.642 秒，齐步释放归零，倍速滑块更新至 2×。"
+        }
+      ],
+      "promptSha256": "a1176736dfe97af05ef6b14798453c68209c4e3bee6ec5d2f0bab8780d188ee1",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-pendulum-wave/v1.html",
+      "artifactSha256": "83101c2d709243dbfa37f6e18bf47f281154eda6da175e509b38a4d804cd2f6f",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-pendulum-wave/v1.html",
+          "sha256": "83101c2d709243dbfa37f6e18bf47f281154eda6da175e509b38a4d804cd2f6f"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-pendulum-wave/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-isometric-courtyard-v1",
+      "taskId": "orig-isometric-courtyard",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:02:18Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "能分辨建筑粉墙黛瓦、池塘、小桥与灯笼层次",
+          "pass": true,
+          "evidence": "浏览器画面能区分粉墙黛瓦、池塘、弧形木桥及灯笼。"
+        },
+        {
+          "name": "拖动画面时场景绕中心平滑旋转",
+          "pass": true,
+          "evidence": "在画布中拖动后，建筑和院落以场景中心为基准改变观察方位。"
+        },
+        {
+          "name": "切换昼夜与细雨开关后光影和雨丝立刻响应",
+          "pass": true,
+          "evidence": "点夜景及细雨后，日夜状态切换，雨势由开变关，页面画面同步变化。"
+        }
+      ],
+      "promptSha256": "8cc78b732f6d6751e50a98bf705c66b1276b7526e9c2fdedadf817bd74ea0107",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-isometric-courtyard/v1.html",
+      "artifactSha256": "fee185eacd28386d0af12b0eb5c505cf94b4b017d0238a7284ba005ee33e410d",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-isometric-courtyard/v1.html",
+          "sha256": "fee185eacd28386d0af12b0eb5c505cf94b4b017d0238a7284ba005ee33e410d"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-isometric-courtyard/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-orbit-slingshot-v1",
+      "taskId": "orig-orbit-slingshot",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:01:53Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "调节仰角或初速时虚线预测轨道实时弯曲变化",
+          "pass": true,
+          "evidence": "实测调角度后虚线预测轨迹的前四个坐标立即变化。"
+        },
+        {
+          "name": "发射后探测器沿引力场弯曲飞行并留下尾迹",
+          "pass": true,
+          "evidence": "发射后受引力弯曲，浏览器记录到持续累积的青色尾迹。"
+        },
+        {
+          "name": "撞星、出界与送达信标均有明确提示且可切换关卡",
+          "pass": false,
+          "evidence": "用有效解实测能抵达并切换第 2 关，但撞击或抵达后可见状态栏为空，提示未显示。"
+        }
+      ],
+      "promptSha256": "356880d7a1d2626e6a9b43a31ed8a0bf6c49cae392d29d6fed2a1136dc71d15e",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-orbit-slingshot/v1.html",
+      "artifactSha256": "8f172aea28e5f17a04cd36ece16c4e383331eb639bc6dc03335eff0a0e0ca390",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-orbit-slingshot/v1.html",
+          "sha256": "8f172aea28e5f17a04cd36ece16c4e383331eb639bc6dc03335eff0a0e0ca390"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-orbit-slingshot/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-chord-synth-v1",
+      "taskId": "orig-chord-synth",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:56:27Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "8 个和弦块排列整齐且点击/按键均有视觉激活反馈",
+          "pass": true,
+          "evidence": "8 个和弦键均渲染。点 C 和按数字 2 后分别触发 C、Dm 的视觉激活状态。"
+        },
+        {
+          "name": "实时示波器正常绘制波形曲线",
+          "pass": true,
+          "evidence": "Web Audio 实测运行中，示波器数据峰峰幅度约 0.75。"
+        },
+        {
+          "name": "支持切换波形、拖动滤波滑块与开启/停止自动轮播",
+          "pass": true,
+          "evidence": "改成正弦波并调低通至 1600 Hz，自动轮播按钮状态可启停。"
+        }
+      ],
+      "promptSha256": "a08a28dc5b6ce131e9994a9d79f57be7755c77aa81ba03de92995c54f8117c19",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-chord-synth/v1.html",
+      "artifactSha256": "f16a61eab8ab25d6ff27d6198264a2923a154f2a1f50d739b3c8321e09363c88",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-chord-synth/v1.html",
+          "sha256": "f16a61eab8ab25d6ff27d6198264a2923a154f2a1f50d739b3c8321e09363c88"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-chord-synth/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-ink-fluid-v1",
+      "taskId": "orig-ink-fluid",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:00:28Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "打开即呈现宣纸纹理与缓慢流动的水墨晕染画面",
+          "pass": true,
+          "evidence": "打开即可见纸纤纹理及初始墨点，墨缘随时间缓慢扩散。"
+        },
+        {
+          "name": "点击或拖动画面能新增墨点并自然向外扩散",
+          "pass": true,
+          "evidence": "按住画布拖动后可见新增笔迹，渲染器将其纳入后续扩散。"
+        },
+        {
+          "name": "墨浓滑块与留白重置按钮均即时生效且无 WebGL 报错",
+          "pass": true,
+          "evidence": "把墨浓调到 92% 后读数更新，重置画布后墨色清除，未见 WebGL 运行错误。"
+        }
+      ],
+      "promptSha256": "ae5e8b2ae241798eea43882ed3e817308ab1954e1912ee573bac75f004cea5d2",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-ink-fluid/v1.html",
+      "artifactSha256": "83d2dfd15b2644a401ae5a9745570282b5018b862da09cced20e02e71e3543c7",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-ink-fluid/v1.html",
+          "sha256": "83d2dfd15b2644a401ae5a9745570282b5018b862da09cced20e02e71e3543c7"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-ink-fluid/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-solar-almanac-v1",
+      "taskId": "orig-solar-almanac",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:00:26Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "默认展示完整 24 个节气且黄经按 15° 递增",
+          "pass": true,
+          "evidence": "初始有 24 张节气卡，黄经从 315° 起按 15° 递增并跨过 360°。"
+        },
+        {
+          "name": "四季筛选按钮可准确切换为每季 6 张卡片并联动高亮曲线",
+          "pass": false,
+          "evidence": "四季按钮各正确显示 6 张卡，上方的日照曲线 DOM 始终不变。"
+        },
+        {
+          "name": "包含打印按钮与 @media print 多栏排版规则",
+          "pass": false,
+          "evidence": "包含打印多栏样式，页面没有打印按钮。"
+        }
+      ],
+      "promptSha256": "2e1a3c142fa3dc4f31dd6bd43f66839bd332be67fc943735801b08cdee371a8f",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-solar-almanac/v1.html",
+      "artifactSha256": "4b06da3ca476c6abcb326155916117177bfc2c44b8ecd08cf58386e0572c75e9",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-solar-almanac/v1.html",
+          "sha256": "4b06da3ca476c6abcb326155916117177bfc2c44b8ecd08cf58386e0572c75e9"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-solar-almanac/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-aurora-sky-v1",
+      "taskId": "orig-aurora-sky",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:59:31Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "打开即见多层彩色极光在星空与山影上方流动",
+          "pass": true,
+          "evidence": "浏览器可见多层绿色和蓝色极光在山影与星空上运动。"
+        },
+        {
+          "name": "底部湖面可见随波纹晃动的极光倒影",
+          "pass": true,
+          "evidence": "湖面有绿色倒影和独立的波纹扰动。"
+        },
+        {
+          "name": "调节强度与流速滑块立即生效且无报错",
+          "pass": true,
+          "evidence": "实际调整强度至 1.8、流速至 2.2，WebGL 画面变化，无页面异常。"
+        }
+      ],
+      "promptSha256": "e308a8ea755392b84e0c24feb260f1557854ec0587a644ceb9a34b06570171cc",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-aurora-sky/v1.html",
+      "artifactSha256": "fa7b014b5e17d66c9e9bfb9b2fbcb56616ff96c98f5981eb36d2d87832c87c56",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-aurora-sky/v1.html",
+          "sha256": "fa7b014b5e17d66c9e9bfb9b2fbcb56616ff96c98f5981eb36d2d87832c87c56"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-aurora-sky/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-glass-orb-v1",
+      "taskId": "orig-glass-orb",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T11:59:25Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "中央玻璃球清晰折射出倒置棋盘与天空色散边缘",
+          "pass": true,
+          "evidence": "可见完整中央玻璃球、倒置棋盘和折射色边。"
+        },
+        {
+          "name": "拖动画面可围绕玻璃球平滑旋转",
+          "pass": true,
+          "evidence": "按住画布拖动后，球体视角和地面透视改变。"
+        },
+        {
+          "name": "调节折射率滑块时球内折射变形实时变化",
+          "pass": true,
+          "evidence": "折射率实测调至 1.80，读数和球内画面随之改变。"
+        }
+      ],
+      "promptSha256": "291c2205bacce21017277de3b02725cc40c568f33c63b505c6618872694aa638",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-glass-orb/v1.html",
+      "artifactSha256": "02a50d950db92411dfe1396318257e05cd5b6c8591d6f5b05253ad760d8b2ffb",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-glass-orb/v1.html",
+          "sha256": "02a50d950db92411dfe1396318257e05cd5b6c8591d6f5b05253ad760d8b2ffb"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-glass-orb/v1.html。"
+    },
+    {
+      "id": "codex-sol62-orig-fractal-canyon-v1",
+      "taskId": "orig-fractal-canyon",
+      "provider": "OpenAI Codex",
+      "model": "gpt-6.2-sol",
+      "executionClass": "codex-sol62-with-tools",
+      "label": "Codex 辅助执行 · GPT-6.2 Sol",
+      "modelVersion": "Codex 子 Agent 指定的模型标识 gpt-6.2-sol。",
+      "context": "三组子 Agent 各执行 16 道作品任务。使用仓库原始题面，馆藏验收清单和既有产物留给独立验收。",
+      "environment": "macOS 本地工作区制作，由主 Agent 用 Chromium、文件解析和源码检查复核。",
+      "parameters": "子 Agent 默认推理参数，允许工具辅助制作。时间范围为准备题面至最后一个首次交付文件的写入时间。",
+      "startedAt": "2026-11-28T11:53:03Z",
+      "endedAt": "2026-11-28T12:01:53Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "画面呈现具有明暗法线光照的砂岩峡谷立体纵深",
+          "pass": true,
+          "evidence": "着色器画面可见受光与阴影分明的砂岩峡谷和近远层次。"
+        },
+        {
+          "name": "镜头默认沿峡谷向前平滑巡航",
+          "pass": true,
+          "evidence": "浏览器默认帧沿峡谷前进，连续画面不同。"
+        },
+        {
+          "name": "点击暂停/继续按钮可即时控制镜头运动",
+          "pass": true,
+          "evidence": "暂停后一段时间内两次截图完全一致，继续后画面重新变化。"
+        }
+      ],
+      "promptSha256": "e0e4b86c0419d53048d03ec5252f1fb7b30c7c83a0f6f5f224149c458f069b6b",
+      "artifact": "runs/2026-11-28-codex-sol62/orig-fractal-canyon/v1.html",
+      "artifactSha256": "7734ce168e90deee94c4d2fd5c3f404fb9615f5b2253abb94928cb07bc821c99",
+      "files": [
+        {
+          "artifact": "runs/2026-11-28-codex-sol62/orig-fractal-canyon/v1.html",
+          "sha256": "7734ce168e90deee94c4d2fd5c3f404fb9615f5b2253abb94928cb07bc821c99"
+        }
+      ],
+      "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-fractal-canyon/v1.html。"
     }
   ]
 }

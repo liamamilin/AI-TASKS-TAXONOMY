@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>午夜邮局</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 12%,#304454,#111e2a 45%,#0e151d);color:#e5d9c7;font:17px system-ui}main{width:min(94%,770px);margin:auto;padding:7vh 20px}header{border-bottom:1px solid #8b8170;padding-bottom:20px;display:flex;align-items:end;justify-content:space-between}h1{font-family:serif;font-size:clamp(40px,8vw,78px);font-weight:400;letter-spacing:.1em;margin:0}small{color:#dcb686}article{padding:24px 0 28px;min-height:320px}h2{font-size:24px;color:#f5cc91}p{line-height:1.95}button{font:inherit;color:#f3debd;background:#253948;border:1px solid #9a8870;border-radius:4px;padding:9px 14px;margin:5px 8px 5px 0;cursor:pointer}button:disabled{opacity:.55;cursor:default}footer{border-top:1px solid #8b8170;padding-top:16px}.reason{display:block;color:#e4bd91;margin-bottom:7px}.stamp{white-space:nowrap;border:1px dashed #ceae80;padding:8px}</style><main><header><div><small>问笺馆 · 互动短篇</small><h1>午夜邮局</h1></div><output class="stamp" id="stamp"></output></header><article><h2 id="locationLabel" tabindex="-1"></h2><p id="bodyText"></p><div id="choices"></div></article><footer><button id="back">后退</button><button id="reset">重读</button><button id="download">下载阅读日志</button></footer></main>
+<script id="data" type="application/json">
+{
+  "title": "午夜邮局",
+  "initial": {
+    "stamps": 1
+  },
+  "nodes": {
+    "A": {
+      "label": "门厅",
+      "body": "午夜的潮线刚好摸到邮局门下。你推门进去，发现门铃里拴着一根白羽。纸鸥邮差从最矮的格子里抬起头，把一枚还带体温的邮票推过桌角。柜台亮着，窗外的灯塔也亮着。那两扇门之间，有一道海风吹不动的影子。",
+      "choices": [
+        {
+          "text": "先去柜台",
+          "to": "B"
+        },
+        {
+          "text": "先看灯塔",
+          "to": "C"
+        }
+      ]
+    },
+    "B": {
+      "label": "柜台",
+      "body": "柜台的木沿被潮气磨得发亮。纸鸥邮差翻过空白信封，让你把想说的话写在里面。若现在寄出，邮戳会留在今夜，你也能在分信台前再想想剩下的话。若把邮票留着，信封照样可以跟你走。墨水慢慢渗入纸面，像水退进沙里。",
+      "choices": [
+        {
+          "text": "寄出第一封信",
+          "to": "D",
+          "spend": 1
+        },
+        {
+          "text": "把邮票留着",
+          "to": "D",
+          "spend": 0
+        }
+      ]
+    },
+    "C": {
+      "label": "灯塔",
+      "body": "塔内每级台阶都向外斜一点，走起来像站在缓慢倾侧的船上。守灯人正用软布擦灯罩，他侧身分给你一小块干燥的地板。远处没有船，灯仍一圈圈照出去。你刚想开口，他就把窗推开，让今晚第一次闻起来像明天。",
+      "choices": [
+        {
+          "text": "回柜台",
+          "to": "B"
+        },
+        {
+          "text": "陪守灯人等天亮",
+          "to": "E1"
+        }
+      ]
+    },
+    "D": {
+      "label": "分信台",
+      "body": "分信台旁悬着一只浅铜盘，风每进来一次，它就低低响一声。纸鸥邮差在格门上写下明天，又把门闩抬给你看。若你还留着邮票，此刻可以用掉它。临海一侧的窗始终开着；你也可以把自己的话交给那阵听不见回音的风。",
+      "choices": [
+        {
+          "text": "寄给明天",
+          "to": "E2",
+          "requires_stamps": 1,
+          "spend": 1
+        },
+        {
+          "text": "把信读给海风",
+          "to": "E3"
+        }
+      ]
+    },
+    "E1": {
+      "label": "结局：守候",
+      "body": "你把灯罩上的盐霜擦到只剩一线。守灯人没有问你在等什么，只在光扫过窗沿时向你点了点头。天泛白以后，塔里的灯自己暗了下去。你手里的邮票还是原来那枚，但你忽然知道下个夜晚要回来擦哪一扇窗。这一次，你愿意留在岸上。",
+      "choices": []
+    },
+    "E2": {
+      "label": "结局：送达",
+      "body": "邮票贴稳之后，分信台的铜盘响了一声，像有人松开一直按住的门铃。纸鸥邮差把信推进写着明天的格门，背面立刻印出一个空白日期。你用手掌捂着它，直到它慢慢浮现。是明早。你沿海岸走回去，打算亲手收下自己寄来的第一封信。",
+      "choices": []
+    },
+    "E3": {
+      "label": "结局：放下",
+      "body": "你面向开着的窗，把信里的句子一点点读完。海风吹掉了纸边的细屑，没有把任何一句吹回来。你把纸折了又折，放回口袋，原来的折痕被新的遮住了。下楼时你顺手把塔下的门掩好，第一次没有在门缝里夹一张等待回音的字条。",
+      "choices": []
+    }
+  }
+}
+</script><script>
+function start(story){return {node:'A',stamps:story.initial.stamps,path:[]}}
+function choose(story,state,index){
+ const edge=story.nodes[state.node].choices[index];
+ if(!edge||state.stamps<(edge.requires_stamps||edge.spend||0))return false;
+ const stamps=state.stamps-(edge.spend||0);
+ state.path.push({from:state.node,choiceIndex:index,choice:edge.text,to:edge.to,stampsBefore:state.stamps,stampsAfter:stamps});
+ state.node=edge.to;state.stamps=stamps;return true
+}
+function undo(state){const previous=state.path.pop();if(previous){state.node=previous.from;state.stamps=previous.stampsBefore}}
+function log(story,state){return {title:story.title,initial:{node:'A',stamps:story.initial.stamps},choices:state.path,final:{node:state.node,stamps:state.stamps}}}
+if(typeof module!=='undefined')module.exports={start,choose,undo,log};
+if(typeof document!=='undefined'){
+ const story=JSON.parse(data.textContent);let state=start(story);
+ function render(focus){const node=story.nodes[state.node];stamp.textContent='邮票 '+state.stamps+' 枚';locationLabel.textContent=node.label;bodyText.textContent=node.body;
+ choices.replaceChildren(...node.choices.map((edge,index)=>{const wrap=document.createElement('div'),button=document.createElement('button');button.textContent=edge.text;
+ button.disabled=state.stamps<(edge.requires_stamps||edge.spend||0);button.onclick=()=>{if(choose(story,state,index))render(true)};wrap.append(button);
+ if(button.disabled){const hint=document.createElement('span');hint.className='reason';hint.textContent='邮票已用完，这封信无法寄出。';wrap.append(hint)}return wrap}));
+ back.disabled=!state.path.length;if(focus)locationLabel.focus()
+ }
+ back.onclick=()=>{undo(state);render(true)};reset.onclick=()=>{state=start(story);render(true)};
+ download.onclick=()=>{const link=document.createElement('a');link.download='reading-log.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(log(story,state),null,2)+'\n'],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};render(false)
+}
+</script></html>

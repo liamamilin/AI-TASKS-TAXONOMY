@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>泡茶计时板</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1efe4;color:#263931;font:16px system-ui}main{max-width:900px;margin:auto;padding:clamp(24px,7vw,80px) 24px}h1{font-size:clamp(36px,8vw,72px);margin:0 0 30px;color:#294338}section{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}article{border:1px solid #ccd0b9;background:#faf8ec;border-radius:24px;padding:24px}h2{margin:0}time{display:block;font-size:48px;font-variant-numeric:tabular-nums;margin:16px 0}button{background:#294338;color:white;border:0;border-radius:50px;padding:9px 23px;font:inherit}button:disabled{background:#ccd0b9;color:#263931}#done{font-weight:bold;font-size:30px;color:#294338}
+</style><main><h1>泡茶计时板</h1><section id="timers"></section><p id="done" role="status"></p></main><script>
+const tasks=[['烧水',8],['洗杯',2],['找茶叶',1]].map(([name,minutes])=>({name,seconds:minutes*60,end:null}));
+for(const t of tasks){const card=document.createElement('article');card.innerHTML='<h2>'+t.name+'</h2><time></time><button>开始</button>';timers.append(card);t.time=card.querySelector('time');t.button=card.querySelector('button');t.button.onclick=()=>{if(t.end===null)t.end=Date.now()+1000*t.seconds;update()}}
+const pad=n=>String(n).padStart(2,'0');
+function update(){let count=0;const now=Date.now();for(const t of tasks){const remaining=t.end===null?t.seconds:Math.max(0,Math.ceil((t.end-now)/1000));t.time.textContent=pad(Math.floor(remaining/60))+':'+pad(remaining%60);t.button.disabled=t.end!==null;t.button.textContent=t.end===null?'开始':remaining?'计时中':'已完成';if(!remaining)count++}const message=count===tasks.length?'可以泡了':'';if(done.textContent!==message)done.textContent=message}
+update();setInterval(update,100)
+</script></html>

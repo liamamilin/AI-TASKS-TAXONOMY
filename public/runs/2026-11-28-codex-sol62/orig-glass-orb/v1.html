@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分光 · 玻璃球</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#110f18;color:#faece3;font:15px system-ui}main{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;max-width:1360px;margin:auto;padding:clamp(16px,4vw,42px);gap:14px}header{display:flex;gap:20px;justify-content:space-between;align-items:end}h1{font:500 clamp(32px,6vw,65px) Georgia,serif;margin:0}p{margin:5px 0 3px;color:#bdb1c7}canvas{width:100%;height:clamp(340px,66vh,780px);display:block;border:1px solid #8b7585;border-radius:12px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}input{width:135px;accent-color:#ffbd96}output{font-variant-numeric:tabular-nums;min-width:4ch}@media(max-width:640px){header{align-items:start;flex-direction:column;gap:10px}}
+</style>
+<main><header><div><h1>分光</h1><p>玻璃球 · RGB 色散</p></div><label>折射率 IOR <input id="ior" type="range" min="1.01" max="2.12" step=".01" value="1.52"><output id="reading">1.52</output></label></header>
+<canvas id="scene" aria-label="玻璃球折射与棋盘地面"></canvas><p id="message" role="status">拖动画面旋转相机。</p></main>
+<script id="frag" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 resolution, angles;
+uniform float ior;
+const vec3 center=vec3(0.,1.035,0.);
+const vec3 light=vec3(-2.8,6.,-3.8);
+vec2 hitSphere(vec3 ro,vec3 rd){
+ vec3 oc=ro-center;
+ float b=dot(oc,rd), d=b*b-dot(oc,oc)+1.;
+ if(d<0.)return vec2(-1.);
+ return vec2(-b-sqrt(d),-b+sqrt(d));
+}
+float dielectric(float n){return pow((n-1.)/(n+1.),2.);}
+float fresnel(float n,float cosine){return mix(dielectric(n),1.,pow(1.-cosine,5.));}
+vec3 sky(vec3 rd){
+ vec3 result=mix(vec3(.51,.31,.22),vec3(.07,.10,.18),smoothstep(-.03,.8,rd.y));
+ float key=dot(rd,normalize(light-center));
+ result+=vec3(1.,.77,.49)*(pow(max(key,0.),12.)*.32+pow(max(key,0.),240.)*2.3);
+ float soft=dot(rd,normalize(vec3(4.,3.,2.)));
+ result+=vec3(.53,.73,1.)*pow(max(soft,0.),55.)*.75;
+ return result;
+}
+float focus(vec2 p, float n, float shift){
+ // Project a representative refracted light ray to the receiver plane.
+ vec3 l=normalize(light-center), d=-l;
+ vec3 side=normalize(cross(l,vec3(0.,1.,0.)));
+ vec3 nIn=normalize(l+side*shift);
+ vec3 q=center+nIn;
+ vec3 inside=refract(d,nIn,1./n);
+ q+=inside*hitSphere(q,inside).y;
+ vec3 routed=refract(inside,-normalize(q-center),n);
+ if(routed.y>=-.025)return 0.;
+ vec2 target=(q-routed*q.y/routed.y).xz;
+ vec2 delta=p-target;
+ vec2 tangent=normalize(d.xz);
+ vec2 dist=vec2(dot(delta,tangent),dot(delta,vec2(-tangent.y,tangent.x)));
+ float ring=abs(length(dist*vec2(.85,1.45))-.19);
+ return exp(-ring*ring/.0055)*.64+exp(-dot(dist,dist)/.077)*.42;
+}
+vec3 environment(vec3 ro,vec3 rd){
+ if(rd.y>=-.0001)return sky(rd);
+ vec3 p=ro+rd*(-ro.y/rd.y);
+ vec2 tiles=p.xz*1.08;
+ float checker=mod(floor(tiles.x)+floor(tiles.y),2.);
+ checker=mix(checker,.5,smoothstep(10.,33.,length(p.xz)));
+ vec3 shade=mix(vec3(.13,.09,.125),vec3(.70,.54,.44),checker);
+ float dif=dot(normalize(light-p),vec3(0.,1.,0.));
+ float shadow=exp(-dot(p.xz-vec2(.46,.52),p.xz-vec2(.46,.52))*.97);
+ shade*=.47+.48*max(dif,0.)-.34*shadow;
+ shade+=vec3(focus(p.xz,ior-.026,-.29),focus(p.xz,ior,-.29),focus(p.xz,ior+.032,-.29))*vec3(1.,.70,.54)*1.39;
+ shade+=vec3(.91,.56,.34)*exp(-length(p.xz-vec2(-4.,-2.))*.16)*.14;
+ return mix(shade,sky(rd),smoothstep(18.,44.,length(p.xz)));
+}
+float channel(vec3 surface, vec3 norm, vec3 rd, float n, vec3 select){
+ vec3 transmitted=refract(rd,norm,1./n);
+ vec3 start=surface-norm*.0005;
+ vec3 end=start+transmitted*hitSphere(start,transmitted).y;
+ vec3 outward=normalize(end-center);
+ vec3 leave=refract(transmitted,-outward,n);
+ if(dot(leave,leave)<.001){
+  transmitted=reflect(transmitted,outward);
+  start=end-outward*.001;
+  end=start+transmitted*hitSphere(start,transmitted).y;
+  outward=normalize(end-center);
+  leave=refract(transmitted,-outward,n);
+ }
+ if(dot(leave,leave)<.001)leave=reflect(rd,norm);
+ float t=fresnel(n,clamp(dot(-rd,norm),0.,1.));
+ float transmission=dot(environment(end+outward*.001,leave),select);
+ float reflection=dot(environment(surface+norm*.001,reflect(rd,norm)),select);
+ return mix(transmission*(.995-.07*length(surface-end)),reflection,t);
+}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*resolution)/resolution.y;
+ vec3 target=vec3(0.,.91,0.);
+ vec3 ro=target+vec3(sin(angles.x)*cos(angles.y),sin(angles.y),cos(angles.x)*cos(angles.y))*4.45;
+ vec3 f=normalize(target-ro),r=normalize(cross(f,vec3(0.,1.,0.))),u=cross(r,f);
+ vec3 rd=normalize(f*1.46+r*uv.x+u*uv.y);
+ float t=hitSphere(ro,rd).x;
+ vec3 col;
+ if(t>0.&&ro.y+rd.y*t>0.){
+  vec3 s=ro+rd*t,n=normalize(s-center);
+  col=vec3(channel(s,n,rd,ior-.014,vec3(1.,0.,0.)),channel(s,n,rd,ior,vec3(0.,1.,0.)),channel(s,n,rd,ior+.016,vec3(0.,0.,1.)));
+ }else col=environment(ro,rd);
+ col*=1.-.24*min(1.,dot(uv,uv));
+ col=pow(clamp(col/(.70+.54*col),0.,1.),vec3(1./2.2));
+ gl_FragColor=vec4(col,1.);
+}
+</script>
+<script>
+const canvas=document.querySelector('canvas'), gl=canvas.getContext('webgl',{antialias:false}), slider=document.querySelector('input'), status=document.querySelector('#message');
+function setup(){
+ if(!gl)throw Error('此设备无法开启 WebGL。');
+ function shader(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+ const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+ gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,document.querySelector('#frag').textContent));gl.linkProgram(prog);
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+ gl.useProgram(prog);
+ const buffer=gl.createBuffer(), attr=gl.getAttribLocation(prog,'p');
+ gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
+ const loc=id=>gl.getUniformLocation(prog,id), resolution=loc('resolution'), angles=loc('angles'), ior=loc('ior');
+ let yaw=.43,elev=.30,prev,queued=false;
+ function draw(){
+  queued=false;const density=Math.min(1.4,devicePixelRatio);
+  const width=Math.round(canvas.clientWidth*density),height=Math.round(canvas.clientHeight*density);
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+  gl.viewport(0,0,width,height);gl.uniform2f(resolution,width,height);gl.uniform2f(angles,yaw,elev);
+  gl.uniform1f(ior,+slider.value);gl.drawArrays(gl.TRIANGLES,0,3);
+ }
+ function redraw(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+ new ResizeObserver(redraw).observe(canvas);
+ slider.oninput=()=>{document.querySelector('output').value=Number(slider.value).toFixed(2);redraw()};
+ canvas.onpointerdown=e=>{if(prev)return;canvas.setPointerCapture(e.pointerId);prev=e};
+ canvas.onpointermove=e=>{if(!prev||prev.pointerId!==e.pointerId)return;yaw-=(e.clientX-prev.clientX)*.01;elev=Math.min(1.15,Math.max(.04,elev+(e.clientY-prev.clientY)*.01));prev=e;redraw()};
+ canvas.onlostpointercapture=e=>{if(prev?.pointerId===e.pointerId)prev=null};redraw();
+}
+try{setup()}catch(error){status.textContent=error.message;console.error(error)}
+</script></html>

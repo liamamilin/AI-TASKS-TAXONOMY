@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fourth Axis · Tesseract chamber</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151126;color:#eee8fa;font:15px system-ui}main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,44px)}header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}h1{font:500 clamp(36px,7vw,74px) Georgia,serif;margin:0;letter-spacing:-.055em}p{margin:4px 0;color:#bfb0d4}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}label{display:flex;align-items:center;gap:7px}input{width:100px;accent-color:#ffa7e2}button{font:inherit;background:#302346;color:white;border:1px solid #735c88;border-radius:8px;padding:7px 12px;cursor:pointer}canvas{width:100%;height:clamp(350px,70vh,760px);display:block;border:1px solid #684987;border-radius:13px;margin-top:16px}footer{margin-top:10px;color:#bfb0d4}
+</style>
+<main><header><div><h1>Fourth axis</h1><p>A ball inside a rotating tesseract</p></div><div class="bar"><label>4D spin <input id="spin" type="range" min="0" max="1.5" step=".01" value=".68"></label><button id="toggle">Pause</button><button id="reset">Reset</button></div></header><canvas aria-label="Four-dimensional tesseract and its bouncing ball"></canvas><footer>Cyan and violet mark the two cube slices along W. Pink lines join them.</footer></main>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),control=document.querySelector('#spin');
+const corners=Array.from({length:16},(_,i)=>Array.from({length:4},(_,j)=>i&(1<<j)?1:-1));
+const edges=[];for(let i=0;i<16;i++)for(let j=0;j<4;j++){const k=i^(1<<j);if(k>i)edges.push([i,k,j])}
+const axes=[[0,3,.52],[1,2,.30],[1,3,-.23],[0,2,.14]];
+const base=[.27,.44,.16,.32],R=.137,trail=[];
+let a,p,v,frame=0,hit,strength,w,h,dpr,last,acc=0,paused=false;
+function reset(){a=0;p=[-.44,.50,.0,.24];v=[.73,-.58,.38,.73];frame=0;trail.length=0;hit=null;strength=0;acc=0}
+function transform(value,phase,inverse=false){
+ const q=value.slice(), turn=([i,j,rate],k)=>{const t=(base[k]+phase*rate)*(inverse?-1:1),c=Math.cos(t),s=Math.sin(t);
+  const x=q[i],y=q[j];q[i]=c*x-s*y;q[j]=s*x+c*y;
+ };
+ if(inverse){for(let k=axes.length-1;k>=0;k--)turn(axes[k],k)}
+ else axes.forEach(turn);
+ return q;
+}
+function project(q){
+ const f=3.85/(3.85-q[3]),x=q[0]*f,y=q[1]*f,z=q[2]*f;
+ const g=5.8/(5.8-z),scale=Math.min(w,h)*.258;
+ return [w*.5+x*g*scale,h*.5-y*g*scale,z,f*g*scale];
+}
+function update(dt){
+ const rate=+control.value, prev=a;a+=dt*rate;
+ for(let i=0;i<4;i++)p[i]+=v[i]*dt;
+ const local=transform(p,a,true);
+ for(let i=0;i<4;i++){
+  if(Math.abs(local[i])<=1-R)continue;
+  const sign=Math.sign(local[i]);local[i]=(1-R)*sign;
+  const unit=[0,0,0,0];unit[i]=sign;const normal=transform(unit,a);
+  const surface=local.slice();surface[i]=sign;
+  const world=transform(surface,a), prior=transform(surface,prev);
+  const approach=v.reduce((sum,k,j)=>sum+(k-(world[j]-prior[j])/dt)*normal[j],0);
+  if(approach>0){
+   v=v.map((k,j)=>k-1.94*approach*normal[j]);
+   const speed=Math.hypot(...v);if(speed>3.1)v=v.map(k=>k*3.1/speed);
+   hit={axis:i,sign};strength=.95;
+  }
+ }
+ p=transform(local,a);strength=Math.max(0,strength-dt*2.8);
+ if(++frame%8===0){trail.push(p.slice());if(trail.length>26)trail.shift()}
+}
+function resize(){dpr=Math.min(2,devicePixelRatio);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+function draw(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const grad=ctx.createRadialGradient(w*.5,h*.49,0,w*.5,h*.55,Math.max(w,h)*.59);grad.addColorStop(0,'#2e204a');grad.addColorStop(1,'#131024');
+ ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#c0a8eb23';for(let i=0;i<80;i++){ctx.beginPath();ctx.arc(i*127.831%w,i*167.179%h,i%7===0?1.4:.6,0,Math.PI*2);ctx.fill()}
+ const projected=corners.map(c=>project(transform(c,a))), ball=project(p), items=[];
+ for(const [i,j,k] of edges){
+  const u=projected[i],v=projected[j];items.push({depth:(u[2]+v[2])/2,draw(){
+   const highlighted=hit&&strength&&corners[i][hit.axis]===hit.sign&&corners[j][hit.axis]===hit.sign;
+   const rgb=k===3?'241,152,215':corners[i][3]>0?'144,235,246':'179,150,245';
+   ctx.strokeStyle='rgba('+rgb+','+(highlighted?.74+strength*.26:.52+Math.max(-.21,(u[2]+v[2])*.052))+')';
+   ctx.lineWidth=highlighted?3:1.6;ctx.beginPath();ctx.moveTo(u[0],u[1]);ctx.lineTo(v[0],v[1]);ctx.stroke();
+  }});
+ }
+ projected.forEach(([x,y,z],i)=>items.push({depth:z,draw(){
+  ctx.fillStyle=corners[i][3]>0?'#c2f6f4':'#ba9ff1';ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill();
+ }}));
+ trail.forEach((q,i)=>{const [x,y,z,f]=project(q);items.push({depth:z,draw(){
+   const u=(i+1)/trail.length;ctx.fillStyle='rgba(255,183,126,'+u*.39+')';ctx.beginPath();ctx.arc(x,y,(.012+.021*u)*f,0,Math.PI*2);ctx.fill();
+ }});});
+ items.push({depth:ball[2],draw(){
+  const [x,y,,f]=ball,r=f*R;
+  const light=ctx.createRadialGradient(x,y,1,x,y,r*2.9);
+  light.addColorStop(0,'#ffd48670');light.addColorStop(1,'#ffd48600');ctx.fillStyle=light;ctx.fillRect(x-r*3,y-r*3,r*6,r*6);
+  const fill=ctx.createRadialGradient(x-r*.31,y-r*.37,0,x,y,r);
+  fill.addColorStop(0,'#fff7d7');fill.addColorStop(.56,'#ffc57f');fill.addColorStop(1,'#c76d69');
+  ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+ }});
+ items.sort((u,v)=>u.depth-v.depth).forEach(o=>o.draw());
+}
+function animate(ms){if(last==null)last=ms;if(!paused){acc+=Math.min(.045,(ms-last)/1000);while(acc>=1/240){update(1/240);acc-=1/240}}last=ms;draw();requestAnimationFrame(animate)}
+document.querySelector('#toggle').onclick=e=>{paused=!paused;e.currentTarget.textContent=paused?'Play':'Pause'};
+document.querySelector('#reset').onclick=reset;
+reset();resize();new ResizeObserver(resize).observe(canvas);requestAnimationFrame(animate);
+</script></html>

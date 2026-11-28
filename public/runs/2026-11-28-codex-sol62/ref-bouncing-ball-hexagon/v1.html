@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit Foundry · Spinning Hexagon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141918;color:#f0f2da;font:15px system-ui}main{max-width:1180px;margin:auto;padding:clamp(16px,4vw,38px)}header{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px}h1{font-size:clamp(30px,6vw,64px);margin:0;line-height:1;letter-spacing:-.065em}p{color:#aab6a5;margin:.6em 0 0}.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}label{display:flex;align-items:center;gap:7px}input{width:96px;accent-color:#bcf277}button{font:inherit;padding:8px 11px;border:1px solid #566d56;color:inherit;background:#202a24;border-radius:6px;cursor:pointer}canvas{width:100%;height:clamp(365px,70vh,700px);display:block;margin-top:17px;border:1px solid #415049;border-radius:13px}
+</style>
+<main><header><div><h1>Spinning hexagon</h1><p>Gravity, friction, and moving-wall collisions</p></div><div class="controls"><label>Spin <input id="spin" type="range" min="-1.5" max="1.5" step=".01" value=".55"></label><button id="toggle">Pause</button><button id="reset">Reset</button></div></header><canvas aria-label="Ball bouncing against the rotating sides of a hexagon"></canvas></main>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const radius=15,apothem=220*Math.cos(Math.PI/6),speed=document.querySelector('#spin');
+let w,h,dpr,x,y,vx,vy,theta,spin,ballAngle,trails,frames,paused=false,last,acc=0,impact=-1,flash=0;
+function reset(){x=-63;y=-114;vx=101;vy=-17;theta=.18;spin=0;ballAngle=0;trails=[];frames=0;flash=0;impact=-1;acc=0}
+const normals=()=>Array.from({length:6},(_,i)=>{const a=theta+(i+.5)*Math.PI/3;return [Math.cos(a),Math.sin(a)]});
+function step(dt){
+ const omega=+speed.value;theta+=omega*dt;vy+=433*dt;vx*=Math.exp(-.037*dt);vy*=Math.exp(-.037*dt);
+ x+=vx*dt;y+=vy*dt;ballAngle+=spin*dt;flash=Math.max(0,flash-dt*2.6);
+ const walls=normals();
+ for(let iteration=0;iteration<3;iteration++)walls.forEach(([nx,ny],i)=>{
+  const excess=x*nx+y*ny+radius-apothem;if(excess<=0)return;
+  x-=nx*excess;y-=ny*excess;
+  const qx=x+nx*radius,qy=y+ny*radius;
+  const rvx=vx+omega*qy,rvy=vy-omega*qx,vn=rvx*nx+rvy*ny;
+  if(vn<=0)return;
+  const jn=vn*(vn>35?1.77:1),tx=-ny,ty=nx;
+  const tangent=rvx*tx+rvy*ty+spin*radius;
+  const jt=Math.max(-jn*.29,Math.min(jn*.29,tangent/3));
+  vx-=nx*jn+tx*jt;vy-=ny*jn+ty*jt;spin-=2*jt/radius;
+  if(vn>34){impact=i;flash=Math.min(1,vn/250)}
+ });
+ if(++frames%7===0){trails.push([x,y]);if(trails.length>25)trails.shift()}
+}
+function resize(){dpr=Math.min(2,devicePixelRatio);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+function draw(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);const scale=Math.min(w,h)/565;
+ const bg=ctx.createRadialGradient(w*.5,h*.46,0,w*.5,h*.5,Math.max(w,h)*.55);
+ bg.addColorStop(0,'#25382d');bg.addColorStop(1,'#131919');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ ctx.translate(w/2,h/2);ctx.scale(scale,scale);
+ ctx.fillStyle='#b8ebb03d';for(let a=-Math.ceil(w/scale/40)*20;a<w/scale/2;a+=20)for(let b=-Math.ceil(h/scale/40)*20;b<h/scale/2;b+=20){ctx.beginPath();ctx.arc(a,b,1,0,Math.PI*2);ctx.fill()}
+ const vs=Array.from({length:6},(_,i)=>[220*Math.cos(theta+i*Math.PI/3),220*Math.sin(theta+i*Math.PI/3)]);
+ ctx.beginPath();vs.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();
+ ctx.fillStyle='#26382c80';ctx.fill();ctx.strokeStyle='#a1bc92';ctx.lineWidth=2.2;ctx.stroke();
+ for(let i=0;i<6;i++){
+  const [a,b]=vs[i],[u,v]=vs[(i+1)%6];
+  if(impact===i&&flash){ctx.strokeStyle='rgba(209,255,140,'+flash+')';ctx.lineWidth=3+flash*6;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(u,v);ctx.stroke()}
+  ctx.fillStyle='#c1da94';ctx.beginPath();ctx.arc(a,b,4,0,Math.PI*2);ctx.fill();
+ }
+ trails.forEach(([a,b],i)=>{const alpha=(i+1)/trails.length;ctx.fillStyle='rgba(156,242,118,'+alpha*.23+')';ctx.beginPath();ctx.arc(a,b,2+alpha*2.5,0,Math.PI*2);ctx.fill()});
+ const glow=ctx.createRadialGradient(x,y,2,x,y,40);glow.addColorStop(0,'#d8ff7d88');glow.addColorStop(1,'#bfff5a00');ctx.fillStyle=glow;ctx.fillRect(x-40,y-40,80,80);
+ const ball=ctx.createRadialGradient(x-5,y-5,1,x,y,radius);ball.addColorStop(0,'#f5ffd3');ball.addColorStop(.56,'#c2f763');ball.addColorStop(1,'#71a93e');
+ ctx.fillStyle=ball;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#365e3999';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,8,ballAngle,ballAngle+2.32);ctx.stroke();
+}
+function frame(ms){
+ if(last==null)last=ms;
+ if(!paused){acc+=Math.min((ms-last)/1000,.055);while(acc>=1/240){step(1/240);acc-=1/240}}
+ last=ms;draw();requestAnimationFrame(frame);
+}
+document.querySelector('#toggle').onclick=e=>{paused=!paused;e.currentTarget.textContent=paused?'Play':'Pause'};
+document.querySelector('#reset').onclick=reset;
+reset();resize();new ResizeObserver(resize).observe(canvas);requestAnimationFrame(frame);
+</script></html>

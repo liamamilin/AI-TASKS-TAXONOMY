@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>字幕校时台</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111c29;color:#e9f0f5;font:16px system-ui}main{max-width:960px;padding:34px 20px;margin:auto}small{color:#8cd8cf}h1{font-size:42px;margin:8px 0 20px}textarea,pre,.screen{background:#202f42;color:#e9f0f5;border:1px solid #4b6377;border-radius:8px;padding:12px;width:100%;white-space:pre-wrap}textarea{height:163px}button{border:0;border-radius:5px;background:#a4ded3;color:#132735;padding:8px;margin:6px 4px;font:inherit;cursor:pointer}input[type=number]{width:105px;padding:7px}input[type=range]{width:100%;accent-color:#a4ded3}.screen{min-height:111px;text-align:center;line-height:1.65}.screen div{white-space:pre-wrap}h2{font-size:20px}</style>
+<main><small>问笺馆 · 合成字幕</small><h1>字幕校时台</h1><label for="raw">原始 SRT</label><textarea id="raw" spellcheck="false"></textarea><label>偏移毫秒 <input type="number" id="delta" value="-700" step="1"></label><button id="run">重算</button><button data-file="corrected.srt">下载 SRT</button><button data-file="corrected.vtt">下载 VTT</button><button data-file="report.json">下载报告</button><p id="status" role="status"></p><h2 id="playback">时间游标 · <output id="clock">0.0 秒</output></h2><input aria-labelledby="playback" type="range" id="scrub" min="0" max="8000" step="100" value="0"><div class="screen" id="screen" aria-live="polite"></div><h2>校时报告</h2><pre id="report"></pre></main>
+<script>
+const sample='1\n00:00:00,100 --> 00:00:00,500\n片头\n\n2\n00:00:01,000 --> 00:00:03,000\n小纸船出发了\n\n3\n00:00:02,800 --> 00:00:04,000\n风把它吹向窗边\n\n4\n00:00:05,000 --> 00:00:07,000\n<i>这是原样文字</i>\n';
+function millis(value){const match=value.match(/^(\d{2,}):([0-5]\d):([0-5]\d),(\d{3})$/);if(!match)throw Error('无效时间码 '+value);const [,h,m,s,ms]=match.map(Number);return ((h*60+m)*60+s)*1000+ms}
+function format(ms,sep){const parts=[Math.floor(ms/3600000),Math.floor(ms/60000)%60,Math.floor(ms/1000)%60];return parts.map(p=>String(p).padStart(2,'0')).join(':')+sep+String(ms%1000).padStart(3,'0')}
+function correct(raw,delta){
+ if(!Number.isSafeInteger(delta))throw Error('偏移毫秒须为整数');
+ const cues=[],dropped=[],overlaps=[];
+ for(const [order,block] of raw.replace(/\r\n?/g,'\n').trimEnd().split(/\n[ \t]*\n/).filter(Boolean).entries()){
+  const [id,range,...lines]=block.split('\n'),pair=range?.trim().split(/\s+-->\s+/);
+  if(!pair||pair.length!==2||!/^\d+$/.test(id.trim()))throw Error('无效字幕块 '+(order+1));
+  const [start,end]=pair.map(value=>Math.max(0,millis(value)+delta)),sourceId=+id;
+  if(end<=start)dropped.push({sourceId,start,end,reason:'修正后结束时间不晚于开始时间'});
+  else cues.push({sourceId,start,end,text:lines.join('\n'),order});
+ }
+ cues.sort((a,b)=>a.start-b.start||a.order-b.order);
+ for(let i=0;i<cues.length;i++)for(let j=i+1;j<cues.length&&cues[j].start<cues[i].end;j++){
+  const a=cues[i],b=cues[j];overlaps.push({sourceIds:[a.sourceId,b.sourceId],overlapMs:Math.min(a.end,b.end)-b.start})
+ }
+ const compile=sep=>cues.map((cue,i)=>(i+1)+'\n'+format(cue.start,sep)+' --> '+format(cue.end,sep)+'\n'+cue.text).join('\n\n')+'\n';
+ return {cues,files:{'corrected.srt':compile(','),'corrected.vtt':'WEBVTT\n\n'+compile('.'),'report.json':JSON.stringify({delta_ms:delta,dropped,overlaps,cues:cues.map(({order,text,...entry},i)=>({number:i+1,...entry}))},null,2)+'\n'}}
+}
+function at(cues,time){return cues.filter(cue=>cue.start<=time&&time<cue.end)}
+if(typeof module!=='undefined')module.exports={sample,correct,at};
+if(typeof document!=='undefined'){
+ raw.value=sample;let result;
+ function render(){const time=+scrub.value;clock.textContent=(time/1000).toFixed(1)+' 秒';const visible=result?at(result.cues,time):[];screen.replaceChildren(...visible.map(cue=>{const line=document.createElement('div');line.textContent=cue.text;return line}));if(!visible.length)screen.textContent='此刻没有活动字幕'}
+ function refresh(){try{result=correct(raw.value,delta.valueAsNumber);report.textContent=result.files['report.json'];status.textContent='保留 '+result.cues.length+' 条字幕'}catch(e){result=null;report.textContent='';status.textContent=e.message}render();return result}
+ run.onclick=refresh;scrub.oninput=render;
+ for(const button of document.querySelectorAll('[data-file]'))button.onclick=()=>{if(!refresh())return;const link=document.createElement('a');link.download=button.dataset.file;link.href=URL.createObjectURL(new Blob([result.files[link.download]],{type:'text/plain;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
+ refresh()
+}
+</script></html>

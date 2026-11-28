@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Salt Circuit</title><style>
+*{box-sizing:border-box}body{margin:0;background:#243840;color:#effcdb;font:15px system-ui;overflow:hidden}canvas{display:block}header,footer{position:fixed;left:17px;right:17px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}header{top:15px}footer{bottom:16px}h1{margin:0;font-size:clamp(24px,6vw,60px);line-height:1;font-style:italic;letter-spacing:-.02em;text-shadow:2px 3px #18343b}aside,#message{padding:9px 12px;background:#132a37e8;border-left:3px solid #d9f080;line-height:1.55}button{pointer-events:auto;border:0;border-radius:4px;padding:8px 14px;font:inherit;background:#e8f9a7;color:#25392f;cursor:pointer}.touch{position:fixed;z-index:4;bottom:69px;left:16px;right:16px;display:none;justify-content:space-between;touch-action:none}@media(pointer:coarse){.touch{display:flex}}</style><header><div><small>ESTUARY KART CUP</small><h1>SALT CIRCUIT</h1></div><aside id="stats">Loading Three.js…</aside></header><footer><div id="message">Arrow keys / WASD to drive · Space to boost · 3 laps</div><button id="reset">Restart</button></footer><div class="touch"><span><button data-key="ArrowLeft">←</button> <button data-key="ArrowRight">→</button></span><span><button data-key="Space">Boost</button> <button data-key="ArrowDown">↓</button> <button data-key="ArrowUp">↑</button></span></div><script type="module">
+let THREE;
+try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js') }
+catch(error){document.getElementById('stats').textContent='Could not load the Three.js library. Open with an internet connection.';throw error}
+const V=THREE.Vector3, scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(59,innerWidth/innerHeight,.1,660),renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));document.body.append(renderer.domElement);
+scene.background=new THREE.Color('#91cbd0');scene.fog=new THREE.Fog('#91cbd0',134,395);scene.add(new THREE.HemisphereLight('#e7fff6','#688573',2.16));
+const sun=new THREE.DirectionalLight('#ffda99',2.35);sun.position.set(-10,55,38);scene.add(sun);
+const cp=[[-56,30],[-68,-7],[-40,-47],[2,-51],[37,-32],[62,-48],[82,-15],[57,18],[25,22],[13,47],[-24,52]].map(([x,z])=>new V(x,.05,z));
+const track=new THREE.CatmullRomCurve3(cp,true,'centripetal');const N=220,road=[];
+for(let i=0;i<N;i++){const t=i/N,p=track.getPointAt(t),v=track.getTangentAt(t);road.push({p,t,v,n:new V(-v.z,0,v.x)})}
+function strip(offset,width,color,y){const verts=[],indices=[];for(const q of [...road,road[0]])for(const sign of [-1,1]){const p=q.p.clone().addScaledVector(q.n,offset+sign*width/2);verts.push(p.x,y,p.z)}for(let i=0;i<N;i++){const j=i*2;indices.push(j,j+2,j+1,j+1,j+2,j+3)}const geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geom.setIndex(indices);geom.computeVertexNormals();const m=new THREE.Mesh(geom,new THREE.MeshStandardMaterial({color,side:THREE.DoubleSide}));scene.add(m)}
+function box(w,h,d,color,x,y,z,g=scene){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color}));mesh.position.set(x,y,z);g.add(mesh);return mesh}
+box(480,.1,480,'#568e89',0,-.24,0);const island=new THREE.Mesh(new THREE.CylinderGeometry(95,103,.36,32),new THREE.MeshStandardMaterial({color:'#9ab379'}));island.scale.z=.82;island.position.set(5,-.09,0);scene.add(island);
+strip(0,14.6,'#dfbe83',.05);strip(0,11.9,'#545c64',.075);
+for(const q of road){
+ if(road.indexOf(q)%3!==0)continue;
+ for(const side of [-1,1]){const p=q.p.clone().addScaledVector(q.n,6.12), cur=box(.73,.17,2.45,road.indexOf(q)%2?'#f1dbb7':'#bb6457',p.x,.14,p.z);cur.rotation.y=Math.atan2(q.v.x,q.v.z)}
+}
+for(let j=0;j<9;j++)for(let row=0;row<2;row++){const q=road[0],p=q.p.clone().addScaledVector(q.n,(j-4)*1.17).addScaledVector(q.v,row*.62);const tile=box(1.15,.025,.62,(j+row)%2?'#ece9bf':'#263746',p.x,.091,p.z);tile.rotation.y=Math.atan2(q.v.x,q.v.z)}
+let seed=41;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
+for(let i=0;i<110;i++){const x=(rnd()-.5)*186,z=(rnd()-.5)*136;if((x-5)**2/8100+z*z/5630>1||road.some(q=>Math.hypot(q.p.x-x,q.p.z-z)<11))continue;
+ const h=1.1+rnd()*4;box(.32,h,.32,'#886b4e',x,h/2,z);const top=new THREE.Mesh(new THREE.ConeGeometry(.9+rnd()*1.5,h+1,5),new THREE.MeshStandardMaterial({color:rnd()>.46?'#355d46':'#687d47'}));top.position.set(x,h+.27,z);scene.add(top)}
+const boostPts=[road[40],road[100],road[170]];
+for(const q of boostPts){const p=q.p;const tile=box(7,.04,2.6,'#5ee1cb',p.x,.102,p.z);tile.rotation.y=Math.atan2(q.v.x,q.v.z);for(let i=-2;i<=2;i++){const b=p.clone().addScaledVector(q.n,i*1.22);const arrow=box(.32,.05,1.6,'#edffe2',b.x,.13,b.z);arrow.rotation.y=tile.rotation.y+.36}}
+function kart(color){const g=new THREE.Group();scene.add(g);box(1.43,.45,2.16,color,0,.34,0,g);box(1.34,.38,.62,'#e7eadb',0,.62,.54,g);box(.55,.54,.47,'#263746',0,.8,-.32,g);box(.58,.43,.49,color,0,1.12,-.28,g);box(1.58,.15,.28,'#263746',0,.54,-1,g);
+ for(const x of [-.8,.8])for(const z of [-.68,.73]){const m=new THREE.Mesh(new THREE.CylinderGeometry(.29,.29,.28,12),new THREE.MeshStandardMaterial({color:'#202934'}));m.rotation.z=Math.PI/2;m.position.set(x,.28,z);g.add(m)}return g}
+const me=kart('#ee7952'), rivals=[kart('#65d7d4'),kart('#e9cb60'),kart('#a097dd')],keys=new Set(),pos=new V(),camTarget=new V();
+let yaw=0,velocity,lastIndex,progress,elapsed,boost,finished,botDistance,accel,prev=performance.now(),padCooldown=0;
+function place(){const start=road[0];pos.copy(start.p);yaw=Math.atan2(start.v.x,start.v.z);velocity=elapsed=progress=lastIndex=0;boost=1;finished=false;botDistance=[-3,-9,-15];accel=0;message.textContent='Arrow keys / WASD to drive · Space to boost · 3 laps'}
+place();reset.onclick=place;addEventListener('keydown',e=>{if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault();keys.add(e.code);if(e.code==='KeyR')place()});addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
+for(const button of document.querySelectorAll('[data-key]')){button.onpointerdown=e=>{button.setPointerCapture(e.pointerId);keys.add(button.dataset.key)};button.onpointerup=button.onpointercancel=()=>keys.delete(button.dataset.key)}
+function animate(now){const dt=Math.min(.034,(now-prev)/1000);prev=now;
+ const go=keys.has('ArrowUp')||keys.has('KeyW'),stop=keys.has('ArrowDown')||keys.has('KeyS'),left=keys.has('ArrowLeft')||keys.has('KeyA'),right=keys.has('ArrowRight')||keys.has('KeyD');
+ let nearest=0,distance=Infinity;for(let i=0;i<N;i++){const d=pos.distanceToSquared(road[i].p);if(d<distance){nearest=i;distance=d}}
+ if(!finished){
+  if(go||elapsed>0)elapsed+=dt;
+  const fast=keys.has('Space')&&boost>.01&&velocity>1;
+  if(fast)boost=Math.max(0,boost-dt*.29);else boost=Math.min(1,boost+dt*.026);
+  velocity+=(go?(fast?33:19):stop?-31:-Math.sign(velocity)*Math.min(8,Math.abs(velocity)*9))*dt;
+  const cap=distance>42?11:fast?47:32;velocity=THREE.MathUtils.clamp(velocity,-8,cap);
+  yaw+=((left?1:0)-(right?1:0))*dt*THREE.MathUtils.clamp(velocity/6,-.8,1)*(fast?1.11:1.63);
+  pos.x+=Math.sin(yaw)*velocity*dt;pos.z+=Math.cos(yaw)*velocity*dt;
+  padCooldown=Math.max(0,padCooldown-dt);if(padCooldown===0&&boostPts.some(p=>p.p.distanceToSquared(pos)<9)){boost=Math.min(1,boost+.45);padCooldown=1.1}
+  const change=(nearest-lastIndex+N*1.5)%N-N*.5;if(Math.abs(change)<10)progress+=change;lastIndex=nearest;
+  botDistance=botDistance.map((d,i)=>d+(elapsed>0?dt*(12.3+1.25*i):0));
+  if(progress>=N*3){finished=true;message.textContent='Finish!  '+elapsed.toFixed(2)+' seconds · press R to race again'}
+ }
+ me.position.copy(pos);me.rotation.y=yaw;
+ rivals.forEach((r,i)=>{const units=((botDistance[i]%N)+N)%N,t=units/N,p=track.getPointAt(t),v=track.getTangentAt(t);p.addScaledVector(new V(-v.z,0,v.x),i*2-2.6);r.position.copy(p);r.rotation.y=Math.atan2(v.x,v.z)});
+ const dir=new V(Math.sin(yaw),0,Math.cos(yaw)),target=pos.clone().addScaledVector(dir,-8.6).add(new V(0,4.7,0));camera.position.lerp(target,.1);camTarget.copy(pos).addScaledVector(dir,11).add(new V(0,.4,0));camera.lookAt(camTarget);
+ const placeValue=1+botDistance.filter(d=>d>progress).length;stats.innerHTML='LAP '+Math.min(3,Math.max(1,Math.floor(progress/N)+1))+' / 3 · POS '+placeValue+' / 4<br>'+Math.round(Math.abs(velocity)*4)+' km/h · BOOST '+Math.round(boost*100)+'%';
+ renderer.render(scene,camera);requestAnimationFrame(animate)
+}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});requestAnimationFrame(animate)
+</script></html>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>纸舟过河</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf4df;color:#22392d;font:16px system-ui;min-height:100vh;display:grid;place-items:center;padding:20px}main{width:min(820px,100%)}h1{font:700 clamp(2rem,6vw,4.5rem) Georgia,serif;margin:6px 0 12px}.intro{max-width:42ch;line-height:1.7}.game{margin-top:28px;display:grid;grid-template-columns:1fr minmax(75px,.5fr) 1fr;border:1px solid #395847;border-radius:20px;overflow:hidden;min-height:230px}.bank{padding:14px;display:flex;flex-direction:column;gap:8px;background:#dce6ba}h2{margin:3px 0 8px;font-size:1rem}.river{display:grid;place-content:center;text-align:center;background:repeating-linear-gradient(140deg,#8fc8c4 0 3px,#a9dfd5 3px 16px);font-size:2.4rem}.river small{display:block;font-size:12px}.bar{margin-top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}button{font:inherit;background:#fffbee;color:#22392d;border:1px solid #395847;border-radius:8px;padding:9px;cursor:pointer}button:disabled{opacity:.55;cursor:default}button[aria-pressed=true],#go{background:#234b42;color:white}#count{margin-left:auto}#status{line-height:1.6;min-height:3em}
+</style>
+<main><h1>纸舟过河</h1><p class="intro">选中摆渡人，再任选一位乘客渡河。人不在时，猫会吃鱼，鱼会吃鱼食。把四位平安送到右岸。</p>
+<section class="game" aria-label="河岸"><div class="bank" id="left"></div><div class="river" aria-hidden="true">🛶<small id="boat"></small></div><div class="bank" id="right"></div></section>
+<div class="bar"><button id="go">渡到对岸</button><button id="reset">重新开始</button><span id="count"></span></div><p id="status" role="status"></p></main>
+<script>
+const names=['人','猫','鱼','鱼食'], icons=['🧑','🐈','🐟','🌾'];
+const el=id=>document.getElementById(id); let banks,selection,moves,won;
+function display(){
+  for(let b=0;b<2;b++){
+    const bank=el(b?'right':'left'), title=document.createElement('h2');
+    title.textContent=b?'右岸':'左岸';bank.replaceChildren(title);
+    names.forEach((name,i)=>{
+      if(banks[i]!==b)return;
+      const btn=document.createElement('button');btn.textContent=icons[i]+' '+name;
+      btn.disabled=won||b!==banks[0];btn.setAttribute('aria-pressed',selection.has(i));
+      btn.onclick=()=>{
+        if(selection.has(i))selection.delete(i);
+        else {if(i!==0)for(const j of selection)if(j!==0)selection.delete(j);selection.add(i)}
+        display();
+      };bank.append(btn);
+    });
+  }
+  el('boat').textContent=banks[0]?'船在右岸':'船在左岸';
+  el('count').textContent='渡河 '+moves+' 次';
+  el('go').disabled=won||!selection.has(0);
+}
+function reset(){banks=[0,0,0,0];selection=new Set();moves=0;won=false;el('status').textContent='先选择摆渡人。';display()}
+el('go').onclick=()=>{
+  if(!selection.has(0)||won)return;
+  const next=banks.map((b,i)=>selection.has(i)?1-b:b);
+  const messages=[];
+  if(next[1]===next[2]&&next[0]!==next[1])messages.push('猫会吃鱼');
+  if(next[2]===next[3]&&next[0]!==next[2])messages.push('鱼会吃鱼食');
+  if(messages.length){el('status').textContent=messages.join('，')+'。本次渡河已取消。';return}
+  banks=next;moves++;selection.clear();won=banks.every(Boolean);
+  el('status').textContent=won?'全员平安抵达右岸！共用了 '+moves+' 次。':'已安全抵达'+(banks[0]?'右岸。':'左岸。');display();
+};
+el('reset').onclick=reset;reset();
+</script></html>

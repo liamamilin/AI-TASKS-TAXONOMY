@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>墨生 · 宣纸水墨</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4d5b7;color:#382d24;font:15px system-ui}main{max-width:1320px;margin:auto;padding:clamp(16px,4vw,44px)}header{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:15px}h1{font:500 clamp(34px,6vw,65px) "Songti SC",Georgia,serif;margin:0;letter-spacing:.12em}header p{margin:5px 0;color:#694f3b}.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap}label{display:flex;gap:6px;align-items:center}input{accent-color:#823d30;width:110px}button{font:inherit;border:1px solid #8d6954;border-radius:5px;background:#f3e6cd;color:#573a2a;padding:8px 14px;cursor:pointer}canvas{width:100%;height:clamp(350px,70vh,790px);display:block;border:1px solid #92745c;box-shadow:0 11px 25px #70543722;touch-action:none;cursor:crosshair;background:#f7e6c9}#status{color:#694f3b;margin:12px 0 0}
+</style>
+<main><header><div><h1>墨生</h1><p>宣纸水墨</p></div><div class="tools"><label>墨浓 <input id="ink" type="range" min=".25" max="1" value=".74" step=".01"><output id="level">74%</output></label><button id="clear">留白重置</button></div></header><canvas aria-label="点按或拖动滴墨的宣纸画布"></canvas><p id="status" role="status">在宣纸上点击或拖动，观察墨迹晕开。</p></main>
+<script id="sim" type="x-shader/x-fragment">
+precision highp float;
+uniform sampler2D field;
+uniform vec2 px;
+uniform float aspect, clock, frameScale;
+uniform vec4 paint[12];
+varying vec2 uv;
+float hash(vec2 x){return fract(sin(dot(x,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 x){vec2 p=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(hash(p),hash(p+vec2(1.,0.)),f.x),mix(hash(p+vec2(0.,1.)),hash(p+1.),f.x),f.y);}
+float stream(vec2 p){
+ return noise(p*3.+vec2(.11,-.07)*clock)*.73+noise(p*11.+vec2(-.08,.05)*clock)*.20
+   +sin(p.x*7.+p.y*5.+clock*.25)*.10;
+}
+void main(){
+ vec2 pos=uv*vec2(aspect,1.);
+ float stepSize=.007;
+ vec2 curl=vec2(stream(pos+vec2(0.,stepSize))-stream(pos-vec2(0.,stepSize)),
+               stream(pos-vec2(stepSize,0.))-stream(pos+vec2(stepSize,0.)));
+ vec2 back=uv-curl*vec2(1./aspect,1.)*.036*frameScale;
+ vec2 offset=px*mix(1.1,2.1,noise(pos*65.));
+ float adv=texture2D(field,back).r*.54;
+ adv+=.115*(texture2D(field,back-vec2(offset.x,0.)).r+texture2D(field,back+vec2(offset.x,0.)).r
+       +texture2D(field,back-vec2(0.,offset.y)).r+texture2D(field,back+vec2(0.,offset.y)).r);
+ float ink=mix(texture2D(field,uv).r,adv,min(1.,frameScale))*.99965;
+ for(int i=0;i<12;i++){
+  vec4 drop=paint[i];
+  vec2 q=(uv-drop.xy)*vec2(aspect,1.);
+  float grain=noise(pos*118.)*.34+noise(pos*36.)*.66;
+  float dist=length(q)*(1.+.33*grain);
+  float plume=exp(-dist*dist/max(.000001,drop.z*drop.z));
+  ink=max(ink,drop.w*plume);
+ }
+ float dither=(hash(gl_FragCoord.xy+clock*17.)-.5)/255.;
+ gl_FragColor=vec4(clamp(ink+dither,0.,1.),0.,0.,1.);
+}
+</script>
+<script id="display" type="x-shader/x-fragment">
+precision highp float;
+uniform sampler2D field;
+uniform float aspect;
+varying vec2 uv;
+float hash(vec2 x){return fract(sin(dot(x,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 x){vec2 p=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(hash(p),hash(p+vec2(1.,0.)),f.x),mix(hash(p+vec2(0.,1.)),hash(p+1.),f.x),f.y);}
+void main(){
+ vec2 p=uv*vec2(aspect,1.);
+ float paper=noise(p*6.)*.075+noise(p*45.)*.028+(hash(gl_FragCoord.xy)-.5)*.039;
+ float fibers=pow(noise(vec2(p.x-p.y*.36,p.y+p.x*.25)*vec2(89.,950.)),8.)*-.16
+             +pow(noise(vec2(p.x+p.y*.76,p.y)*vec2(650.,105.)),9.)*.14;
+ vec3 base=vec3(.963,.894,.752)+paper*.42+fibers;
+ float ink=texture2D(field,uv).r;
+ float wrinkled=ink*(.82+.18*noise(p*320.))+min(.035,ink*.36)*noise(p*920.);
+ float opacity=1.-exp(-wrinkled*5.65);
+ vec3 color=mix(base,mix(vec3(.42,.35,.30),vec3(.092,.100,.115),smoothstep(0.,.60,ink)),opacity);
+ color*=1.-.10*pow(length(uv-.5),1.8);
+ gl_FragColor=vec4(color,1.);
+}
+</script>
+<script>
+const canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl',{alpha:false,antialias:false}),
+ status=document.querySelector('#status'),slider=document.querySelector('#ink');
+function start(){
+ if(!gl)throw Error('此设备无法开启 WebGL。');
+ const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ function shader(type,source){
+  const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;
+ }
+ const v=shader(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}');
+ function make(id,uniforms){
+  const program=gl.createProgram();gl.attachShader(program,v);
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,document.querySelector('#'+id).textContent));gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  return {program,attr:gl.getAttribLocation(program,'p'),u:Object.fromEntries(uniforms.map(k=>[k,gl.getUniformLocation(program,k)]))};
+ }
+ const sim=make('sim',['field','px','aspect','clock','frameScale','paint[0]']);
+ const display=make('display',['field','aspect']);
+ function use(p){gl.useProgram(p.program);gl.enableVertexAttribArray(p.attr);gl.vertexAttribPointer(p.attr,2,gl.FLOAT,false,0,0);gl.uniform1i(p.u.field,0)}
+ function texture(w,h){
+  const tex=gl.createTexture(), fbo=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('设备不支持墨迹缓冲区。');
+  return {tex,fbo};
+ }
+ let ping=[],width,height,ratio,last,drag,queue=[],clock=0;
+ function clear(){for(const target of ping){gl.bindFramebuffer(gl.FRAMEBUFFER,target.fbo);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT)}queue=[]}
+ function resize(){
+  const cssW=Math.max(1,canvas.clientWidth),cssH=Math.max(1,canvas.clientHeight);
+  const density=Math.min(devicePixelRatio,1.5);canvas.width=Math.round(cssW*density);canvas.height=Math.round(cssH*density);
+  const r=cssW/cssH;
+  if(ping.length)return;
+  ratio=r;width=Math.min(800,Math.round(420*r));height=Math.round(width/r);
+  ping=[texture(width,height),texture(width,height)];clear();
+  queue.push([.32,.37,.081,.84],[.39,.44,.070,.63],[.44,.53,.047,.81],[.46,.59,.030,.60],[.52,.63,.021,.52],[.55,.66,.012,.47],[.61,.73,.006,.38],[.32,.69,.010,.49]);
+ }
+ const upload=new Float32Array(48);
+ function animate(t){
+  const frameScale=last?Math.min((t-last)/16.67,2):1;last=t;clock+=frameScale*.01667;
+  upload.fill(0);queue.splice(0,12).forEach((drop,i)=>upload.set(drop,i*4));
+  use(sim);gl.bindFramebuffer(gl.FRAMEBUFFER,ping[1].fbo);gl.viewport(0,0,width,height);
+  gl.bindTexture(gl.TEXTURE_2D,ping[0].tex);
+  gl.uniform2f(sim.u.px,1/width,1/height);gl.uniform1f(sim.u.aspect,ratio);gl.uniform1f(sim.u.clock,clock);gl.uniform1f(sim.u.frameScale,frameScale);
+  gl.uniform4fv(sim.u['paint[0]'],upload);gl.drawArrays(gl.TRIANGLES,0,3);ping.reverse();
+  use(display);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);
+  gl.bindTexture(gl.TEXTURE_2D,ping[0].tex);gl.uniform1f(display.u.aspect,canvas.width/canvas.height);gl.drawArrays(gl.TRIANGLES,0,3);
+  requestAnimationFrame(animate);
+ }
+ function position(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height]}
+ canvas.onpointerdown=e=>{if(drag)return;canvas.setPointerCapture(e.pointerId);const p=position(e);drag={id:e.pointerId,p};queue.push([...p,.031,+slider.value])};
+ canvas.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const p=position(e), [x,y]=drag.p, n=Math.min(12,Math.ceil(Math.hypot((p[0]-x)*ratio,p[1]-y)/.012));
+  for(let i=1;i<=n;i++)queue.push([x+(p[0]-x)*i/n,y+(p[1]-y)*i/n,.018,+slider.value]);
+  if(queue.length>48)queue.splice(0,queue.length-48);
+  drag.p=p;
+ };
+ canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+ document.querySelector('#clear').onclick=clear;
+ slider.oninput=()=>document.querySelector('output').value=Math.round(+slider.value*100)+'%';
+ resize();new ResizeObserver(resize).observe(canvas);requestAnimationFrame(animate);
+}
+try{start()}catch(error){status.textContent=error.message;console.error(error)}
+</script></html>
