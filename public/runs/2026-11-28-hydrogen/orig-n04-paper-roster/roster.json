@@ -1,0 +1,33 @@
+{
+  "status": "solved",
+  "assignments": [
+    {
+      "slot": "S1",
+      "people": [
+        "甲",
+        "丙"
+      ]
+    },
+    {
+      "slot": "S2",
+      "people": [
+        "乙",
+        "丁"
+      ]
+    },
+    {
+      "slot": "S3",
+      "people": [
+        "甲",
+        "戊"
+      ]
+    },
+    {
+      "slot": "S4",
+      "people": [
+        "乙",
+        "丙"
+      ]
+    }
+  ]
+}

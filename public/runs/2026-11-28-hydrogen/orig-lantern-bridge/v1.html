@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>摇晃的灯笼桥 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; background: #d6ecfa; }
+  svg { width: min(94vw, 720px); height: auto; border-radius: 10px; }
+  .lan { transform-box: fill-box; transform-origin: 50% 0%; animation: swing 3.2s ease-in-out infinite; }
+  .lan2 { animation-delay: -0.8s; } .lan3 { animation-delay: -1.6s; } .lan4 { animation-delay: -0.4s; }
+  @keyframes swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="280" fill="#bce3fb"/>
+  <circle cx="105" cy="70" r="28" fill="#ffe98a"/>
+  <rect y="280" width="720" height="160" fill="#6ab0d9"/>
+  <g opacity="0.28">
+    <ellipse cx="260" cy="350" rx="20" ry="26" fill="#dc2626"/>
+    <ellipse cx="410" cy="354" rx="20" ry="26" fill="#dc2626"/>
+  </g>
+  <path d="M 35 292 Q 300 205 565 292 L 565 318 L 420 318 Q 300 255 180 318 L 35 318 Z" fill="#b8c0c8" stroke="#7d8792" stroke-width="2.5"/>
+  <rect x="580" y="168" width="140" height="135" fill="#f3eee3"/>
+  <polygon points="545,175 615,125 720,125 720,175" fill="#4b5563"/>
+  <g class="lan"><line x1="170" y1="215" x2="170" y2="232" stroke="#333" stroke-width="2"/><ellipse cx="170" cy="248" rx="15" ry="18" fill="#dc2626"/></g>
+  <g class="lan lan2"><line x1="300" y1="196" x2="300" y2="213" stroke="#333" stroke-width="2"/><ellipse cx="300" cy="229" rx="15" ry="18" fill="#dc2626"/></g>
+  <g class="lan lan3"><line x1="430" y1="215" x2="430" y2="232" stroke="#333" stroke-width="2"/><ellipse cx="430" cy="248" rx="15" ry="18" fill="#dc2626"/></g>
+  <g class="lan lan4"><line x1="568" y1="175" x2="568" y2="195" stroke="#333" stroke-width="2"/><ellipse cx="568" cy="212" rx="15" ry="18" fill="#dc2626"/></g>
+</svg>
+</body>
+</html>

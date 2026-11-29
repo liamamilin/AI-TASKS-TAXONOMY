@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纸船社四班排班器 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f5f3ff; font-family: system-ui; }
+  main { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 6px; text-align: left; }
+  button { padding: 6px 12px; border-radius: 7px; border: none; background: #6d28d9; color: #fff; cursor: pointer; font-weight: 600; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>纸船社四班排班器</h1>
+    <table id="av"><thead><tr><th>人</th><th>钥匙</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th></tr></thead><tbody></tbody></table>
+    <button id="go">生成</button><button id="clr">清空</button><button id="dl">下载 roster.json</button>
+  </section>
+  <section class="card"><p id="st"></p><div id="out"></div></section>
+</main>
+<script>
+(() => {
+  const SLOTS = ["S1", "S2", "S3", "S4"];
+  const ppl = [
+    { id: "甲", key: true, available: ["S1", "S3"] },
+    { id: "乙", key: true, available: ["S2", "S4"] },
+    { id: "丙", key: false, available: ["S1", "S4"] },
+    { id: "丁", key: false, available: ["S2", "S3"] },
+    { id: "戊", key: false, available: ["S1", "S3"] },
+    { id: "己", key: false, available: ["S2", "S4"] }
+  ];
+  let latest = null;
+  function renderAv() {
+    document.querySelector("#av tbody").innerHTML = ppl.map((p, pi) => `<tr><td>${p.id}</td><td>${p.key ? "是" : "否"}</td>${SLOTS.map((s) => `<td><input type="checkbox" data-p="${pi}" data-s="${s}" ${p.available.includes(s) ? "checked" : ""}></td>`).join("")}</tr>`).join("");
+  }
+  function solve() {
+    const cnt = Object.fromEntries(ppl.map((p) => [p.id, 0])), last = Object.fromEntries(ppl.map((p) => [p.id, -9])), res = [];
+    function bt(i) {
+      if (i === 4) return true;
+      const s = SLOTS[i], cs = ppl.filter((p) => p.available.includes(s) && cnt[p.id] < 2 && last[p.id] !== i - 1);
+      for (let a = 0; a < cs.length; a++) for (let b = a + 1; b < cs.length; b++) {
+        if (!cs[a].key && !cs[b].key) continue;
+        const pa = last[cs[a].id], pb = last[cs[b].id];
+        cnt[cs[a].id]++; cnt[cs[b].id]++; last[cs[a].id] = i; last[cs[b].id] = i;
+        res.push({ slot: s, people: [cs[a].id, cs[b].id] });
+        if (bt(i + 1)) return true;
+        res.pop(); cnt[cs[a].id]--; cnt[cs[b].id]--; last[cs[a].id] = pa; last[cs[b].id] = pb;
+      }
+      return false;
+    }
+    if (!bt(0)) { latest = { status: "unsolvable", assignments: [] }; document.getElementById("st").textContent = "无解"; document.getElementById("out").innerHTML = ""; return; }
+    latest = { status: "solved", assignments: res };
+    document.getElementById("st").textContent = "已生成有效排班";
+    document.getElementById("out").innerHTML = res.map((r) => `<div>${r.slot}: ${r.people.join(", ")}</div>`).join("");
+  }
+  document.querySelector("#av tbody").onchange = (e) => {
+    const p = ppl[e.target.dataset.p], s = e.target.dataset.s;
+    if (e.target.checked) p.available.push(s); else p.available = p.available.filter((x) => x !== s);
+  };
+  document.getElementById("go").onclick = solve;
+  document.getElementById("clr").onclick = () => { ppl.forEach((p) => p.available = []); renderAv(); solve(); };
+  document.getElementById("dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(latest, null, 2)])); a.download = "roster.json"; a.click(); };
+  renderAv(); solve();
+})();
+</script>
+</body>
+</html>

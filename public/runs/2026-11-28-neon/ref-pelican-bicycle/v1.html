@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pelican Riding a Bicycle</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(180deg, #cceeff 0%, #eaf8ff 65%, #8ec97e 65%, #6da85f 100%);
+    font-family: system-ui, sans-serif;
+    overflow: hidden;
+  }
+  svg { width: min(92vw, 760px); height: auto; filter: drop-shadow(0 12px 24px rgba(0,40,60,0.14)); }
+  .cloud { animation: drift 18s linear infinite; }
+  .cloud2 { animation: drift 26s linear infinite reverse; }
+  .road-dash { animation: road 0.9s linear infinite; }
+  @keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(820px); } }
+  @keyframes road { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 64; } }
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated pelican riding a bicycle">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9ad8ff"/>
+      <stop offset="100%" stop-color="#e9f8ff"/>
+    </linearGradient>
+    <linearGradient id="beakGrad" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#ffb830"/>
+      <stop offset="100%" stop-color="#f2841d"/>
+    </linearGradient>
+    <linearGradient id="pouchGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd066"/>
+      <stop offset="100%" stop-color="#e59324"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="310" fill="url(#skyGrad)"/>
+  <circle cx="655" cy="72" r="34" fill="#ffe680" opacity="0.9"/>
+  <g class="cloud" opacity="0.85">
+    <ellipse cx="110" cy="75" rx="44" ry="18" fill="#fff"/>
+    <ellipse cx="140" cy="68" rx="30" ry="16" fill="#fff"/>
+  </g>
+  <g class="cloud2" opacity="0.7">
+    <ellipse cx="420" cy="110" rx="38" ry="15" fill="#fff"/>
+    <ellipse cx="448" cy="104" rx="26" ry="13" fill="#fff"/>
+  </g>
+  <rect y="310" width="760" height="150" fill="#77b665"/>
+  <rect y="335" width="760" height="72" fill="#525a66"/>
+  <line class="road-dash" x1="0" y1="371" x2="760" y2="371" stroke="#f7e38d" stroke-width="5" stroke-dasharray="32 32"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="380" cy="390" rx="170" ry="14" fill="rgba(0,0,0,0.22)"/>
+
+  <!-- Back leg (behind frame) -->
+  <g id="leg-back" stroke="#e28722" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline id="legBackPath" points="332,238 355,275 375,305"/>
+  </g>
+
+  <!-- Bicycle -->
+  <g id="bike">
+    <!-- Rear wheel -->
+    <g id="wheel-rear" transform="translate(248 326)">
+      <circle r="62" fill="none" stroke="#1f252b" stroke-width="11"/>
+      <circle r="54" fill="none" stroke="#d9e2ec" stroke-width="3"/>
+      <g id="spokes-rear" stroke="#8a99a8" stroke-width="2"></g>
+      <circle r="9" fill="#3a4552"/>
+    </g>
+    <!-- Front wheel -->
+    <g id="wheel-front" transform="translate(508 326)">
+      <circle r="62" fill="none" stroke="#1f252b" stroke-width="11"/>
+      <circle r="54" fill="none" stroke="#d9e2ec" stroke-width="3"/>
+      <g id="spokes-front" stroke="#8a99a8" stroke-width="2"></g>
+      <circle r="9" fill="#3a4552"/>
+    </g>
+    <!-- Frame -->
+    <g stroke="#d93b3b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <line x1="248" y1="326" x2="368" y2="326"/>
+      <line x1="248" y1="326" x2="326" y2="236"/>
+      <line x1="368" y1="326" x2="326" y2="236"/>
+      <line x1="326" y1="236" x2="466" y2="226"/>
+      <line x1="368" y1="326" x2="466" y2="226"/>
+      <line x1="466" y1="226" x2="508" y2="326"/>
+    </g>
+    <!-- Seat & Handlebar -->
+    <line x1="326" y1="236" x2="318" y2="210" stroke="#334" stroke-width="6"/>
+    <path d="M294,210 Q320,204 344,212" stroke="#222" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <line x1="466" y1="226" x2="458" y2="196" stroke="#334" stroke-width="6"/>
+    <path d="M458,196 L486,192 Q498,192 496,204" stroke="#222" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <!-- Chainring -->
+    <circle cx="368" cy="326" r="18" fill="#52606d" stroke="#222" stroke-width="3"/>
+    <!-- Back crank + pedal -->
+    <line id="crankBack" x1="368" y1="326" x2="340" y2="326" stroke="#334" stroke-width="5" stroke-linecap="round"/>
+    <rect id="pedalBack" x="330" y="321" width="20" height="8" rx="3" fill="#222"/>
+  </g>
+
+  <!-- Pelican Body -->
+  <g id="pelican">
+    <!-- Tail feathers -->
+    <path d="M268,205 L234,195 L246,214 L228,224 L268,228 Z" fill="#e6edf3" stroke="#b9c7d6" stroke-width="2"/>
+    <!-- Torso -->
+    <ellipse cx="328" cy="204" rx="64" ry="38" transform="rotate(-12 328 204)" fill="#f8fbff" stroke="#cbd6e2" stroke-width="2.5"/>
+    <!-- Wing reaching handlebar -->
+    <path d="M332,192 Q395,180 462,196 Q415,222 344,218 Z" fill="#e5eef6" stroke="#b8c7d6" stroke-width="2.5"/>
+    <!-- Neck -->
+    <path d="M366,184 Q388,145 380,104 Q404,104 414,132 Q420,164 390,192 Z" fill="#f8fbff" stroke="#cbd6e2" stroke-width="2.5"/>
+    <!-- Head -->
+    <circle cx="404" cy="96" r="26" fill="#f8fbff" stroke="#cbd6e2" stroke-width="2.5"/>
+    <!-- Crest -->
+    <path d="M386,78 Q376,66 392,72 Q396,60 404,72" fill="none" stroke="#dce5ee" stroke-width="4" stroke-linecap="round"/>
+    <!-- Beak upper -->
+    <path d="M424,86 L546,102 Q554,106 544,112 L422,106 Z" fill="url(#beakGrad)" stroke="#c96f12" stroke-width="2"/>
+    <!-- Iconic Pelican Throat Pouch -->
+    <path d="M422,106 L538,112 Q512,156 450,148 Q422,142 418,114 Z" fill="url(#pouchGrad)" stroke="#c97b18" stroke-width="2"/>
+    <!-- Eye -->
+    <circle cx="410" cy="90" r="6" fill="#fff"/>
+    <circle cx="412" cy="90" r="3.2" fill="#182026"/>
+    <circle cx="413" cy="88.5" r="1.1" fill="#fff"/>
+  </g>
+
+  <!-- Front crank, pedal & leg -->
+  <line id="crankFront" x1="368" y1="326" x2="396" y2="326" stroke="#445" stroke-width="6" stroke-linecap="round"/>
+  <rect id="pedalFront" x="386" y="321" width="20" height="8" rx="3" fill="#111"/>
+  <g id="leg-front" stroke="#f59a23" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline id="legFrontPath" points="342,238 365,275 396,326"/>
+  </g>
+</svg>
+<script>
+(() => {
+  const mkSpokes = (id) => {
+    const g = document.getElementById(id);
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI) / 6;
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("x1", 0); l.setAttribute("y1", 0);
+      l.setAttribute("x2", (Math.cos(a) * 53).toFixed(1));
+      l.setAttribute("y2", (Math.sin(a) * 53).toFixed(1));
+      g.appendChild(l);
+    }
+  };
+  mkSpokes("spokes-rear");
+  mkSpokes("spokes-front");
+
+  const cx = 368, cy = 326, crankR = 30;
+  const hipF = { x: 342, y: 236 }, hipB = { x: 330, y: 236 };
+  const L1 = 58, L2 = 62;
+
+  function solveKnee(hip, foot) {
+    const dx = foot.x - hip.x, dy = foot.y - hip.y;
+    const d = Math.max(10, Math.min(L1 + L2 - 1, Math.hypot(dx, dy)));
+    const a = Math.atan2(dy, dx);
+    const cos = (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d);
+    const bend = Math.acos(Math.max(-1, Math.min(1, cos)));
+    // Knee bends forward (+x)
+    const ang = a - bend;
+    return { x: hip.x + Math.cos(ang) * L1, y: hip.y + Math.sin(ang) * L1 };
+  }
+
+  let angle = 0;
+  const wheelR = document.getElementById("spokes-rear");
+  const wheelF = document.getElementById("spokes-front");
+  const crankF = document.getElementById("crankFront");
+  const crankB = document.getElementById("crankBack");
+  const pedalF = document.getElementById("pedalFront");
+  const pedalB = document.getElementById("pedalBack");
+  const legF = document.getElementById("legFrontPath");
+  const legB = document.getElementById("legBackPath");
+  const pelican = document.getElementById("pelican");
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    angle += dt * 4.2;
+    const deg = (angle * 180) / Math.PI;
+    wheelR.setAttribute("transform", `rotate(${deg.toFixed(1)})`);
+    wheelF.setAttribute("transform", `rotate(${deg.toFixed(1)})`);
+
+    const fx = cx + Math.cos(angle) * crankR;
+    const fy = cy + Math.sin(angle) * crankR;
+    const bx = cx + Math.cos(angle + Math.PI) * crankR;
+    const by = cy + Math.sin(angle + Math.PI) * crankR;
+
+    crankF.setAttribute("x2", fx.toFixed(1)); crankF.setAttribute("y2", fy.toFixed(1));
+    pedalF.setAttribute("x", (fx - 10).toFixed(1)); pedalF.setAttribute("y", (fy - 4).toFixed(1));
+    crankB.setAttribute("x2", bx.toFixed(1)); crankB.setAttribute("y2", by.toFixed(1));
+    pedalB.setAttribute("x", (bx - 10).toFixed(1)); pedalB.setAttribute("y", (by - 4).toFixed(1));
+
+    const bob = Math.sin(angle * 2) * 3.5;
+    pelican.setAttribute("transform", `translate(0, ${bob.toFixed(2)})`);
+
+    const hf = { x: hipF.x, y: hipF.y + bob };
+    const hb = { x: hipB.x, y: hipB.y + bob };
+    const kf = solveKnee(hf, { x: fx, y: fy });
+    const kb = solveKnee(hb, { x: bx, y: by });
+
+    legF.setAttribute("points", `${hf.x.toFixed(1)},${hf.y.toFixed(1)} ${kf.x.toFixed(1)},${kf.y.toFixed(1)} ${fx.toFixed(1)},${fy.toFixed(1)}`);
+    legB.setAttribute("points", `${hb.x.toFixed(1)},${hb.y.toFixed(1)} ${kb.x.toFixed(1)},${kb.y.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

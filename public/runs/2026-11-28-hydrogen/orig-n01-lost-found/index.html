@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>失物招领清洗台 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f5f3ff; color: #1e1b4b; font-family: system-ui; }
+  main { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 14px; }
+  textarea { width: 100%; min-height: 120px; font-family: monospace; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  button { padding: 6px 12px; border-radius: 7px; border: none; background: #6d28d9; color: #fff; cursor: pointer; font-weight: 600; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 5px 8px; text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>失物招领离线清洗台</h1>
+    <textarea id="raw"></textarea>
+    <button id="run">清洗</button>
+    <button id="dlC">下载 cleaned.csv</button>
+    <button id="dlI">下载 issues.json</button>
+  </section>
+  <section class="card"><table><thead><tr><th>id</th><th>item</th><th>date</th><th>zone</th><th>count</th></tr></thead><tbody id="tb"></tbody></table></section>
+  <section class="card"><ul id="iss"></ul></section>
+</main>
+<script>
+(() => {
+  const DEF = 'id,item,date,zone,count\n A01 ,"纸伞,蓝色",2026/04/01,东门,1\nA02,手套,2026-04-02,West,0\nA01,"纸伞,蓝色",2026-04-03,East,2\nA03,围巾,04/05/26,西门,\nA04,帽子,2026-02-30,北门,-1\n';
+  function parse(s) {
+    const out = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (q) { if (c === '"' && s[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else { if (c === '"') q = true; else if (c === ",") { row.push(cell); cell = ""; } else if (c === "\n") { row.push(cell); out.push(row); row = []; cell = ""; } else if (c !== "\r") cell += c; }
+    }
+    if (cell.length || row.length) { row.push(cell); out.push(row); }
+    return out.filter((r) => r.length > 1 || r[0]);
+  }
+  const esc = (v) => /[",\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v;
+  const normD = (s) => { const m = /^(\d{4})[-\/](\d{2})[-\/](\d{2})$/.exec(s.trim()); if (!m) return ""; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCFullYear() === +m[1] && d.getUTCMonth() + 1 === +m[2] && d.getUTCDate() === +m[3] ? `${m[1]}-${m[2]}-${m[3]}` : ""; };
+  const normZ = (s) => { const t = s.trim(); return (t === "东门" || t === "East") ? "East" : (t === "西门" || t === "West") ? "West" : "unknown"; };
+  const normC = (s) => /^\d+$/.test(s.trim()) ? String(Number(s.trim())) : "";
+  let res = { csv: "", issues: [] };
+  function clean() {
+    const rows = parse(document.getElementById("raw").value), order = [], map = new Map(), issues = [];
+    for (let i = 1; i < rows.length; i++) {
+      const sl = i + 1, r = rows[i], id = (r[0] || "").trim(), item = (r[1] || "").trim();
+      const d = normD(r[2] || ""), z = normZ(r[3] || ""), c = normC(r[4] || "");
+      if (!d) issues.push({ field: "date", original: r[2] || "", sourceLine: sl, id });
+      if (z === "unknown") issues.push({ field: "zone", original: r[3] || "", sourceLine: sl, id });
+      if (c === "") issues.push({ field: "count", original: r[4] || "", sourceLine: sl, id });
+      if (map.has(id)) issues.push({ field: "id", replacedSourceLine: map.get(id).sl, keptSourceLine: sl, id });
+      else order.push(id);
+      map.set(id, { id, item, date: d, zone: z, count: c, sl });
+    }
+    const kept = order.map((id) => map.get(id));
+    res = { csv: ["id,item,date,zone,count", ...kept.map((x) => [x.id, x.item, x.date, x.zone, x.count].map(esc).join(","))].join("\n") + "\n", issues };
+    document.getElementById("tb").innerHTML = kept.map((x) => `<tr><td>${x.id}</td><td>${x.item}</td><td>${x.date}</td><td>${x.zone}</td><td>${x.count}</td></tr>`).join("");
+    document.getElementById("iss").innerHTML = issues.map((x) => `<li>${JSON.stringify(x)}</li>`).join("");
+  }
+  const dl = (n, t) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t])); a.download = n; a.click(); };
+  document.getElementById("raw").value = DEF;
+  document.getElementById("run").onclick = clean;
+  document.getElementById("dlC").onclick = () => dl("cleaned.csv", res.csv);
+  document.getElementById("dlI").onclick = () => dl("issues.json", JSON.stringify({ issues: res.issues }, null, 2));
+  clean();
+})();
+</script>
+</body>
+</html>

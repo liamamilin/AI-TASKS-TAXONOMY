@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>摆波共振墙 — Hydrogen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0e0a1a;font-family:system-ui;color:#f3e8ff;}canvas{display:block;width:100vw;height:100vh;}.bar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(20,14,38,0.85);padding:7px 14px;border-radius:999px;display:flex;gap:10px;align-items:center;border:1px solid #5b458d;font-size:13px;}button{background:#4c1d95;color:#fff;border:none;border-radius:999px;padding:4px 10px;cursor:pointer;}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="bar"><button id="p">暂停</button><button id="r">重置</button><button id="v">俯视</button><input id="s" type="range" min="0.2" max="3" step="0.1" value="1"></div>
+<script>
+(() => {
+  const c = document.getElementById("c"), ctx = c.getContext("2d");
+  let W = 0, H = 0; const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  addEventListener("resize", resize); resize();
+  let t = 0, paused = false, topV = false, spd = 1, last = performance.now();
+  document.getElementById("p").onclick = (e) => { paused = !paused; e.target.textContent = paused ? "继续" : "暂停"; };
+  document.getElementById("r").onclick = () => t = 0;
+  document.getElementById("v").onclick = (e) => { topV = !topV; e.target.textContent = topV ? "正视" : "俯视"; };
+  document.getElementById("s").oninput = (e) => spd = +e.target.value;
+  (function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!paused) t = (t + dt * spd) % 60;
+    ctx.fillStyle = "#0e0a1a"; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 15; i++) {
+      const ang = 0.42 * Math.cos((2 * Math.PI * (24 + i) * t) / 60);
+      let bx, by;
+      if (!topV) {
+        const ax = W * 0.15 + (i / 14) * W * 0.7, len = Math.min(H * 0.55, 340) * (1 - i * 0.025);
+        bx = ax + Math.sin(ang) * len; by = H * 0.14 + Math.cos(ang) * len;
+        ctx.strokeStyle = "rgba(216,180,254,0.35)"; ctx.beginPath(); ctx.moveTo(ax, H * 0.14); ctx.lineTo(bx, by); ctx.stroke();
+      } else {
+        bx = W / 2 + Math.cos((2 * Math.PI * (24 + i) * t) / 60) * Math.min(W * 0.34, 230);
+        by = H * 0.16 + (i / 14) * H * 0.68;
+      }
+      ctx.fillStyle = `hsl(${250 + i * 8}, 85%, 68%)`; ctx.beginPath(); ctx.arc(bx, by, 10, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  })(performance.now());
+})();
+</script>
+</body>
+</html>

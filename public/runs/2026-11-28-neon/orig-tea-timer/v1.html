@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泡茶计时板</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 16px;
+    background: #f6f4ef; color: #1f2933; font-family: system-ui, sans-serif;
+  }
+  .board {
+    width: min(100%, 480px); background: #fff; border: 1px solid #dfd8cc;
+    border-radius: 16px; padding: 22px; box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+  }
+  h1 { font-size: 20px; margin-bottom: 14px; }
+  .list { display: flex; flex-direction: column; gap: 12px; }
+  .item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; border: 1px solid #e5e0d5; border-radius: 12px; background: #faf8f4;
+  }
+  .item.done { background: #ecfdf5; border-color: #a7f3d0; }
+  .name { font-weight: 600; font-size: 15px; }
+  .time { font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 700; min-width: 64px; text-align: right; }
+  button {
+    padding: 7px 14px; border-radius: 8px; border: 1px solid #2d6a4f;
+    background: #2d6a4f; color: #fff; font-weight: 600; cursor: pointer;
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .foot { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ready { font-size: 18px; font-weight: 700; color: #15803d; min-height: 24px; }
+  .ghost { background: #fff; color: #2d6a4f; }
+</style>
+</head>
+<body>
+<main class="board">
+  <h1>泡茶计时板</h1>
+  <div class="list" id="list"></div>
+  <div class="foot">
+    <div style="display:flex;gap:8px;">
+      <button id="startAll" type="button">全部开始</button>
+      <button id="resetAll" class="ghost" type="button">重置</button>
+    </div>
+    <p class="ready" id="readyMsg"></p>
+  </div>
+</main>
+<script>
+(() => {
+  const DEFS = [
+    { id: "boil", name: "烧水", total: 480 },
+    { id: "cup",  name: "洗杯", total: 120 },
+    { id: "tea",  name: "找茶叶", total: 60 }
+  ];
+  const state = DEFS.map((d) => ({ ...d, rem: d.total, running: false, done: false, endAt: 0 }));
+  const listEl = document.getElementById("list");
+  const readyEl = document.getElementById("readyMsg");
+
+  function fmt(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, "0")}`;
+  }
+
+  function render() {
+    listEl.innerHTML = "";
+    for (const item of state) {
+      const row = document.createElement("div");
+      row.className = "item" + (item.done ? " done" : "");
+      row.innerHTML = `
+        <span class="name">${item.name}</span>
+        <span class="time" id="t-${item.id}">${fmt(item.rem)}</span>
+        <button type="button" data-start="${item.id}" ${item.running || item.done ? "disabled" : ""}>${item.done ? "已完成" : item.running ? "计时中" : "开始"}</button>
+      `;
+      listEl.appendChild(row);
+    }
+    readyEl.textContent = state.every((s) => s.done) ? "可以泡了" : "";
+  }
+
+  function startOne(item) {
+    if (item.running || item.done) return;
+    item.running = true;
+    item.endAt = Date.now() + item.rem * 1000;
+    render();
+  }
+
+  listEl.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-start]");
+    if (!b) return;
+    const item = state.find((x) => x.id === b.dataset.start);
+    if (item) startOne(item);
+  });
+
+  document.getElementById("startAll").onclick = () => state.forEach(startOne);
+  document.getElementById("resetAll").onclick = () => {
+    state.forEach((s) => { s.rem = s.total; s.running = false; s.done = false; s.endAt = 0; });
+    render();
+  };
+
+  setInterval(() => {
+    let changed = false;
+    const now = Date.now();
+    for (const item of state) {
+      if (!item.running) continue;
+      item.rem = Math.max(0, (item.endAt - now) / 1000);
+      const tEl = document.getElementById(`t-${item.id}`);
+      if (tEl) tEl.textContent = fmt(item.rem);
+      if (item.rem <= 0) {
+        item.running = false;
+        item.done = true;
+        changed = true;
+      }
+    }
+    if (changed) render();
+  }, 200);
+
+  render();
+})();
+</script>
+</body>
+</html>

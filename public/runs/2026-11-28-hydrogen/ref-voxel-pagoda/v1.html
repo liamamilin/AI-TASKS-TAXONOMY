@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voxel Pagoda Garden — Hydrogen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#cde7ff;}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+<script>
+(() => {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xcde7ff);
+  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
+  camera.position.set(20, 17, 22);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  document.body.appendChild(renderer.domElement);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 5, 0);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+  const dir = new THREE.DirectionalLight(0xfff5df, 0.85);
+  dir.position.set(20, 34, 18);
+  scene.add(dir);
+
+  const byCol = new Map();
+  const add = (x, y, z, c) => { if (!byCol.has(c)) byCol.set(c, []); byCol.get(c).push([x, y, z]); };
+  for (let x = -11; x <= 11; x++) for (let z = -11; z <= 11; z++) {
+    add(x, 0, z, Math.hypot(x - 5, z - 4) < 3.6 ? 0x3b9ad9 : ((x + z) % 2 ? 0x6abf60 : 0x5db054));
+  }
+  let y = 1;
+  for (let t = 0; t < 4; t++) {
+    const w = 4 - t;
+    for (let dy = 0; dy < 2; dy++, y++) {
+      for (let x = -w; x <= w; x++) for (let z = -w; z <= w; z++) {
+        if (Math.abs(x) === w || Math.abs(z) === w) add(x, y, z, (Math.abs(x) === w && Math.abs(z) === w) ? 0xb91c1c : 0xfaf3e0);
+      }
+    }
+    const rw = w + 1;
+    for (let x = -rw; x <= rw; x++) for (let z = -rw; z <= rw; z++) add(x, y, z, 0xdc2626);
+    y++;
+  }
+  for (let dy = 0; dy < 3; dy++) add(0, y + dy, 0, 0xfbbf24);
+
+  const tree = (tx, tz, cols) => {
+    for (let i = 1; i <= 4; i++) add(tx, i, tz, 0x6b4423);
+    for (let dx = -2; dx <= 2; dx++) for (let dy = 3; dy <= 6; dy++) for (let dz = -2; dz <= 2; dz++) {
+      if (Math.hypot(dx, dy - 4.5, dz) < 2.2) add(tx + dx, dy, tz + dz, cols[(Math.abs(dx + dy + dz)) % cols.length]);
+    }
+  };
+  tree(-7, 6, [0xffb7d5, 0xff94c2, 0xffd6e8]);
+  tree(7, -6, [0xffb7d5, 0xffa3cb]);
+  tree(-7, -7, [0x2d6a4f, 0x40916c]);
+
+  const geo = new THREE.BoxGeometry(1, 1, 1), dummy = new THREE.Object3D();
+  for (const [hex, list] of byCol) {
+    const inst = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: hex }), list.length);
+    list.forEach(([vx, vy, vz], i) => { dummy.position.set(vx, vy, vz); dummy.updateMatrix(); inst.setMatrixAt(i, dummy.matrix); });
+    scene.add(inst);
+  }
+  addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+  (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+})();
+</script>
+</body>
+</html>

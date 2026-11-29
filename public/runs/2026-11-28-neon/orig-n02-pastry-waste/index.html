@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>点心摊剩余看板</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #faf8f4; color: #222; font-family: system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: #fff; border: 1px solid #e2ddd2; border-radius: 12px; padding: 16px; }
+  h1 { margin: 0 0 8px; font-size: 20px; }
+  h2 { margin: 0 0 10px; font-size: 16px; }
+  .bar-ctrl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  select, button { padding: 6px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 14px; cursor: pointer; }
+  button.primary { background: #2d6a4f; color: #fff; border-color: #2d6a4f; font-weight: 600; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .kpi { border: 1px solid #e6e2d8; border-radius: 10px; padding: 12px; background: #fcfbf8; font-size: 13px; }
+  .kpi strong { font-size: 16px; display: block; margin-bottom: 4px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #e5e0d5; padding: 6px 8px; text-align: left; }
+  th { background: #f3efe6; }
+  input.num { width: 74px; padding: 4px; border: 1px solid #cbd5e1; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>点心摊剩余统计看板（合成数据）</h1>
+    <div class="bar-ctrl">
+      <label>日期筛选：<select id="dayFilter"><option value="all">全部日期</option><option value="2026-04-01">2026-04-01</option><option value="2026-04-02">2026-04-02</option></select></label>
+      <button id="dlBtn" class="primary" type="button">下载 summary.json</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>品类汇总与文字摘要</h2>
+    <p id="textSummary" style="margin:0 0 10px;font-size:14px;"></p>
+    <div class="cards" id="kpiGrid"></div>
+  </section>
+  <section class="card">
+    <h2>可计算剩余量横向条形图（零基线，单位：个）</h2>
+    <div id="chartBox"></div>
+  </section>
+  <section class="card">
+    <h2>原始数据表（可修改售出量实时重算，留空表示缺测 null）</h2>
+    <div class="table-wrap"><table id="rawTable"><thead><tr><th>日期</th><th>品类</th><th>制作量</th><th>售出量（留空=缺测）</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<script>
+(() => {
+  const rows = [
+    { day: "2026-04-01", item: "月牙饼", made: 20, sold: 15 },
+    { day: "2026-04-01", item: "星星酥", made: 10, sold: 10 },
+    { day: "2026-04-02", item: "月牙饼", made: 12, sold: null },
+    { day: "2026-04-02", item: "星星酥", made: 16, sold: 12 }
+  ];
+  let latestSummary = null;
+
+  function compute(filterDay) {
+    const scoped = filterDay === "all" ? rows : rows.filter((r) => r.day === filterDay);
+    const items = ["月牙饼", "星星酥"];
+    const byItem = items.map((name) => {
+      const list = scoped.filter((r) => r.item === name);
+      let totalMade = 0, knownMade = 0, knownSold = 0, missingRows = 0;
+      for (const r of list) {
+        totalMade += r.made;
+        if (r.sold === null || r.sold === "") missingRows++;
+        else { knownMade += r.made; knownSold += Number(r.sold); }
+      }
+      const computable = knownMade > 0;
+      const leftover = computable ? (knownMade - knownSold) : null;
+      const ratePct = computable ? Number(((leftover / knownMade) * 100).toFixed(2)) : null;
+      return { item: name, totalMade, knownSold, computableDenominator: knownMade, leftover, leftoverRatePct: ratePct, missingRows };
+    });
+    const totalLeftover = byItem.reduce((s, x) => s + (x.leftover ?? 0), 0);
+    const totalMissing = byItem.reduce((s, x) => s + x.missingRows, 0);
+    return { filter: filterDay, byItem, totalComputableLeftover: totalLeftover, totalMissingRows: totalMissing };
+  }
+
+  function render() {
+    const day = document.getElementById("dayFilter").value;
+    latestSummary = compute(day);
+    document.getElementById("textSummary").textContent =
+      `当前筛选（${day === "all" ? "全部" : day}）：合计可计算剩余 ${latestSummary.totalComputableLeftover} 个，缺测 ${latestSummary.totalMissingRows} 行（缺测行不计入可计算剩余与分母）。`;
+
+    const grid = document.getElementById("kpiGrid");
+    grid.innerHTML = latestSummary.byItem.map((x) => `
+      <div class="kpi">
+        <strong>${x.item}</strong>
+        <div>总制作：${x.totalMade} 个 · 已知售出：${x.knownSold} 个</div>
+        <div>可计算剩余：${x.leftover === null ? "未知" : `${x.leftover} 个`}</div>
+        <div>剩余率：${x.leftover === null ? "未知（无有效分母）" : `${x.leftoverRatePct}%（${x.leftover}/${x.computableDenominator}，分母 ${x.computableDenominator}）`}</div>
+        <div>缺测行数：${x.missingRows} 行</div>
+      </div>
+    `).join("");
+
+    const maxVal = Math.max(10, ...latestSummary.byItem.map((x) => x.leftover || 0));
+    const chartBox = document.getElementById("chartBox");
+    const svgRows = latestSummary.byItem.map((x, idx) => {
+      const y = 16 + idx * 44;
+      if (x.leftover === null) {
+        return `<text x="8" y="${y + 18}" font-size="13" fill="#333">${x.item}</text><text x="80" y="${y + 18}" font-size="13" fill="#888">未知，不画条</text>`;
+      }
+      const w = (x.leftover / maxVal) * 260;
+      return `<text x="8" y="${y + 18}" font-size="13" fill="#333">${x.item}</text><rect x="80" y="${y + 4}" width="${w.toFixed(1)}" height="20" rx="4" fill="#2d6a4f"/><text x="${(88 + w).toFixed(1)}" y="${y + 19}" font-size="13" fill="#222">${x.leftover} 个</text>`;
+    }).join("");
+    chartBox.innerHTML = `<svg viewBox="0 0 420 120" style="width:100%;max-width:520px;height:auto;">
+      <line x1="80" y1="8" x2="80" y2="100" stroke="#666" stroke-width="1"/>
+      <text x="76" y="114" font-size="11" fill="#555">0</text>
+      <text x="200" y="114" font-size="11" fill="#555">${Math.round(maxVal / 2)} 个</text>
+      <text x="332" y="114" font-size="11" fill="#555">${maxVal} 个</text>
+      ${svgRows}
+    </svg>`;
+  }
+
+  function renderTable() {
+    const tbody = document.querySelector("#rawTable tbody");
+    tbody.innerHTML = "";
+    rows.forEach((r, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${r.day}</td><td>${r.item}</td><td>${r.made}</td><td><input class="num" type="text" data-idx="${idx}" value="${r.sold === null ? "" : r.sold}" placeholder="null"></td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.querySelector("#rawTable tbody").addEventListener("input", (e) => {
+    const inp = e.target.closest("input[data-idx]");
+    if (!inp) return;
+    const v = inp.value.trim();
+    rows[Number(inp.dataset.idx)].sold = v === "" ? null : Number(v);
+    render();
+  });
+  document.getElementById("dayFilter").onchange = render;
+  document.getElementById("dlBtn").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(latestSummary, null, 2)], { type: "application/json" }));
+    a.download = "summary.json";
+    a.click();
+  };
+  renderTable();
+  render();
+})();
+</script>
+</body>
+</html>

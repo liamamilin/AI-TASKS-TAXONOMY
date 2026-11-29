@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drowned Neo-Gothic City — Hydrogen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#05040c;}canvas{display:block;width:100vw;height:100vh;}</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<script>
+(() => {
+  const c = document.getElementById("gl"), gl = c.getContext("webgl");
+  if (!gl) return;
+  const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.0,1.0); }`;
+  const fs = `
+    precision highp float;
+    uniform vec2 u_res; uniform float u_time; uniform vec2 u_drag;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float wave(vec2 p, float t){ return -1.3 + sin(p.x*0.7+t*1.5)*0.22 + sin(p.y*0.6-t*1.1)*0.22; }
+    float tower(vec3 p){
+      vec2 cell = floor(p.xz / 5.5), q = mod(p.xz, 5.5) - 2.75;
+      float h = 3.2 + hash(cell) * 6.0;
+      vec3 d = abs(vec3(q.x, p.y - h*0.5 + 2.0, q.y)) - vec3(0.85, h*0.5, 0.85);
+      float box = length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0);
+      float sy = p.y - (h - 2.0);
+      float spire = max(length(q) - max(0.0, 0.85 * (1.0 - sy*0.25)), -sy);
+      return min(box, spire);
+    }
+    vec2 map(vec3 p){ float w = p.y - wave(p.xz, u_time), t = tower(p); return t < w ? vec2(t, 1.0) : vec2(w, 2.0); }
+    vec3 norm(vec3 p){ vec2 e = vec2(0.015, 0.0); return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x, map(p+e.yxy).x-map(p-e.yxy).x, map(p+e.yyx).x-map(p-e.yyx).x)); }
+    void main(){
+      vec2 uv = (gl_FragCoord.xy - 0.5*u_res)/u_res.y;
+      vec3 ro = vec3(u_drag.x*3.5, 2.1 + u_drag.y, -u_time*1.6), rd = normalize(vec3(uv.x, uv.y-0.08, -1.35));
+      float d = 0.0, m = 0.0;
+      for(int i=0;i<64;i++){ vec2 h = map(ro+rd*d); if(h.x<0.01||d>50.0){ m=h.y; break; } d+=h.x*0.75; }
+      vec3 sky = mix(vec3(0.06,0.05,0.14), vec3(0.22,0.18,0.36), clamp(uv.y+0.5,0.0,1.0));
+      vec3 col = sky;
+      if(d<50.0){
+        vec3 p = ro+rd*d, n = norm(p);
+        float diff = max(dot(n, normalize(vec3(0.4,0.8,0.5))), 0.0);
+        col = m < 1.5 ? vec3(0.1,0.09,0.15)*(0.4+diff) : vec3(0.04,0.08,0.16)*(0.4+diff) + sky*0.35;
+        col = mix(col, sky, 1.0 - exp(-d*0.045));
+      }
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  let drag = [0, 0], dn = false, lx = 0, ly = 0;
+  c.onpointerdown = (e) => { dn = true; lx = e.clientX; ly = e.clientY; };
+  addEventListener("pointerup", () => dn = false);
+  addEventListener("pointermove", (e) => { if (dn) { drag[0] += (e.clientX - lx) * 0.008; drag[1] = Math.max(-1, Math.min(1, drag[1] - (e.clientY - ly) * 0.005)); lx = e.clientX; ly = e.clientY; } });
+  const resize = () => { c.width = innerWidth; c.height = innerHeight; gl.viewport(0, 0, c.width, c.height); };
+  addEventListener("resize", resize); resize();
+  (function loop(now) {
+    gl.uniform2f(gl.getUniformLocation(pr, "u_res"), c.width, c.height);
+    gl.uniform1f(gl.getUniformLocation(pr, "u_time"), now * 0.001);
+    gl.uniform2f(gl.getUniformLocation(pr, "u_drag"), drag[0], drag[1]);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(loop);
+  })(0);
+})();
+</script>
+</body>
+</html>

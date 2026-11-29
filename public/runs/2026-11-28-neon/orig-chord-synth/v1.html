@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纸上和弦合成器</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 16px;
+    background: #f5f2ea; color: #1f242c; font-family: system-ui, sans-serif;
+  }
+  .synth {
+    width: min(100%, 720px); background: #fffdf8; border: 1px solid #d9d1c2;
+    border-radius: 16px; padding: 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.07);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  h1 { font-size: 20px; }
+  #nowPlaying { font-size: 14px; color: #7c3f1c; font-weight: 700; }
+  canvas { width: 100%; height: 120px; background: #141a24; border-radius: 10px; display: block; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 13px; }
+  select, button { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+  button.on { background: #b45309; color: #fff; border-color: #b45309; }
+  .pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .pad {
+    padding: 18px 10px; border-radius: 12px; border: 1px solid #d6cbb8;
+    background: #faf6ee; text-align: center; cursor: pointer; transition: transform 0.08s, background 0.12s;
+  }
+  .pad strong { display: block; font-size: 17px; }
+  .pad span { font-size: 11px; color: #6b7280; }
+  .pad.active { background: #f59e0b; color: #fff; border-color: #d97706; transform: scale(0.97); }
+  .pad.active span { color: #fef3c7; }
+  @media (max-width: 520px) { .pads { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main class="synth">
+  <div class="head">
+    <h1>纸上和弦合成器</h1>
+    <span id="nowPlaying">点击和弦块或按数字键 1–8 演奏</span>
+  </div>
+  <canvas id="scope" width="680" height="120"></canvas>
+  <div class="controls">
+    <label>波形：
+      <select id="waveSel">
+        <option value="triangle" selected>三角波 (triangle)</option>
+        <option value="sine">正弦波 (sine)</option>
+        <option value="sawtooth">锯齿波 (sawtooth)</option>
+      </select>
+    </label>
+    <label>低通滤波：<input id="cutoff" type="range" min="250" max="6000" value="1800"><span id="cutV">1800 Hz</span></label>
+    <button id="loopBtn" type="button">自动轮播和弦进行</button>
+  </div>
+  <div class="pads" id="pads"></div>
+</main>
+<script>
+(() => {
+  const CHORDS = [
+    { key: "1", name: "Cmaj7", freqs: [261.63, 329.63, 392.00, 493.88] },
+    { key: "2", name: "Dm7",   freqs: [293.66, 349.23, 440.00, 523.25] },
+    { key: "3", name: "Em7",   freqs: [329.63, 392.00, 493.88, 587.33] },
+    { key: "4", name: "Fmaj7", freqs: [349.23, 440.00, 523.25, 659.25] },
+    { key: "5", name: "G7",    freqs: [392.00, 493.88, 587.33, 698.46] },
+    { key: "6", name: "Am7",   freqs: [220.00, 261.63, 329.63, 392.00] },
+    { key: "7", name: "Bm7b5", freqs: [246.94, 293.66, 349.23, 440.00] },
+    { key: "8", name: "Dmaj7", freqs: [293.66, 369.99, 440.00, 554.37] }
+  ];
+
+  let ac = null, filter = null, analyser = null, dataArr = null;
+  function ensureAudio() {
+    if (ac) { if (ac.state === "suspended") ac.resume(); return; }
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    filter = ac.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = Number(document.getElementById("cutoff").value);
+    analyser = ac.createAnalyser();
+    analyser.fftSize = 1024;
+    dataArr = new Uint8Array(analyser.frequencyBinCount);
+    filter.connect(analyser);
+    analyser.connect(ac.destination);
+  }
+
+  const padsEl = document.getElementById("pads");
+  const padEls = CHORDS.map((ch, idx) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pad";
+    b.innerHTML = `<strong>${ch.name}</strong><span>按键 ${ch.key}</span>`;
+    b.onclick = () => trigger(idx);
+    padsEl.appendChild(b);
+    return b;
+  });
+
+  function trigger(idx) {
+    ensureAudio();
+    const ch = CHORDS[idx];
+    const wave = document.getElementById("waveSel").value;
+    const now = ac.currentTime;
+    const master = ac.createGain();
+    master.gain.setValueAtTime(0.001, now);
+    master.gain.linearRampToValueAtTime(0.22, now + 0.04);
+    master.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
+    master.connect(filter);
+
+    ch.freqs.forEach((f) => {
+      const osc = ac.createOscillator();
+      osc.type = wave;
+      osc.frequency.value = f;
+      osc.connect(master);
+      osc.start(now);
+      osc.stop(now + 1.3);
+    });
+
+    document.getElementById("nowPlaying").textContent = `正在演奏：${ch.name}（${wave}）`;
+    padEls.forEach((el, i) => el.classList.toggle("active", i === idx));
+    setTimeout(() => padEls[idx].classList.remove("active"), 450);
+  }
+
+  document.getElementById("cutoff").oninput = (e) => {
+    document.getElementById("cutV").textContent = `${e.target.value} Hz`;
+    if (filter) filter.frequency.value = Number(e.target.value);
+  };
+
+  window.addEventListener("keydown", (e) => {
+    const idx = Number(e.key) - 1;
+    if (idx >= 0 && idx < CHORDS.length) trigger(idx);
+  });
+
+  let loopTimer = null, step = 0;
+  const PROG = [0, 5, 1, 4]; // Cmaj7 -> Am7 -> Dm7 -> G7
+  document.getElementById("loopBtn").onclick = (e) => {
+    if (loopTimer) {
+      clearInterval(loopTimer); loopTimer = null;
+      e.target.classList.remove("on");
+      e.target.textContent = "自动轮播和弦进行";
+      return;
+    }
+    e.target.classList.add("on");
+    e.target.textContent = "停止轮播";
+    trigger(PROG[step % PROG.length]); step++;
+    loopTimer = setInterval(() => { trigger(PROG[step % PROG.length]); step++; }, 1100);
+  };
+
+  // Real-time oscilloscope
+  const canvas = document.getElementById("scope");
+  const ctx = canvas.getContext("2d");
+  function drawScope(now) {
+    ctx.fillStyle = "#141a24";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (analyser && dataArr) {
+      analyser.getByteTimeDomainData(dataArr);
+      for (let i = 0; i < dataArr.length; i++) {
+        const x = (i / (dataArr.length - 1)) * canvas.width;
+        const y = (dataArr[i] / 255) * canvas.height;
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+    } else {
+      for (let x = 0; x <= canvas.width; x += 6) {
+        const y = canvas.height / 2 + Math.sin(x * 0.03 + now * 0.004) * 6;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+    }
+    ctx.stroke();
+    requestAnimationFrame(drawScope);
+  }
+  requestAnimationFrame(drawScope);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analog Clock 10:10</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: #ffffff;
+    display: grid;
+    place-items: center;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .clock {
+    position: relative;
+    width: min(82vw, 82vh, 360px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 8px solid #1a1d24;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1), inset 0 0 0 3px #f0f2f5;
+  }
+  .num {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2rem;
+    height: 2rem;
+    margin-left: -1rem;
+    margin-top: -1rem;
+    display: grid;
+    place-items: center;
+    font-size: clamp(14px, 4.2vw, 22px);
+    font-weight: 600;
+    color: #1a1d24;
+    transform: rotate(calc(var(--n) * 30deg)) translateY(calc(min(82vw, 82vh, 360px) * -0.37)) rotate(calc(var(--n) * -30deg));
+  }
+  .hand {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    transform-origin: bottom center;
+    border-radius: 999px;
+  }
+  /* 10:10 -> hour = 10*30 + 10*0.5 = 305deg, minute = 10*6 = 60deg */
+  .hour {
+    width: 7px;
+    height: 27%;
+    margin-left: -3.5px;
+    background: #1a1d24;
+    transform: rotate(305deg);
+  }
+  .minute {
+    width: 5px;
+    height: 38%;
+    margin-left: -2.5px;
+    background: #2c3340;
+    transform: rotate(60deg);
+  }
+  .second {
+    width: 2px;
+    height: 43%;
+    margin-left: -1px;
+    background: #d93829;
+    animation: sweep 60s linear infinite;
+  }
+  .pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    background: #d93829;
+    border: 3px solid #1a1d24;
+  }
+  @keyframes sweep {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+  <div class="clock" role="img" aria-label="Analog clock showing 10:10 AM">
+    <span class="num" style="--n:12">12</span>
+    <span class="num" style="--n:1">1</span>
+    <span class="num" style="--n:2">2</span>
+    <span class="num" style="--n:3">3</span>
+    <span class="num" style="--n:4">4</span>
+    <span class="num" style="--n:5">5</span>
+    <span class="num" style="--n:6">6</span>
+    <span class="num" style="--n:7">7</span>
+    <span class="num" style="--n:8">8</span>
+    <span class="num" style="--n:9">9</span>
+    <span class="num" style="--n:10">10</span>
+    <span class="num" style="--n:11">11</span>
+    <div class="hand hour"></div>
+    <div class="hand minute"></div>
+    <div class="hand second"></div>
+    <div class="pin"></div>
+  </div>
+</body>
+</html>

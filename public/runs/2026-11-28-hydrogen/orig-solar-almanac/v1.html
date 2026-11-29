@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二十四节气历法卡 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 18px; background: #f6f2ea; color: #26211c; font-family: Georgia, serif; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+  .card { background: #fff; border: 1px solid #d5cab6; border-radius: 8px; padding: 10px; break-inside: avoid; }
+  @media print { .ctrl { display: none; } .grid { grid-template-columns: repeat(4, 1fr); } }
+</style>
+</head>
+<body>
+<div class="ctrl">
+  <button data-s="all">全部</button><button data-s="春">春</button><button data-s="夏">夏</button><button data-s="秋">秋</button><button data-s="冬">冬</button>
+  <button onclick="window.print()">打印</button>
+</div>
+<svg id="svg" viewBox="0 0 720 100" style="width:100%;max-width:900px;background:#fff;margin-top:10px;"></svg>
+<div class="grid" id="g"></div>
+<script>
+(() => {
+  const T = [
+    ["立春","春",315,"2月4日",10.6,"东风解冻"],["雨水","春",330,"2月19日",11.1,"獭祭鱼"],["惊蛰","春",345,"3月6日",11.6,"桃始华"],
+    ["春分","春",0,"3月21日",12.1,"玄鸟至"],["清明","春",15,"4月5日",12.7,"桐始华"],["谷雨","春",30,"4月20日",13.2,"萍始生"],
+    ["立夏","夏",45,"5月6日",13.7,"蝼蝈鸣"],["小满","夏",60,"5月21日",14.1,"苦菜秀"],["芒种","夏",75,"6月6日",14.4,"螳螂生"],
+    ["夏至","夏",90,"6月21日",14.5,"鹿角解"],["小暑","夏",105,"7月7日",14.4,"温风至"],["大暑","夏",120,"7月23日",14.1,"腐草为萤"],
+    ["立秋","秋",135,"8月8日",13.7,"凉风至"],["处暑","秋",150,"8月23日",13.2,"鹰乃祭鸟"],["白露","秋",165,"9月8日",12.7,"鸿雁来"],
+    ["秋分","秋",180,"9月23日",12.1,"雷始收声"],["寒露","秋",195,"10月8日",11.5,"鸿雁来宾"],["霜降","秋",210,"10月23日",11.0,"豺乃祭兽"],
+    ["立冬","冬",225,"11月7日",10.5,"水始冰"],["小雪","冬",240,"11月22日",10.1,"虹藏不见"],["大雪","冬",255,"12月7日",9.8,"鹖鴠不鸣"],
+    ["冬至","冬",270,"12月22日",9.7,"蚯蚓结"],["小寒","冬",285,"1月6日",9.9,"雁北乡"],["大寒","冬",300,"1月20日",10.2,"鸡始乳"]
+  ];
+  let s = "all";
+  function render() {
+    document.getElementById("g").innerHTML = (s === "all" ? T : T.filter((x) => x[1] === s)).map(([n, ss, d, dt, h, hou]) => `<div class="card"><strong>${n}</strong> (${ss} · ${d}°)<br>${dt} · 昼长 ${h}h<br>${hou}</div>`).join("");
+    const pts = T.map((x, i) => [20 + (i / 23) * 680, 88 - ((x[4] - 9) / 6) * 70]);
+    document.getElementById("svg").innerHTML = `<path d="${pts.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" ")}" fill="none" stroke="#6d28d9" stroke-width="2"/>` + pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="3" fill="${s === "all" || T[i][1] === s ? "#dc2626" : "#ccc"}"/>`).join("");
+  }
+  document.querySelector(".ctrl").onclick = (e) => { if (e.target.dataset.s) { s = e.target.dataset.s; render(); } };
+  render();
+})();
+</script>
+</body>
+</html>

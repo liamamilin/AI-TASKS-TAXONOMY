@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pelican on a Bicycle — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center;
+    background: linear-gradient(180deg, #b8e3ff 0%, #e6f6ff 66%, #74b468 66%, #59964e 100%);
+    overflow: hidden;
+  }
+  svg { width: min(92vw, 760px); height: auto; filter: drop-shadow(0 14px 26px rgba(10,35,55,0.16)); }
+  .road-mark { animation: rollRoad 0.75s linear infinite; }
+  @keyframes rollRoad { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 60; } }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated pelican pedaling a bicycle">
+  <rect width="760" height="295" fill="#d7f0ff"/>
+  <circle cx="110" cy="74" r="32" fill="#ffdf70"/>
+  <rect y="295" width="760" height="145" fill="#70b065"/>
+  <rect y="324" width="760" height="68" fill="#46505c"/>
+  <line class="road-mark" x1="0" y1="358" x2="760" y2="358" stroke="#f5dd7d" stroke-width="4.5" stroke-dasharray="30 30"/>
+  <ellipse cx="380" cy="378" rx="165" ry="12" fill="rgba(0,0,0,0.2)"/>
+
+  <!-- Back leg -->
+  <polyline id="legB" points="334,226 355,265 370,312" fill="none" stroke="#d97b18" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Wheels -->
+  <g transform="translate(248 312)">
+    <circle r="60" fill="none" stroke="#1b2229" stroke-width="10"/>
+    <circle r="52" fill="none" stroke="#cfd8e3" stroke-width="2.5"/>
+    <g id="spokesR" stroke="#9aa8b8" stroke-width="2"></g>
+    <circle r="8" fill="#334155"/>
+  </g>
+  <g transform="translate(508 312)">
+    <circle r="60" fill="none" stroke="#1b2229" stroke-width="10"/>
+    <circle r="52" fill="none" stroke="#cfd8e3" stroke-width="2.5"/>
+    <g id="spokesF" stroke="#9aa8b8" stroke-width="2"></g>
+    <circle r="8" fill="#334155"/>
+  </g>
+
+  <!-- Teal bicycle frame -->
+  <g stroke="#0e7490" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="248" y1="312" x2="368" y2="312"/>
+    <line x1="248" y1="312" x2="328" y2="226"/>
+    <line x1="368" y1="312" x2="328" y2="226"/>
+    <line x1="328" y1="226" x2="464" y2="216"/>
+    <line x1="368" y1="312" x2="464" y2="216"/>
+    <line x1="464" y1="216" x2="508" y2="312"/>
+  </g>
+  <line x1="328" y1="226" x2="320" y2="200" stroke="#334" stroke-width="6"/>
+  <path d="M298,200 Q322,194 344,202" stroke="#1e293b" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <line x1="464" y1="216" x2="456" y2="186" stroke="#334" stroke-width="6"/>
+  <path d="M456,186 L484,182 Q495,183 493,195" stroke="#1e293b" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <circle cx="368" cy="312" r="16" fill="#475569" stroke="#1e293b" stroke-width="3"/>
+
+  <line id="crankB" x1="368" y1="312" x2="340" y2="312" stroke="#334" stroke-width="5" stroke-linecap="round"/>
+  <rect id="pedalB" x="330" y="307" width="20" height="8" rx="3" fill="#222"/>
+
+  <!-- Pelican -->
+  <g id="pelican">
+    <path d="M270,192 L236,184 L248,202 L232,212 L272,216 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+    <ellipse cx="328" cy="194" rx="62" ry="36" transform="rotate(-10 328 194)" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+    <path d="M332,182 Q395,170 462,186 Q414,210 344,206 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/>
+    <path d="M366,174 Q388,136 382,94 Q404,94 414,122 Q418,154 390,182 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+    <circle cx="404" cy="88" r="25" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+    <path d="M424,78 L544,94 Q552,98 542,104 L422,98 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+    <path d="M422,98 L536,104 Q508,148 448,140 Q422,134 418,106 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+    <circle cx="410" cy="82" r="5.5" fill="#fff"/>
+    <circle cx="412" cy="82" r="3" fill="#0f172a"/>
+  </g>
+
+  <line id="crankF" x1="368" y1="312" x2="396" y2="312" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+  <rect id="pedalF" x="386" y="307" width="20" height="8" rx="3" fill="#0f172a"/>
+  <polyline id="legF" points="342,226 365,265 396,312" fill="none" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<script>
+(() => {
+  const addSpokes = (id) => {
+    const g = document.getElementById(id);
+    for (let i = 0; i < 10; i++) {
+      const a = (i * Math.PI) / 5;
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("x1", 0); l.setAttribute("y1", 0);
+      l.setAttribute("x2", (Math.cos(a) * 51).toFixed(1));
+      l.setAttribute("y2", (Math.sin(a) * 51).toFixed(1));
+      g.appendChild(l);
+    }
+  };
+  addSpokes("spokesR");
+  addSpokes("spokesF");
+
+  const cx = 368, cy = 312, R = 29, L1 = 56, L2 = 60;
+  function knee(hip, foot) {
+    const dx = foot.x - hip.x, dy = foot.y - hip.y;
+    const d = Math.max(12, Math.min(L1 + L2 - 1, Math.hypot(dx, dy)));
+    const a = Math.atan2(dy, dx);
+    const cos = (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d);
+    const bend = Math.acos(Math.max(-1, Math.min(1, cos)));
+    return { x: hip.x + Math.cos(a - bend) * L1, y: hip.y + Math.sin(a - bend) * L1 };
+  }
+
+  let ang = 0, last = performance.now();
+  const sR = document.getElementById("spokesR"), sF = document.getElementById("spokesF");
+  const cF = document.getElementById("crankF"), cB = document.getElementById("crankB");
+  const pF = document.getElementById("pedalF"), pB = document.getElementById("pedalB");
+  const lF = document.getElementById("legF"), lB = document.getElementById("legB");
+  const pel = document.getElementById("pelican");
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    ang += dt * 4.5;
+    const deg = ((ang * 180) / Math.PI).toFixed(1);
+    sR.setAttribute("transform", `rotate(${deg})`);
+    sF.setAttribute("transform", `rotate(${deg})`);
+    const fx = cx + Math.cos(ang) * R, fy = cy + Math.sin(ang) * R;
+    const bx = cx + Math.cos(ang + Math.PI) * R, by = cy + Math.sin(ang + Math.PI) * R;
+    cF.setAttribute("x2", fx.toFixed(1)); cF.setAttribute("y2", fy.toFixed(1));
+    pF.setAttribute("x", (fx - 10).toFixed(1)); pF.setAttribute("y", (fy - 4).toFixed(1));
+    cB.setAttribute("x2", bx.toFixed(1)); cB.setAttribute("y2", by.toFixed(1));
+    pB.setAttribute("x", (bx - 10).toFixed(1)); pB.setAttribute("y", (by - 4).toFixed(1));
+    const bob = Math.sin(ang * 2) * 3;
+    pel.setAttribute("transform", `translate(0, ${bob.toFixed(2)})`);
+    const hf = { x: 342, y: 226 + bob }, hb = { x: 332, y: 226 + bob };
+    const kf = knee(hf, { x: fx, y: fy }), kb = knee(hb, { x: bx, y: by });
+    lF.setAttribute("points", `${hf.x.toFixed(1)},${hf.y.toFixed(1)} ${kf.x.toFixed(1)},${kf.y.toFixed(1)} ${fx.toFixed(1)},${fy.toFixed(1)}`);
+    lB.setAttribute("points", `${hb.x.toFixed(1)},${hb.y.toFixed(1)} ${kb.x.toFixed(1)},${kb.y.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

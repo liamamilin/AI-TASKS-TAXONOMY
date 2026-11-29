@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HydrogenOS Web Desktop</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { height: 100vh; overflow: hidden; font-family: system-ui, sans-serif; background: linear-gradient(135deg, #2e1065, #4c1d95, #0f766e); color: #18181b; }
+  .bar { height: 28px; background: rgba(15,10,28,0.72); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0 14px; font-size: 13px; }
+  .win { position: absolute; background: rgba(255,255,255,0.95); border-radius: 10px; box-shadow: 0 16px 40px rgba(0,0,0,0.3); display: none; flex-direction: column; overflow: hidden; width: 320px; }
+  .win.open { display: flex; }
+  .tb { height: 32px; background: #ede9fe; display: flex; align-items: center; gap: 8px; padding: 0 10px; font-weight: 600; font-size: 13px; cursor: move; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: none; background: #ef4444; cursor: pointer; }
+  .body { padding: 10px; }
+  textarea { width: 100%; height: 150px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; }
+  .dock { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 14px; padding: 8px; display: flex; gap: 8px; }
+  .dock button { background: #fff; border: none; border-radius: 8px; padding: 7px 12px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar"><strong>HydrogenOS</strong><span id="clk">12:00</span></div>
+<div class="win open" id="w-notes" style="left:30px;top:46px;"><div class="tb"><button class="dot" data-c="w-notes"></button>Notes</div><div class="body"><textarea>HydrogenOS Notes ready.</textarea></div></div>
+<div class="win open" id="w-files" style="left:370px;top:54px;"><div class="tb"><button class="dot" data-c="w-files"></button>Files</div><div class="body"><input id="fn" placeholder="File name"><button id="addF">Add</button><ul id="fl" style="margin-top:8px;padding-left:18px;"></ul></div></div>
+<div class="win" id="w-paint" style="left:160px;top:120px;"><div class="tb"><button class="dot" data-c="w-paint"></button>Paint</div><div class="body"><canvas id="pc" width="296" height="180" style="border:1px solid #cbd5e1;background:#fff;"></canvas></div></div>
+<div class="dock"><button data-o="w-notes">Notes</button><button data-o="w-files">Files</button><button data-o="w-paint">Paint</button></div>
+<script>
+(() => {
+  let z = 10;
+  document.querySelectorAll("[data-o]").forEach((b) => b.onclick = () => { const w = document.getElementById(b.dataset.o); w.classList.add("open"); w.style.zIndex = ++z; });
+  document.querySelectorAll("[data-c]").forEach((b) => b.onclick = () => document.getElementById(b.dataset.c).classList.remove("open"));
+  const files = ["welcome.txt", "spec.json"];
+  const render = () => { document.getElementById("fl").innerHTML = files.map((f) => `<li>${f}</li>`).join(""); };
+  render();
+  document.getElementById("addF").onclick = () => { const v = document.getElementById("fn").value.trim(); if (v) { files.push(v); document.getElementById("fn").value = ""; render(); } };
+  const pc = document.getElementById("pc"), ctx = pc.getContext("2d"); let dr = false;
+  pc.onpointerdown = (e) => { dr = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); };
+  pc.onpointermove = (e) => { if (dr) { ctx.strokeStyle = "#7c3aed"; ctx.lineWidth = 3; ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); } };
+  addEventListener("pointerup", () => dr = false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>午夜邮局 — Hydrogen</title>
+<style>
+  body { margin: 0; padding: 18px; background: #120e1f; color: #f3e8ff; font-family: Georgia, serif; line-height: 1.75; }
+  main { max-width: 660px; margin: 16px auto; background: #1d1633; border: 1px solid #4c3b73; border-radius: 14px; padding: 22px; }
+  button { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 9px 12px; border-radius: 8px; border: 1px solid #6d28d9; background: #2b204a; color: #fff; cursor: pointer; font-family: system-ui; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+</style>
+</head>
+<body>
+<main>
+  <h1>午夜邮局</h1>
+  <p id="meta" style="font-family:system-ui;font-size:13px;color:#c4b5fd;"></p>
+  <h2 id="title"></h2>
+  <p id="body"></p>
+  <div id="chs"></div>
+  <div style="display:flex;gap:8px;margin-top:14px;">
+    <button id="bk" style="width:auto;">后退</button>
+    <button id="re" style="width:auto;">重读</button>
+    <button id="dl" style="width:auto;">下载 reading-log.json</button>
+  </div>
+</main>
+<script>
+(() => {
+  const N = {
+    A: { label: "门厅", body: "零点的潮气漫过石门坎，纸鸥邮差正用干布擦拭铜铃上的水珠。柜台边缘放着你仅有的一枚银灰邮票，门外远处灯塔的光束每隔十秒扫过窗格一次。守灯人在高塔上敲响了夜半的钟声，你想先去柜台问清今夜的邮路，还是绕到灯塔下看一眼海面。", c: [{ t: "先去柜台", to: "B" }, { t: "先看灯塔", to: "C" }] },
+    B: { label: "柜台", body: "纸鸥邮差翻开厚重的木皮登记册，提醒你午夜只有一班慢船驶向对岸。若你此刻就把这枚邮票贴在信封上寄出第一封信，柜台就会立刻盖戳封袋；若你舍不得现在花掉它，也可以先把邮票留着，等走到里面的分信台再做打算。", c: [{ t: "寄出第一封信", to: "D", sp: 1 }, { t: "把邮票留着", to: "D", sp: 0 }] },
+    C: { label: "灯塔", body: "灯塔石阶盘旋而上，守灯人正往铁炉里添进最后一块干木。他告诉你午夜的风向很稳，纸鸥邮差刚刚还在码头清点行囊。你可以在这里喝完半碗热汤再回柜台办理寄信，也可以干脆留在温暖的灯室里，陪守灯人安静地等天亮。", c: [{ t: "回柜台", to: "B" }, { t: "陪守灯人等天亮", to: "E1" }] },
+    D: { label: "分信台", body: "分信台上并排摆着两只木盘，左边通往明日清晨的邮袋，右边敞向带着盐味的夜风。纸鸥邮差看着你掌心的余额说，只有手里还留着完整邮票的人才能把信寄给明天；要是邮票已经花掉，就只能拆开信纸，把字句轻轻读给海风听。", c: [{ t: "寄给明天", to: "E2", req: 1, sp: 1 }, { t: "把信读给海风", to: "E3" }] },
+    E1: { label: "结局：守候", body: "你选择坐在灯室的木凳上，听守灯人讲完今年最后一场春汛。纸鸥邮差在黎明前飞过窗外，朝你们轻轻晃了晃翅膀。天色透亮时你摸了摸口袋，那枚邮票依然平整地躺在里面，而整夜的灯火早已替你把焦躁安抚平静。", c: [] },
+    E2: { label: "结局：送达", body: "你把珍藏的邮票郑重按在信角，纸鸥邮差衔起信封跃出木窗，乘着晨前的顺风向海湾飞去。守灯人旋转灯座，替它照亮最远的一段航线。你知道天一亮，这封跨越午夜的信就会稳稳落进明天的收件箱里。", c: [] },
+    E3: { label: "结局：放下", body: "你推开分信台旁朝海的小窗，借着远处灯塔的微光，把信纸上的每句话都慢慢读给海风。纸鸥邮差安静立在檐下作伴，浪声把尾音轻轻托起。合上信纸的那一刻，你忽然觉得是否寄出已经不再重要，心里只剩一片安宁。", c: [] }
+  };
+  let stk = [], log = [];
+  const reset = () => { stk = [{ id: "A", st: 1 }]; log = [{ step: 0, node: "A", stamps: 1 }]; render(); };
+  function render() {
+    const cur = stk[stk.length - 1], n = N[cur.id];
+    document.getElementById("meta").textContent = `节点：${cur.id} · 邮票：${cur.st} · 步数：${stk.length - 1}`;
+    document.getElementById("title").textContent = n.label;
+    document.getElementById("body").textContent = n.body;
+    const chs = document.getElementById("chs"); chs.innerHTML = "";
+    n.c.forEach((ch) => {
+      const b = document.createElement("button");
+      const dis = ch.req && cur.st < ch.req;
+      b.disabled = Boolean(dis);
+      b.textContent = dis ? `${ch.t}（邮票已用完，无法选择）` : ch.t;
+      b.onclick = () => { const ns = cur.st - (ch.sp || 0); stk.push({ id: ch.to, st: ns }); log.push({ step: stk.length - 1, from: cur.id, choice: ch.t, node: ch.to, stamps: ns }); render(); };
+      chs.appendChild(b);
+    });
+  }
+  document.getElementById("bk").onclick = () => { if (stk.length > 1) { stk.pop(); log.pop(); render(); } };
+  document.getElementById("re").onclick = reset;
+  document.getElementById("dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ ending: stk[stk.length - 1].id, path: log }, null, 2)])); a.download = "reading-log.json"; a.click(); };
+  reset();
+})();
+</script>
+</body>
+</html>

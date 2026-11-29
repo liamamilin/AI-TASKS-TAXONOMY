@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>能玩的过河 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; background: #f3f0f8; font-family: system-ui, sans-serif; padding: 16px; }
+  .card { width: min(94vw, 600px); background: #fff; border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 96px 1fr; gap: 10px; margin: 12px 0; }
+  .bank { background: #f5f3ff; border-radius: 10px; padding: 10px; min-height: 160px; display: flex; flex-direction: column; gap: 6px; }
+  .item { padding: 7px; border: 1px solid #c4b5fd; border-radius: 7px; background: #fff; cursor: pointer; text-align: left; }
+  .item.sel { background: #6d28d9; color: #fff; }
+  .btn { padding: 7px 14px; border-radius: 8px; border: none; background: #6d28d9; color: #fff; cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>过河小游戏</h1>
+  <div class="grid">
+    <div class="bank" id="L"></div>
+    <div style="display:grid;place-items:center;background:#e0f2fe;border-radius:10px;text-align:center;font-size:13px;" id="boat">左岸<br>0 次</div>
+    <div class="bank" id="R"></div>
+  </div>
+  <button class="btn" id="go">渡河</button>
+  <button class="btn" id="re" style="background:#e2e8f0;color:#1e293b;">重开</button>
+  <p id="msg" style="margin-top:10px;font-weight:600;color:#b91c1c;min-height:20px;"></p>
+</main>
+<script>
+(() => {
+  const ALL = ["人", "猫", "鱼", "鱼食"]; let pos, sel, steps;
+  const reset = () => { pos = { 人: "L", 猫: "L", 鱼: "L", 鱼食: "L" }; sel = new Set(); steps = 0; document.getElementById("msg").textContent = ""; render(); };
+  function render() {
+    document.getElementById("L").innerHTML = ""; document.getElementById("R").innerHTML = "";
+    document.getElementById("boat").innerHTML = `${pos["人"] === "L" ? "左岸" : "右岸"}<br>${steps} 次`;
+    ALL.forEach((n) => {
+      const b = document.createElement("button"); b.className = "item" + (sel.has(n) ? " sel" : ""); b.textContent = n;
+      b.onclick = () => { if (pos[n] === pos["人"]) { sel.has(n) ? sel.delete(n) : sel.add(n); render(); } };
+      document.getElementById(pos[n]).appendChild(b);
+    });
+  }
+  document.getElementById("go").onclick = () => {
+    const msg = document.getElementById("msg");
+    if (!sel.has("人") || sel.size > 2) { msg.textContent = "必须选人且最多再带一件"; return; }
+    const next = { ...pos }, to = pos["人"] === "L" ? "R" : "L", from = pos["人"];
+    sel.forEach((n) => next[n] = to);
+    if ((next["猫"] === from && next["鱼"] === from) || (next["鱼"] === from && next["鱼食"] === from)) {
+      msg.textContent = "非法局面，已取消本次移动"; return;
+    }
+    pos = next; sel.clear(); steps++;
+    msg.style.color = "#15803d";
+    msg.textContent = ALL.every((k) => pos[k] === "R") ? `全部到达右岸！用了 ${steps} 次` : "";
+    if (!ALL.every((k) => pos[k] === "R")) msg.style.color = "#b91c1c";
+    render();
+  };
+  document.getElementById("re").onclick = reset; reset();
+})();
+</script>
+</body>
+</html>

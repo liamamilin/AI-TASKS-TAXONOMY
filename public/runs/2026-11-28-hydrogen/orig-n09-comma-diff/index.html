@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丢了逗号的迷你校对室 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f5f3ff; font-family: system-ui; }
+  main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 14px; }
+  textarea { width: 48%; min-height: 100px; font-family: monospace; }
+  .del { background: #fee2e2; text-decoration: line-through; } .ins { background: #dcfce7; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>Unicode 字符级校对室</h1>
+    <textarea id="o"></textarea> <textarea id="n"></textarea><br>
+    <button id="go">对比</button> <button id="sw">互换</button> <button id="dl">下载 diff.json</button> <strong id="cs"></strong>
+  </section>
+  <section class="card"><div id="vw" style="white-space:pre-wrap;font-family:monospace;"></div></section>
+</main>
+<script>
+(() => {
+  const O = "星港📮开门了\n周六 10:00见。\n请带纸船。", N = "星港📮开门啦\n周日 10:30见。\n请带纸船！";
+  let lat = null;
+  function run() {
+    const a = Array.from(document.getElementById("o").value), b = Array.from(document.getElementById("n").value);
+    const n = a.length, m = b.length, dp = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    const segs = []; let i = 0, j = 0, cost = 0;
+    const push = (op, ch) => { if (op !== "equal") cost++; if (segs.length && segs[segs.length - 1].op === op) segs[segs.length - 1].text += ch; else segs.push({ op, text: ch }); };
+    while (i < n && j < m) { if (a[i] === b[j]) { push("equal", a[i++]); j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) push("delete", a[i++]); else push("insert", b[j++]); }
+    while (i < n) push("delete", a[i++]); while (j < m) push("insert", b[j++]);
+    lat = { old: a.join(""), new: b.join(""), cost, segments: segs };
+    document.getElementById("cs").textContent = `代价: ${cost}`;
+    const vw = document.getElementById("vw"); vw.innerHTML = "";
+    segs.forEach((s) => { const sp = document.createElement("span"); sp.className = s.op === "delete" ? "del" : s.op === "insert" ? "ins" : ""; sp.textContent = s.op === "delete" ? `[-${s.text}]` : s.op === "insert" ? `[+${s.text}]` : s.text; vw.appendChild(sp); });
+  }
+  document.getElementById("o").value = O; document.getElementById("n").value = N;
+  document.getElementById("go").onclick = run;
+  document.getElementById("sw").onclick = () => { const o = document.getElementById("o"), n = document.getElementById("n"); [o.value, n.value] = [n.value, o.value]; run(); };
+  document.getElementById("dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(lat, null, 2)])); a.download = "diff.json"; a.click(); };
+  run();
+})();
+</script>
+</body>
+</html>

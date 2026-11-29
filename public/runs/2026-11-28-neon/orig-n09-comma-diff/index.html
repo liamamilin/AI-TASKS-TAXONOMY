@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丢了逗号的迷你校对室</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f6f7f9; color: #1e293b; font-family: system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: #fff; border: 1px solid #d8dee6; border-radius: 12px; padding: 16px; }
+  h1 { margin: 0 0 8px; font-size: 20px; }
+  h2 { margin: 0 0 8px; font-size: 16px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  textarea { width: 100%; min-height: 110px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: 14px/1.5 ui-monospace, monospace; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+  button { padding: 7px 13px; border-radius: 8px; border: 1px solid #2563eb; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+  button.ghost { background: #fff; color: #2563eb; }
+  .diff-view { white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, monospace; font-size: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
+  .del { background: #fee2e2; color: #991b1b; text-decoration: line-through; padding: 0 2px; border-radius: 3px; }
+  .ins { background: #dcfce7; color: #166534; padding: 0 2px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>丢了逗号的迷你校对室（Unicode 字符级最短差异）</h1>
+    <div class="cols">
+      <div><label for="oldBox" style="font-weight:600;display:block;margin-bottom:4px;">原文 (old)</label><textarea id="oldBox"></textarea></div>
+      <div><label for="newBox" style="font-weight:600;display:block;margin-bottom:4px;">改文 (new)</label><textarea id="newBox"></textarea></div>
+    </div>
+    <div class="actions">
+      <button id="diffBtn" type="button">计算差异</button>
+      <button id="swapBtn" class="ghost" type="button">互换版本</button>
+      <button id="copyBtn" class="ghost" type="button">复制纯文本</button>
+      <button id="dlBtn" class="ghost" type="button">下载 diff.json</button>
+      <span id="costBadge" style="font-weight:700;margin-left:auto;">总代价：0</span>
+    </div>
+  </section>
+  <section class="card">
+    <h2>字符级差异展示（含〔删除〕/〔插入〕文字标记，尖括号按纯文本渲染）</h2>
+    <div id="diffView" class="diff-view"></div>
+  </section>
+</main>
+<script>
+(() => {
+  const DEFAULT_OLD = "星港📮开门了\n周六 10:00见。\n请带纸船。";
+  const DEFAULT_NEW = "星港📮开门啦\n周日 10:30见。\n请带纸船！";
+
+  function computeDiff(oldStr, newStr) {
+    const a = Array.from(oldStr);
+    const b = Array.from(newStr);
+    const n = a.length, m = b.length;
+    const dp = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = m - 1; j >= 0; j--) {
+        dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    const raw = [];
+    let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { raw.push({ op: "equal", ch: a[i] }); i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) { raw.push({ op: "delete", ch: a[i] }); i++; }
+      else { raw.push({ op: "insert", ch: b[j] }); j++; }
+    }
+    while (i < n) { raw.push({ op: "delete", ch: a[i] }); i++; }
+    while (j < m) { raw.push({ op: "insert", ch: b[j] }); j++; }
+
+    const segments = [];
+    let cost = 0;
+    for (const item of raw) {
+      if (item.op !== "equal") cost++;
+      if (segments.length && segments[segments.length - 1].op === item.op) {
+        segments[segments.length - 1].text += item.ch;
+      } else {
+        segments.push({ op: item.op, text: item.ch });
+      }
+    }
+    return { old: oldStr, new: newStr, cost, segments };
+  }
+
+  let latest = null;
+  function run() {
+    latest = computeDiff(document.getElementById("oldBox").value, document.getElementById("newBox").value);
+    document.getElementById("costBadge").textContent = `总代价：${latest.cost}`;
+    const view = document.getElementById("diffView");
+    view.innerHTML = "";
+    for (const seg of latest.segments) {
+      const span = document.createElement("span");
+      if (seg.op === "delete") {
+        span.className = "del";
+        span.textContent = `〔删除:${seg.text}〕`;
+      } else if (seg.op === "insert") {
+        span.className = "ins";
+        span.textContent = `〔插入:${seg.text}〕`;
+      } else {
+        span.textContent = seg.text;
+      }
+      view.appendChild(span);
+    }
+  }
+
+  document.getElementById("oldBox").value = DEFAULT_OLD;
+  document.getElementById("newBox").value = DEFAULT_NEW;
+  document.getElementById("diffBtn").onclick = run;
+  document.getElementById("swapBtn").onclick = () => {
+    const o = document.getElementById("oldBox"), n = document.getElementById("newBox");
+    [o.value, n.value] = [n.value, o.value];
+    run();
+  };
+  document.getElementById("copyBtn").onclick = () => {
+    const txt = latest.segments.map((s) => s.op === "delete" ? `[-${s.text}]` : s.op === "insert" ? `[+${s.text}]` : s.text).join("");
+    navigator.clipboard?.writeText(txt);
+  };
+  document.getElementById("dlBtn").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(latest, null, 2)], { type: "application/json" }));
+    a.download = "diff.json";
+    a.click();
+  };
+  run();
+})();
+</script>
+</body>
+</html>

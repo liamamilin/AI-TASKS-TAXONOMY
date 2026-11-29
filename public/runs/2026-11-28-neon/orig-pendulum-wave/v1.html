@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>摆波共振墙</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0c121e; color: #e2ecf8; overflow: hidden; font-family: system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(16, 24, 40, 0.85); border: 1px solid #2e4266; border-radius: 999px;
+    padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px;
+  }
+  button {
+    background: #203252; color: #fff; border: 1px solid #3c5b91;
+    border-radius: 999px; padding: 5px 12px; cursor: pointer; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="bar">
+  <button id="pauseBtn">暂停</button>
+  <button id="resetBtn">齐步释放</button>
+  <button id="viewBtn">切换俯视</button>
+  <label>倍速 <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1"></label>
+  <span id="clock">0.0 / 60.0 s</span>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  window.addEventListener("resize", resize);
+  resize();
+
+  const N = 15, CYCLE = 60;
+  const pendulums = Array.from({ length: N }, (_, i) => ({
+    osc: 24 + i, // 24..38 oscillations per 60s grand cycle
+    hue: 195 + i * 10
+  }));
+
+  let t = 0, paused = false, topView = false, speed = 1;
+  document.getElementById("pauseBtn").onclick = (e) => { paused = !paused; e.target.textContent = paused ? "继续" : "暂停"; };
+  document.getElementById("resetBtn").onclick = () => { t = 0; };
+  document.getElementById("viewBtn").onclick = (e) => { topView = !topView; e.target.textContent = topView ? "切换正视" : "切换俯视"; };
+  document.getElementById("speed").oninput = (e) => { speed = parseFloat(e.target.value); };
+  const clockEl = document.getElementById("clock");
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!paused) t = (t + dt * speed) % CYCLE;
+    clockEl.textContent = `${t.toFixed(1)} / ${CYCLE}.0 s`;
+
+    ctx.fillStyle = "#0c121e";
+    ctx.fillRect(0, 0, W, H);
+
+    const pts = [];
+    if (!topView) {
+      // Front view: pendulums aligned horizontally, hanging from top bar
+      const topY = H * 0.14;
+      const spanX = Math.min(W * 0.78, 760);
+      const startX = (W - spanX) / 2;
+      ctx.strokeStyle = "#3b4f73";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(startX - 24, topY);
+      ctx.lineTo(startX + spanX + 24, topY);
+      ctx.stroke();
+
+      pendulums.forEach((p, i) => {
+        const ax = startX + (i / (N - 1)) * spanX;
+        const len = Math.min(H * 0.56, 360) * (1 - i * 0.025);
+        const theta = 0.42 * Math.cos((2 * Math.PI * p.osc * t) / CYCLE);
+        const bx = ax + Math.sin(theta) * len;
+        const by = topY + Math.cos(theta) * len;
+        ctx.strokeStyle = "rgba(180, 205, 240, 0.35)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(ax, topY); ctx.lineTo(bx, by); ctx.stroke();
+        pts.push({ x: bx, y: by, hue: p.hue });
+      });
+    } else {
+      // Top-down view: clearly reveals sine / double-helix phase wave
+      const spanY = Math.min(H * 0.68, 480);
+      const startY = (H - spanY) / 2;
+      const amp = Math.min(W * 0.34, 240);
+      ctx.strokeStyle = "rgba(120, 155, 210, 0.2)";
+      ctx.beginPath(); ctx.moveTo(W / 2, startY - 20); ctx.lineTo(W / 2, startY + spanY + 20); ctx.stroke();
+      pendulums.forEach((p, i) => {
+        const py = startY + (i / (N - 1)) * spanY;
+        const px = W / 2 + Math.cos((2 * Math.PI * p.osc * t) / CYCLE) * amp;
+        pts.push({ x: px, y: py, hue: p.hue });
+      });
+    }
+
+    // Connecting harmonic wave line
+    ctx.strokeStyle = "rgba(130, 210, 255, 0.45)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    pts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+    ctx.stroke();
+
+    // Bobs
+    pts.forEach((pt) => {
+      ctx.fillStyle = `hsl(${pt.hue}, 85%, 64%)`;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

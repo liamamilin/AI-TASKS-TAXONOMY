@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starship Control Panel — Hydrogen</title>
+<style>html,body{margin:0;padding:0;background:#080514;overflow:hidden;}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+</head>
+<body>
+<script>
+let warp = 4.0, alertOn = false, scan = 0, btns = [];
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  textFont('monospace');
+  layout();
+}
+function windowResized() { resizeCanvas(windowWidth, windowHeight); layout(); }
+function layout() {
+  const labels = ['WARP +', 'WARP -', 'ALERT'];
+  btns = labels.map((l, i) => ({ x: 40 + i * 120, y: height - 60, w: 105, h: 36, l }));
+}
+function draw() {
+  background(alertOn ? color(28, 6, 14) : color(8, 5, 20));
+  const c1 = alertOn ? color(255, 80, 100) : color(192, 132, 252);
+  const c2 = color(52, 211, 153);
+  noFill(); stroke(c1); strokeWeight(2); rect(16, 16, width - 32, height - 32, 12);
+  noStroke(); fill(c1); textSize(15);
+  text(`HYPERION BRIDGE // WARP ${warp.toFixed(1)} // ${alertOn ? 'RED ALERT' : 'CRUISE'}`, 32, 44);
+  push(); translate(width * 0.28, height * 0.48);
+  const r = min(width, height) * 0.22;
+  noFill(); stroke(c1); circle(0, 0, r * 2); circle(0, 0, r);
+  scan += 0.04; stroke(c2); line(0, 0, cos(scan) * r, sin(scan) * r);
+  pop();
+  noFill(); stroke(c2); beginShape();
+  for (let i = 0; i <= 60; i++) vertex(width * 0.52 + (i / 60) * width * 0.4, height * 0.48 + sin(i * 0.3 + frameCount * 0.08 * (1 + warp * 0.2)) * 45);
+  endShape();
+  for (const b of btns) {
+    stroke(c1); fill(18, 12, 34); rect(b.x, b.y, b.w, b.h, 8);
+    noStroke(); fill(240); textAlign(CENTER, CENTER); textSize(12); text(b.l, b.x + b.w / 2, b.y + b.h / 2);
+  }
+  textAlign(LEFT, BASELINE);
+}
+function mousePressed() {
+  for (const b of btns) {
+    if (mouseX >= b.x && mouseX <= b.x + b.w && mouseY >= b.y && mouseY <= b.y + b.h) {
+      if (b.l === 'WARP +') warp = min(9.9, warp + 0.5);
+      if (b.l === 'WARP -') warp = max(0, warp - 0.5);
+      if (b.l === 'ALERT') alertOn = !alertOn;
+    }
+  }
+}
+</script>
+</body>
+</html>

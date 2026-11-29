@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>引力弹弓送信</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #070b14; color: #e6eefc; font-family: system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .hud {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(14, 21, 36, 0.88); border: 1px solid #2c4168; border-radius: 14px;
+    padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; max-width: 96vw;
+  }
+  button {
+    background: #2563eb; color: #fff; border: none; border-radius: 8px;
+    padding: 6px 12px; font-weight: 600; cursor: pointer;
+  }
+  button.ghost { background: #1e2d4a; border: 1px solid #3c588a; }
+  .status { font-weight: 700; color: #fbbf24; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <strong id="lvlLabel">关卡 1/3</strong>
+  <label>仰角 <input id="ang" type="range" min="-85" max="85" value="-24"><span id="angV">-24°</span></label>
+  <label>初速 <input id="spd" type="range" min="140" max="420" value="275"><span id="spdV">275</span></label>
+  <button id="launchBtn">发射</button>
+  <button id="nextBtn" class="ghost">下一关</button>
+  <span class="status" id="status">调整参数后发射信使</span>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  window.addEventListener("resize", resize);
+  resize();
+
+  const LEVELS = [
+    {
+      start: [0.12, 0.55], target: [0.86, 0.36],
+      planets: [{ x: 0.48, y: 0.48, r: 34, gm: 4.4e6, col: "#4ea8de" }]
+    },
+    {
+      start: [0.1, 0.72], target: [0.88, 0.25],
+      planets: [
+        { x: 0.38, y: 0.42, r: 28, gm: 3.4e6, col: "#e07a5f" },
+        { x: 0.66, y: 0.62, r: 32, gm: 4.1e6, col: "#81b29a" }
+      ]
+    },
+    {
+      start: [0.1, 0.5], target: [0.89, 0.5],
+      planets: [
+        { x: 0.35, y: 0.32, r: 26, gm: 3.2e6, col: "#9b5de5" },
+        { x: 0.54, y: 0.65, r: 34, gm: 4.6e6, col: "#f15bb5" },
+        { x: 0.72, y: 0.34, r: 24, gm: 2.8e6, col: "#00bbf9" }
+      ]
+    }
+  ];
+
+  let lvl = 0, probe = null, trail = [];
+  const angEl = document.getElementById("ang"), spdEl = document.getElementById("spd");
+  const statusEl = document.getElementById("status"), lvlLabel = document.getElementById("lvlLabel");
+
+  function levelGeom() {
+    const L = LEVELS[lvl];
+    return {
+      start: { x: L.start[0] * W, y: L.start[1] * H },
+      target: { x: L.target[0] * W, y: L.target[1] * H, r: 18 },
+      planets: L.planets.map((p) => ({ x: p.x * W, y: p.y * H, r: p.r, gm: p.gm, col: p.col }))
+    };
+  }
+
+  function accel(x, y, planets) {
+    let ax = 0, ay = 0;
+    for (const p of planets) {
+      const dx = p.x - x, dy = p.y - y;
+      const d2 = Math.max(400, dx * dx + dy * dy);
+      const d = Math.sqrt(d2);
+      const a = p.gm / d2;
+      ax += (dx / d) * a;
+      ay += (dy / d) * a;
+    }
+    return [ax, ay];
+  }
+
+  function predict(geom) {
+    const rad = (Number(angEl.value) * Math.PI) / 180;
+    const sp = Number(spdEl.value);
+    let x = geom.start.x, y = geom.start.y;
+    let vx = Math.cos(rad) * sp, vy = Math.sin(rad) * sp;
+    const pts = [{ x, y }];
+    for (let i = 0; i < 65; i++) {
+      const dt = 0.032;
+      const [ax, ay] = accel(x, y, geom.planets);
+      vx += ax * dt; vy += ay * dt;
+      x += vx * dt; y += vy * dt;
+      pts.push({ x, y });
+      if (geom.planets.some((p) => Math.hypot(x - p.x, y - p.y) < p.r)) break;
+    }
+    return pts;
+  }
+
+  function loadLevel(idx) {
+    lvl = (idx + LEVELS.length) % LEVELS.length;
+    probe = null; trail = [];
+    lvlLabel.textContent = `关卡 ${lvl + 1}/${LEVELS.length}`;
+    statusEl.textContent = "调整仰角与初速，点击发射";
+  }
+
+  angEl.oninput = () => { document.getElementById("angV").textContent = `${angEl.value}°`; };
+  spdEl.oninput = () => { document.getElementById("spdV").textContent = spdEl.value; };
+  document.getElementById("launchBtn").onclick = () => {
+    const geom = levelGeom();
+    const rad = (Number(angEl.value) * Math.PI) / 180;
+    const sp = Number(spdEl.value);
+    probe = { x: geom.start.x, y: geom.start.y, vx: Math.cos(rad) * sp, vy: Math.sin(rad) * sp, state: "flying" };
+    trail = [{ x: probe.x, y: probe.y }];
+    statusEl.textContent = "信使飞行中...";
+  };
+  document.getElementById("nextBtn").onclick = () => loadLevel(lvl + 1);
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.033, (now - last) / 1000);
+    last = now;
+    const geom = levelGeom();
+
+    if (probe && probe.state === "flying") {
+      const sub = 4, h = dt / sub;
+      for (let s = 0; s < sub; s++) {
+        const [ax, ay] = accel(probe.x, probe.y, geom.planets);
+        probe.vx += ax * h; probe.vy += ay * h;
+        probe.x += probe.vx * h; probe.y += probe.vy * h;
+        if (Math.hypot(probe.x - geom.target.x, probe.y - geom.target.y) <= geom.target.r + 7) {
+          probe.state = "win"; statusEl.textContent = "送达金色信标！过关，可切下一关"; break;
+        }
+        if (geom.planets.some((p) => Math.hypot(probe.x - p.x, probe.y - p.y) <= p.r + 5)) {
+          probe.state = "crash"; statusEl.textContent = "撞上行星，发射失败，请微调参数重试"; break;
+        }
+        if (probe.x < -30 || probe.x > W + 30 || probe.y < -30 || probe.y > H + 30) {
+          probe.state = "out"; statusEl.textContent = "飞出星域边界，请调整仰角或初速重试"; break;
+        }
+      }
+      trail.push({ x: probe.x, y: probe.y });
+      if (trail.length > 260) trail.shift();
+    }
+
+    ctx.fillStyle = "#070b14";
+    ctx.fillRect(0, 0, W, H);
+
+    // Predicted dashed trajectory
+    const pred = predict(geom);
+    ctx.save();
+    ctx.setLineDash([6, 6]);
+    ctx.strokeStyle = "rgba(251, 191, 36, 0.65)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    pred.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+    ctx.stroke();
+    ctx.restore();
+
+    // Planets
+    for (const p of geom.planets) {
+      const g = ctx.createRadialGradient(p.x - p.r * 0.3, p.y - p.r * 0.3, 4, p.x, p.y, p.r);
+      g.addColorStop(0, "#ffffff"); g.addColorStop(0.25, p.col); g.addColorStop(1, "#162033");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Start & Golden Beacon
+    ctx.fillStyle = "#60a5fa";
+    ctx.beginPath(); ctx.arc(geom.start.x, geom.start.y, 9, 0, Math.PI * 2); ctx.fill();
+    const pulse = 1 + Math.sin(now * 0.006) * 0.14;
+    ctx.fillStyle = "rgba(250, 204, 21, 0.25)";
+    ctx.beginPath(); ctx.arc(geom.target.x, geom.target.y, geom.target.r * 1.5 * pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath(); ctx.arc(geom.target.x, geom.target.y, geom.target.r * 0.72, 0, Math.PI * 2); ctx.fill();
+
+    // Trail & Probe
+    if (trail.length > 1) {
+      ctx.strokeStyle = "#fb7185";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      trail.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+      ctx.stroke();
+    }
+    if (probe) {
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(probe.x, probe.y, 6, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  loadLevel(0);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

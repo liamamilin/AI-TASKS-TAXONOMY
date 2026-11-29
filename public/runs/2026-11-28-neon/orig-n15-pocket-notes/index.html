@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>口袋资料夹找回器</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f6f7f9; color: #1f2933; font-family: system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: #fff; border: 1px solid #d8dee6; border-radius: 12px; padding: 16px; }
+  h1 { margin: 0 0 8px; font-size: 20px; }
+  h2 { margin: 0 0 8px; font-size: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input, select, button { padding: 7px 11px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
+  button { background: #2563eb; color: #fff; border-color: #2563eb; font-weight: 600; cursor: pointer; }
+  button.ghost { background: #fff; color: #2563eb; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .note-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; background: #fafbfc; font-size: 13px; }
+  .tag { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #e0ecff; color: #1d4ed8; font-size: 11px; margin-left: 6px; }
+  .msg { font-size: 13px; color: #b91c1c; min-height: 18px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>口袋资料夹找回器（6 条合成便签）</h1>
+    <div class="row">
+      <input id="qInput" type="search" placeholder="输入关键词（空格分隔，需全部命中）" style="flex:1;min-width:200px;">
+      <select id="tagSel"><option value="全部">全部</option><option value="活动">活动</option><option value="库存">库存</option><option value="规则">规则</option></select>
+      <button id="dlBtn" class="ghost" type="button">下载 results.json</button>
+    </div>
+    <p id="pinMsg" class="msg"></p>
+  </section>
+  <section class="card">
+    <h2>检索命中结果（<span id="hitCount">6</span> 条）</h2>
+    <div class="grid" id="hitGrid"></div>
+  </section>
+  <section class="card">
+    <h2>钉住并排比较（最多 2 条）</h2>
+    <div class="grid" id="pinGrid"></div>
+  </section>
+  <section class="card">
+    <h2>全部原文便签（始终完整可见）</h2>
+    <div class="grid" id="allGrid"></div>
+  </section>
+</main>
+<script>
+(() => {
+  const NOTES = [
+    { id: "C1", tag: "活动", title: "纸船会", body: "周六 10:00 在蓝厅折纸。" },
+    { id: "C2", tag: "库存", title: "蓝纸", body: "蓝厅剩蓝纸12张，日期04-01。" },
+    { id: "C3", tag: "活动", title: "换书角", body: "周日 14:00 在黄厅交换旧书。" },
+    { id: "C4", tag: "规则", title: "纸船规则", body: "蓝厅纸船不可放入水池。" },
+    { id: "C5", tag: "库存", title: "彩笔", body: "黄厅有彩笔3盒。" },
+    { id: "C6", tag: "规则", title: "换书规则", body: "旧书不可夹带食品。" }
+  ];
+  const pinned = [];
+  let latest = null;
+
+  function makeCard(n, showPin) {
+    const div = document.createElement("div");
+    div.className = "note-card";
+    const head = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = `${n.id} · ${n.title}`;
+    const badge = document.createElement("span");
+    badge.className = "tag";
+    badge.textContent = n.tag;
+    head.append(strong, badge);
+    const body = document.createElement("p");
+    body.style.margin = "6px 0";
+    body.textContent = n.body;
+    div.append(head, body);
+    if (showPin) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ghost";
+      const isPinned = pinned.includes(n.id);
+      btn.textContent = isPinned ? "取下钉住" : "钉住比较";
+      btn.onclick = () => {
+        const msg = document.getElementById("pinMsg");
+        if (isPinned) {
+          pinned.splice(pinned.indexOf(n.id), 1);
+          msg.textContent = "";
+        } else if (pinned.length >= 2) {
+          msg.textContent = "最多同时钉住 2 条便签，请先取下一条。";
+          return;
+        } else {
+          pinned.push(n.id);
+          msg.textContent = "";
+        }
+        render();
+      };
+      div.appendChild(btn);
+    }
+    return div;
+  }
+
+  function render() {
+    const q = document.getElementById("qInput").value;
+    const tag = document.getElementById("tagSel").value;
+    const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+    const hits = NOTES.filter((n) => {
+      if (tag !== "全部" && n.tag !== tag) return false;
+      const hay = `${n.title} ${n.body}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+    latest = { query: q, tag, ids: hits.map((h) => h.id), notes: hits };
+
+    document.getElementById("hitCount").textContent = String(hits.length);
+    const hitGrid = document.getElementById("hitGrid");
+    hitGrid.innerHTML = "";
+    if (!hits.length) {
+      const p = document.createElement("p");
+      p.textContent = `未找到匹配「${q}」的便签，不编造答案。`;
+      hitGrid.appendChild(p);
+    } else {
+      hits.forEach((n) => hitGrid.appendChild(makeCard(n, true)));
+    }
+
+    const pinGrid = document.getElementById("pinGrid");
+    pinGrid.innerHTML = "";
+    if (!pinned.length) {
+      const p = document.createElement("p");
+      p.textContent = "尚未钉住便签。";
+      pinGrid.appendChild(p);
+    } else {
+      pinned.map((id) => NOTES.find((n) => n.id === id)).forEach((n) => pinGrid.appendChild(makeCard(n, true)));
+    }
+
+    const allGrid = document.getElementById("allGrid");
+    allGrid.innerHTML = "";
+    NOTES.forEach((n) => allGrid.appendChild(makeCard(n, false)));
+  }
+
+  document.getElementById("qInput").oninput = render;
+  document.getElementById("tagSel").onchange = render;
+  document.getElementById("dlBtn").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(latest, null, 2)], { type: "application/json" }));
+    a.download = "results.json";
+    a.click();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

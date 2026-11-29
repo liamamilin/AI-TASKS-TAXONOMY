@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drowned Neo-Gothic City Shader</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05080f; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById("gl");
+  const gl = canvas.getContext("webgl");
+  if (!gl) return;
+
+  const vs = `
+    attribute vec2 p;
+    void main() { gl_Position = vec4(p, 0.0, 1.0); }
+  `;
+  const fs = `
+    precision highp float;
+    uniform vec2 u_res;
+    uniform float u_time;
+    uniform vec2 u_drag;
+
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1,0)), f.x),
+                 mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y);
+    }
+
+    float waterH(vec2 p, float t) {
+      float w = 0.0;
+      w += sin(p.x * 0.65 + t * 1.6) * 0.24;
+      w += sin(p.y * 0.55 - t * 1.2 + p.x * 0.2) * 0.22;
+      w += (noise(p * 0.9 + vec2(t * 0.6, -t * 0.4)) - 0.5) * 0.35;
+      return -1.4 + w;
+    }
+
+    float sdGothicTower(vec3 p) {
+      vec2 cell = floor(p.xz / 6.0);
+      float rnd = hash(cell);
+      vec2 q = mod(p.xz, 6.0) - 3.0;
+      float h = 3.5 + rnd * 6.5;
+      float w = 0.85 + 0.35 * sin(rnd * 12.0);
+      // Main shaft
+      vec3 d = abs(vec3(q.x, p.y - h * 0.5 + 2.0, q.y)) - vec3(w, h * 0.5, w);
+      float box = length(max(d, 0.0)) + min(max(d.x, max(d.y, d.z)), 0.0);
+      // Neo-gothic spire cone
+      float sy = p.y - (h - 2.0);
+      float spire = max(length(q) - max(0.0, w * (1.0 - sy * 0.22)), -sy);
+      // Buttress ribs
+      float rib = abs(abs(q.x) - abs(q.y)) - 0.08;
+      return min(box, spire) - 0.03 * step(0.0, -rib);
+    }
+
+    vec2 map(vec3 p) {
+      float w = p.y - waterH(p.xz, u_time);
+      float t = sdGothicTower(p);
+      return (t < w) ? vec2(t, 1.0) : vec2(w, 2.0);
+    }
+
+    vec3 calcNormal(vec3 p) {
+      vec2 e = vec2(0.015, 0.0);
+      return normalize(vec3(
+        map(p + e.xyy).x - map(p - e.xyy).x,
+        map(p + e.yxy).x - map(p - e.yxy).x,
+        map(p + e.yyx).x - map(p - e.yyx).x
+      ));
+    }
+
+    void main() {
+      vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+      vec3 ro = vec3(u_drag.x * 4.0, 2.2 + u_drag.y * 1.4, -u_time * 1.8);
+      vec3 rd = normalize(vec3(uv.x, uv.y - 0.08, -1.35));
+
+      float dist = 0.0;
+      float mat = 0.0;
+      for (int i = 0; i < 64; i++) {
+        vec3 p = ro + rd * dist;
+        vec2 h = map(p);
+        if (h.x < 0.01 || dist > 55.0) { mat = h.y; break; }
+        dist += h.x * 0.72;
+      }
+
+      float lightning = pow(max(0.0, sin(u_time * 0.9) * sin(u_time * 3.7)), 14.0);
+      vec3 sky = mix(vec3(0.05, 0.09, 0.16), vec3(0.22, 0.30, 0.42), clamp(uv.y + 0.5, 0.0, 1.0));
+      sky += vec3(0.45, 0.55, 0.75) * lightning;
+
+      vec3 col = sky;
+      if (dist < 55.0) {
+        vec3 p = ro + rd * dist;
+        vec3 n = calcNormal(p);
+        vec3 ldir = normalize(vec3(0.4, 0.75, 0.5));
+        float diff = max(dot(n, ldir), 0.0);
+        float fres = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
+        if (mat < 1.5) {
+          // Gothic stone + glowing lancet windows
+          float win = step(0.76, sin(p.y * 4.0)) * step(0.65, sin(p.x * 5.0 + p.z * 5.0));
+          vec3 stone = vec3(0.08, 0.10, 0.14) * (0.35 + diff * 0.9 + lightning);
+          col = stone + vec3(0.85, 0.62, 0.28) * win * 0.32;
+        } else {
+          // Stormy ocean
+          vec3 waterCol = vec3(0.03, 0.09, 0.15) * (0.4 + diff * 0.8);
+          col = mix(waterCol, sky * 1.25, fres * 0.75);
+        }
+        float fog = 1.0 - exp(-dist * 0.042);
+        col = mix(col, sky, fog);
+      }
+      gl_FragColor = vec4(pow(col, vec3(0.88)), 1.0);
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "p");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, "u_res");
+  const uTime = gl.getUniformLocation(prog, "u_time");
+  const uDrag = gl.getUniformLocation(prog, "u_drag");
+
+  let drag = [0, 0], down = false, lx = 0, ly = 0;
+  canvas.addEventListener("pointerdown", (e) => { down = true; lx = e.clientX; ly = e.clientY; });
+  window.addEventListener("pointerup", () => down = false);
+  window.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    drag[0] += (e.clientX - lx) * 0.008;
+    drag[1] = Math.max(-1, Math.min(1, drag[1] - (e.clientY - ly) * 0.005));
+    lx = e.clientX; ly = e.clientY;
+  });
+
+  function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function frame(now) {
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, now * 0.001);
+    gl.uniform2f(uDrag, drag[0], drag[1]);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

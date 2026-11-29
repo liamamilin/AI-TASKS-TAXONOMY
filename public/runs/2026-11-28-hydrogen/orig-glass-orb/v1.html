@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>折射玻璃球 — Hydrogen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0c101e;}canvas{display:block;width:100vw;height:100vh;}.bar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(12,14,26,0.8);color:#fff;padding:6px 14px;border-radius:999px;font-family:system-ui;font-size:13px;}</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="bar"><label>IOR <input id="ior" type="range" min="1.05" max="2.2" step="0.02" value="1.52"></label></div>
+<script>
+(() => {
+  const c = document.getElementById("gl"), gl = c.getContext("webgl"); if (!gl) return;
+  const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.0,1.0); }`;
+  const fs = `
+    precision highp float; uniform vec2 u_res; uniform float u_time; uniform float u_ior;
+    vec3 env(vec3 ro, vec3 rd){
+      if(rd.y < -0.001){
+        float t = (-1.1 - ro.y)/rd.y;
+        if(t > 0.0){ vec3 p = ro + rd*t; float ck = mod(floor(p.x*1.4)+floor(p.z*1.4), 2.0); return mix(vec3(0.12,0.14,0.2), vec3(0.9,0.86,0.8), ck) + exp(-dot(p.xz,p.xz))*0.5; }
+      }
+      return mix(vec3(0.24,0.34,0.56), vec3(0.06,0.08,0.18), clamp(rd.y*1.4,0.0,1.0));
+    }
+    void main(){
+      vec2 uv = (gl_FragCoord.xy - 0.5*u_res)/u_res.y;
+      vec3 ro = vec3(sin(u_time*0.25)*3.4, 0.3, cos(u_time*0.25)*3.4), f = normalize(-ro), r = normalize(cross(f, vec3(0,1,0))), u = cross(r, f), rd = normalize(f*1.4 + r*uv.x + u*uv.y);
+      float b = dot(ro, rd), h = b*b - (dot(ro, ro) - 1.0);
+      vec3 col = env(ro, rd);
+      if(h > 0.0){
+        float t = -b - sqrt(h);
+        if(t > 0.0){
+          vec3 p = ro + rd*t, n = normalize(p);
+          float fres = 0.04 + 0.96*pow(1.0 - max(dot(-rd, n), 0.0), 4.0);
+          vec3 refr = vec3(env(p, refract(rd, n, 1.0/(u_ior-0.04))).r, env(p, refract(rd, n, 1.0/u_ior)).g, env(p, refract(rd, n, 1.0/(u_ior+0.04))).b);
+          col = mix(refr, env(p, reflect(rd, n)), fres);
+        }
+      }
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const resize = () => { c.width = innerWidth; c.height = innerHeight; gl.viewport(0, 0, c.width, c.height); };
+  addEventListener("resize", resize); resize();
+  (function loop(now) {
+    gl.uniform2f(gl.getUniformLocation(pr, "u_res"), c.width, c.height);
+    gl.uniform1f(gl.getUniformLocation(pr, "u_time"), now * 0.001);
+    gl.uniform1f(gl.getUniformLocation(pr, "u_ior"), +document.getElementById("ior").value);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); requestAnimationFrame(loop);
+  })(0);
+})();
+</script>
+</body>
+</html>

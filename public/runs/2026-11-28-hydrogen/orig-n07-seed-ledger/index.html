@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>种子图书馆小账本 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f5f3ff; font-family: system-ui; }
+  main { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 14px; }
+  button { padding: 6px 11px; border-radius: 7px; border: none; background: #6d28d9; color: #fff; cursor: pointer; font-weight: 600; margin: 4px 4px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>种子图书馆小账本（合成数据 · 浏览器本地保存 · 不收集姓名）</h1>
+    <div id="stk"></div>
+    <button data-d="0">1.借豆星2</button><button data-d="1">2.借豆星2(拒)</button><button data-d="2">3.还月瓜2</button><button data-d="3">4.撤销</button>
+    <button id="rst">重置</button><button id="dl">下载 ledger.json</button>
+    <p id="msg" style="min-height:20px;font-weight:600;"></p>
+  </section>
+  <section class="card"><ul id="evs"></ul></section>
+</main>
+<script>
+(() => {
+  const K = "h_seed_ledger", INIT = { 豆星: 3, 月瓜: 1 }, DEMO = [{ type: "borrow", item: "豆星", qty: 2 }, { type: "borrow", item: "豆星", qty: 2 }, { type: "return", item: "月瓜", qty: 2 }, { type: "undo" }];
+  let evs = JSON.parse(localStorage.getItem(K) || "[]");
+  const replay = () => { const s = { ...INIT }; evs.forEach((e) => { if (!e.undone) s[e.item] += e.type === "borrow" ? -e.qty : e.qty; }); return s; };
+  const save = () => localStorage.setItem(K, JSON.stringify(evs));
+  function act(a) {
+    const m = document.getElementById("msg");
+    if (a.type === "undo") {
+      for (let i = evs.length - 1; i >= 0; i--) if (!evs[i].undone) { evs[i].undone = true; save(); m.textContent = "已撤销上一笔"; render(); return; }
+      return;
+    }
+    const cur = replay();
+    if (a.type === "borrow" && cur[a.item] < a.qty) { m.textContent = "库存不足，拒绝借出"; return; }
+    evs.push({ id: evs.length + 1, ...a, undone: false }); save(); m.textContent = "已入账"; render();
+  }
+  function render() {
+    const s = replay();
+    document.getElementById("stk").textContent = `豆星：${s["豆星"]} ｜ 月瓜：${s["月瓜"]}`;
+    document.getElementById("evs").innerHTML = evs.map((e) => `<li>#${e.id} ${e.type} ${e.item} x${e.qty} ${e.undone ? "(已撤销)" : ""}</li>`).join("");
+  }
+  document.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => act(DEMO[b.dataset.d]));
+  document.getElementById("rst").onclick = () => { evs = []; save(); render(); };
+  document.getElementById("dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ initial: INIT, events: evs, current: replay() }, null, 2)])); a.download = "ledger.json"; a.click(); };
+  render();
+})();
+</script>
+</body>
+</html>

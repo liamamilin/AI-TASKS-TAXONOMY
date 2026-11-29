@@ -19,7 +19,7 @@ export function kindLabel(kind) {
 
 export const kindEntries = Object.entries(KINDS)
 
-const MODEL_NAMES = { gemini: "Gemini", grok: "Grok", luna: "GPT-6 Luna", sol62: "GPT-6.2 Sol" }
+const MODEL_NAMES = { gemini: "Gemini", grok: "Grok", luna: "GPT-6 Luna", sol62: "GPT-6.2 Sol", neon: "Neon", hydrogen: "Hydrogen" }
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]))
@@ -45,6 +45,8 @@ export function runModelKey(run) {
   if (blob.includes("grok") || blob.includes("cursor")) return "grok"
   if (run.model === "gpt-6-luna") return "luna"
   if (run.model === "gpt-6.2-sol") return "sol62"
+  if (blob.includes("neon")) return "neon"
+  if (blob.includes("hydrogen")) return "hydrogen"
   return (run.model || run.provider || "other").toLowerCase()
 }
 

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>字幕校时台 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f5f3ff; font-family: system-ui; }
+  main { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 14px; }
+  textarea { width: 100%; min-height: 140px; font-family: monospace; }
+  button { padding: 6px 12px; border-radius: 7px; border: none; background: #6d28d9; color: #fff; cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>字幕校时台</h1>
+    <textarea id="raw"></textarea>
+    <div style="margin-top:8px;">
+      <input id="delta" type="number" value="-700">
+      <button id="go">重算</button>
+      <button id="dlS">SRT</button><button id="dlV">VTT</button><button id="dlR">report.json</button>
+    </div>
+  </section>
+  <section class="card">
+    <input id="cur" type="range" min="0" max="8000" step="100" value="2200" style="width:100%;">
+    <div id="stage" style="background:#111;color:#fff;padding:12px;border-radius:8px;margin-top:8px;"></div>
+  </section>
+  <section class="card"><pre id="rep"></pre></section>
+</main>
+<script>
+(() => {
+  const DEF = "1\n00:00:00,100 --> 00:00:00,500\n片头\n\n2\n00:00:01,000 --> 00:00:03,000\n小纸船出发了\n\n3\n00:00:02,800 --> 00:00:04,000\n风把它吹向窗边\n\n4\n00:00:05,000 --> 00:00:07,000\n<i>这是原样文字</i>\n";
+  const ms = (s) => { const m = /(\d{2}):(\d{2}):(\d{2}),(\d{3})/.exec(s.trim()); return m ? (+m[1] * 3600 + +m[2] * 60 + +m[3]) * 1000 + +m[4] : 0; };
+  const fmt = (t, sep) => `${String(Math.floor(t / 3600000)).padStart(2, "0")}:${String(Math.floor((t % 3600000) / 60000)).padStart(2, "0")}:${String(Math.floor((t % 60000) / 1000)).padStart(2, "0")}${sep}${String(t % 1000).padStart(3, "0")}`;
+  let out = { cues: [], srt: "", vtt: "", rep: {} };
+  function run() {
+    const d = Number(document.getElementById("delta").value) || 0, kept = [], dropped = [];
+    document.getElementById("raw").value.trim().split(/\r?\n\r?\n+/).forEach((b, i) => {
+      const ls = b.split(/\r?\n/), [a, z] = ls[1].split("-->"), s = Math.max(0, ms(a) + d), e = Math.max(0, ms(z) + d), txt = ls.slice(2).join("\n");
+      if (e <= s) dropped.push({ originalIndex: +ls[0], text: txt });
+      else kept.push({ originalIndex: +ls[0], start: s, end: e, text: txt, i });
+    });
+    kept.sort((a, b) => a.start - b.start || a.i - b.i);
+    const overlaps = [];
+    for (let i = 0; i < kept.length; i++) for (let j = i + 1; j < kept.length; j++) { const ov = Math.min(kept[i].end, kept[j].end) - Math.max(kept[i].start, kept[j].start); if (ov > 0) overlaps.push({ a: kept[i].originalIndex, b: kept[j].originalIndex, overlapMs: ov }); }
+    const srt = kept.map((c, i) => `${i + 1}\n${fmt(c.start, ",")} --> ${fmt(c.end, ",")}\n${c.text}`).join("\n\n") + "\n";
+    const vtt = "WEBVTT\n\n" + kept.map((c) => `${fmt(c.start, ".")} --> ${fmt(c.end, ".")}\n${c.text}`).join("\n\n") + "\n";
+    const rep = { delta_ms: d, dropped, overlaps, cues: kept };
+    out = { cues: kept, srt, vtt, rep };
+    document.getElementById("rep").textContent = JSON.stringify(rep, null, 2);
+    show();
+  }
+  function show() {
+    const t = Number(document.getElementById("cur").value), st = document.getElementById("stage"); st.innerHTML = "";
+    out.cues.filter((c) => c.start <= t && t < c.end).forEach((c) => { const d = document.createElement("div"); d.textContent = c.text; st.appendChild(d); });
+  }
+  const dl = (n, s) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([s])); a.download = n; a.click(); };
+  document.getElementById("raw").value = DEF; document.getElementById("go").onclick = run; document.getElementById("cur").oninput = show;
+  document.getElementById("dlS").onclick = () => dl("corrected.srt", out.srt);
+  document.getElementById("dlV").onclick = () => dl("corrected.vtt", out.vtt);
+  document.getElementById("dlR").onclick = () => dl("report.json", JSON.stringify(out.rep, null, 2));
+  run();
+})();
+</script>
+</body>
+</html>

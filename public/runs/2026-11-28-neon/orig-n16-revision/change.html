@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小修订也得算数 · 风筝纸工坊</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f6f7f9; color: #1e293b; font-family: system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: #fff; border: 1px solid #d8dee6; border-radius: 12px; padding: 16px; }
+  h1 { margin: 0 0 8px; font-size: 20px; }
+  h2 { margin: 0 0 8px; font-size: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button { padding: 7px 13px; border-radius: 8px; border: 1px solid #2563eb; background: #fff; color: #2563eb; font-weight: 600; cursor: pointer; }
+  button.on { background: #2563eb; color: #fff; }
+  input { width: 72px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  .views { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .view-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 5px 7px; text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>风筝纸工坊 · 修订联动台（单一数据源）</h1>
+    <div class="row">
+      <button id="btnRev" class="on" type="button">修订版</button>
+      <button id="btnOrig" type="button">原版（只读）</button>
+      <label>修订人数：<input id="peopleInp" type="number" min="0" value="12"></label>
+      <label>每人纸张：<input id="paperInp" type="number" min="0" value="3"></label>
+      <button id="dlRev" type="button">下载 revised.json</button>
+      <button id="dlLog" type="button">下载 change-log.json</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>三视图同步渲染（当前：<span id="modeLabel">修订版</span>）</h2>
+    <div class="views">
+      <div class="view-box"><strong>1. 活动公告</strong><div id="vNotice" style="margin-top:6px;"></div></div>
+      <div class="view-box"><strong>2. 流程表</strong><div id="vSchedule" style="margin-top:6px;"></div></div>
+      <div class="view-box"><strong>3. 物资单</strong><div id="vSupply" style="margin-top:6px;"></div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>逐项修改记录（直接变更 vs 衍生变更）</h2>
+    <ul id="logList" style="margin:0;padding-left:20px;font-size:13px;"></ul>
+  </section>
+</main>
+<script>
+(() => {
+  const ORIGINAL = Object.freeze({
+    title: "风筝纸工坊",
+    date: "2026-04-18",
+    place: "云尾室",
+    host_id: "HOST-SYN-01",
+    people: 8,
+    paper_per_person: 3,
+    paper_in_stock: 10,
+    schedule: Object.freeze([
+      Object.freeze({ name: "签到", start: "10:00", minutes: 10 }),
+      Object.freeze({ name: "制作", start: "10:10", minutes: 40 }),
+      Object.freeze({ name: "收拾", start: "10:50", minutes: 10 })
+    ])
+  });
+
+  const toMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+  const fromMin = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+  function buildSpec(isRevised, peopleVal, paperPerVal) {
+    const people = isRevised ? peopleVal : ORIGINAL.people;
+    const per = isRevised ? paperPerVal : ORIGINAL.paper_per_person;
+    const shift = isRevised ? 30 : 0;
+    const makeDur = isRevised ? 50 : ORIGINAL.schedule[1].minutes;
+
+    let cursor = toMin(ORIGINAL.schedule[0].start) + shift;
+    const durs = [ORIGINAL.schedule[0].minutes, makeDur, ORIGINAL.schedule[2].minutes];
+    const schedule = ORIGINAL.schedule.map((s, i) => {
+      const st = fromMin(cursor);
+      cursor += durs[i];
+      const en = fromMin(cursor);
+      return { name: s.name, start: st, end: en, minutes: durs[i] };
+    });
+    const totalPaper = people * per;
+    const toBuy = Math.max(0, totalPaper - ORIGINAL.paper_in_stock);
+    return {
+      title: ORIGINAL.title,
+      date: ORIGINAL.date,
+      place: ORIGINAL.place,
+      host_id: ORIGINAL.host_id,
+      people,
+      paper_per_person: per,
+      paper_in_stock: ORIGINAL.paper_in_stock,
+      total_paper_needed: totalPaper,
+      paper_to_restock: toBuy,
+      schedule
+    };
+  }
+
+  let mode = "revised";
+  let latestRevised = null;
+  let latestLog = null;
+
+  function render() {
+    const pVal = Math.max(0, Number(document.getElementById("peopleInp").value) || 0);
+    const ppVal = Math.max(0, Number(document.getElementById("paperInp").value) || 0);
+    const origSpec = buildSpec(false, ORIGINAL.people, ORIGINAL.paper_per_person);
+    latestRevised = buildSpec(true, pVal, ppVal);
+    const cur = mode === "revised" ? latestRevised : origSpec;
+
+    document.getElementById("modeLabel").textContent = mode === "revised" ? "修订版" : "原版";
+    document.getElementById("btnRev").className = mode === "revised" ? "on" : "";
+    document.getElementById("btnOrig").className = mode === "original" ? "on" : "";
+
+    document.getElementById("vNotice").innerHTML = `
+      <div><strong>${cur.title}</strong></div>
+      <div>日期：${cur.date} · 地点：${cur.place}</div>
+      <div>主持编号：${cur.host_id}</div>
+      <div>参与人数：${cur.people} 人</div>
+      <div>总时段：${cur.schedule[0].start}–${cur.schedule[2].end}</div>
+    `;
+    document.getElementById("vSchedule").innerHTML = `
+      <table><thead><tr><th>环节</th><th>时段</th><th>时长</th></tr></thead><tbody>
+        ${cur.schedule.map((s) => `<tr><td>${s.name}</td><td>${s.start}–${s.end}</td><td>${s.minutes} 分</td></tr>`).join("")}
+      </tbody></table>
+    `;
+    document.getElementById("vSupply").innerHTML = `
+      <div>参与人数：${cur.people} 人 × 每人 ${cur.paper_per_person} 张</div>
+      <div>总需纸张：<strong>${cur.total_paper_needed}</strong> 张</div>
+      <div>现有库存：${cur.paper_in_stock} 张</div>
+      <div>需补货：<strong>${cur.paper_to_restock}</strong> 张</div>
+    `;
+
+    latestLog = {
+      immutable: { title: ORIGINAL.title, date: ORIGINAL.date, place: ORIGINAL.place, host_id: ORIGINAL.host_id },
+      directChanges: [
+        { field: "people", from: origSpec.people, to: latestRevised.people },
+        { field: "start_shift_minutes", from: 0, to: 30 },
+        { field: "making_duration_minutes", from: 40, to: 50 },
+        { field: "paper_per_person", from: origSpec.paper_per_person, to: latestRevised.paper_per_person }
+      ],
+      derivedChanges: [
+        { field: "total_paper_needed", from: origSpec.total_paper_needed, to: latestRevised.total_paper_needed },
+        { field: "paper_to_restock", from: origSpec.paper_to_restock, to: latestRevised.paper_to_restock },
+        { field: "schedule", from: origSpec.schedule.map((s) => `${s.name} ${s.start}-${s.end}`), to: latestRevised.schedule.map((s) => `${s.name} ${s.start}-${s.end}`) }
+      ]
+    };
+
+    const ul = document.getElementById("logList");
+    ul.innerHTML = [
+      `[直接] 人数：${origSpec.people} → ${latestRevised.people}`,
+      `[直接] 开始时间顺延：+30 分钟；制作时长：40 → 50 分钟`,
+      `[衍生] 总需纸张：${origSpec.total_paper_needed} → ${latestRevised.total_paper_needed}；需补货：${origSpec.paper_to_restock} → ${latestRevised.paper_to_restock}`,
+      `[衍生] 流程时段：${latestRevised.schedule.map((s) => `${s.name} ${s.start}–${s.end}`).join(" / ")}`,
+      `[不变] 活动名、日期、地点（${ORIGINAL.place}）与主持编号（${ORIGINAL.host_id}）未修改`
+    ].map((t) => `<li>${t}</li>`).join("");
+  }
+
+  function dl(name, obj) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }));
+    a.download = name;
+    a.click();
+  }
+  document.getElementById("btnRev").onclick = () => { mode = "revised"; render(); };
+  document.getElementById("btnOrig").onclick = () => { mode = "original"; render(); };
+  document.getElementById("peopleInp").oninput = render;
+  document.getElementById("paperInp").oninput = render;
+  document.getElementById("dlRev").onclick = () => dl("revised.json", latestRevised);
+  document.getElementById("dlLog").onclick = () => dl("change-log.json", latestLog);
+  render();
+})();
+</script>
+</body>
+</html>

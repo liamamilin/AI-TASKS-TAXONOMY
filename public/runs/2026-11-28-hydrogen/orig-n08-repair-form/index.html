@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>维修咖啡馆分诊单 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f5f3ff; font-family: system-ui; }
+  main { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 18px; }
+  label { display: block; font-weight: 600; margin-top: 10px; }
+  input[type=text], select, textarea { width: 100%; padding: 7px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  :focus-visible { outline: 3px solid #6d28d9; outline-offset: 2px; }
+  button { margin-top: 12px; padding: 7px 14px; border-radius: 7px; border: none; background: #6d28d9; color: #fff; cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>维修咖啡馆分诊单</h1>
+  <div id="err" role="alert" tabindex="-1" hidden style="color:#b91c1c;background:#fef2f2;padding:8px;border-radius:6px;"></div>
+  <form id="f" novalidate>
+    <label for="item">物品名称</label><input id="item" type="text" aria-describedby="ie"><div id="ie" style="color:#b91c1c;font-size:12px;"></div>
+    <label for="cat">类别</label><select id="cat"><option>纸品</option><option>布艺</option><option>其他</option></select>
+    <fieldset style="margin-top:10px;padding:8px;"><legend>是否危险</legend>
+      <label for="hn" style="display:inline;"><input id="hn" type="radio" name="hz" value="否"> 否</label>
+      <label for="hy" style="display:inline;margin-left:12px;"><input id="hy" type="radio" name="hz" value="是"> 是</label>
+    </fieldset>
+    <label for="note">备注</label><textarea id="note" rows="2"></textarea>
+    <button type="submit">提交</button>
+  </form>
+  <div id="res" hidden><p id="rp"></p><button type="button" id="bk">返回修改</button> <button type="button" id="dl">下载 receipt.json</button></div>
+</main>
+<script>
+(() => {
+  let rec = null;
+  document.getElementById("f").onsubmit = (e) => {
+    e.preventDefault();
+    const it = document.getElementById("item").value.trim(), cat = document.getElementById("cat").value, hz = document.querySelector('input[name="hz"]:checked'), nt = document.getElementById("note").value.trim();
+    if (!it || Array.from(it).length > 40 || !hz || Array.from(nt).length > 100) {
+      const err = document.getElementById("err"); err.hidden = false; err.textContent = "请检查物品名(1-40字)、危险选项和备注(<=100字)"; err.focus(); return;
+    }
+    document.getElementById("err").hidden = true;
+    const dec = hz.value === "是" ? { route: "不接收：此演示只处理无危险手工物品", rule_id: "R1_HAZARD" } : cat === "纸品" ? { route: "纸艺桌", rule_id: "R2_PAPER" } : cat === "布艺" ? { route: "缝补桌", rule_id: "R3_FABRIC" } : { route: "咨询桌", rule_id: "R4_INFO" };
+    rec = { input: { item: it, category: cat, hazard: hz.value, note: nt }, ...dec };
+    document.getElementById("rp").textContent = `${dec.route} (${dec.rule_id})`;
+    document.getElementById("f").hidden = true; document.getElementById("res").hidden = false;
+  };
+  document.getElementById("bk").onclick = () => { document.getElementById("res").hidden = true; document.getElementById("f").hidden = false; };
+  document.getElementById("dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(rec, null, 2)])); a.download = "receipt.json"; a.click(); };
+})();
+</script>
+</body>
+</html>

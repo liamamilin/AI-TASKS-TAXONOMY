@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubik's Cube — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #13111c; color: #f3e8ff; font-family: system-ui, sans-serif; overflow: hidden; }
+  .ui { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: rgba(20,16,32,0.9); border: 1px solid #4c3b73; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; align-items: center; max-width: 96vw; }
+  .row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+  button { background: #2d2246; color: #fff; border: 1px solid #5b458d; border-radius: 6px; padding: 5px 9px; font-weight: 600; cursor: pointer; }
+  button.pri { background: #7c3aed; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+<div class="ui">
+  <div class="row" id="btns"></div>
+  <div class="row"><button class="pri" id="scr">Scramble</button><button class="pri" id="sol">Unscramble (500ms)</button><span id="st">Solved</span></div>
+</div>
+<script>
+(() => {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x13111c);
+  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100); camera.position.set(5, 4.2, 5.5);
+  const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(innerWidth, innerHeight); document.body.appendChild(renderer.domElement);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+  const dl = new THREE.DirectionalLight(0xffffff, 0.8); dl.position.set(8, 12, 10); scene.add(dl);
+
+  const grp = new THREE.Group(); scene.add(grp);
+  const cubies = [], geo = new THREE.BoxGeometry(0.93, 0.93, 0.93);
+  const C = { px: 0xc41e3a, nx: 0xff5800, py: 0xffffff, ny: 0xffd500, pz: 0x009e60, nz: 0x0051ba, in: 0x18181b };
+  for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+    const m = new THREE.Mesh(geo, [
+      new THREE.MeshStandardMaterial({ color: x === 1 ? C.px : C.in }),
+      new THREE.MeshStandardMaterial({ color: x === -1 ? C.nx : C.in }),
+      new THREE.MeshStandardMaterial({ color: y === 1 ? C.py : C.in }),
+      new THREE.MeshStandardMaterial({ color: y === -1 ? C.ny : C.in }),
+      new THREE.MeshStandardMaterial({ color: z === 1 ? C.pz : C.in }),
+      new THREE.MeshStandardMaterial({ color: z === -1 ? C.nz : C.in })
+    ]);
+    m.position.set(x, y, z);
+    m.userData = { p0: new THREE.Vector3(x, y, z), q0: new THREE.Quaternion() };
+    grp.add(m); cubies.push(m);
+  }
+  const M = {
+    "U": { a: "y", l: 1, d: -1, inv: "U′" }, "U′": { a: "y", l: 1, d: 1, inv: "U" },
+    "D": { a: "y", l: -1, d: 1, inv: "D′" }, "D′": { a: "y", l: -1, d: -1, inv: "D" },
+    "L": { a: "x", l: -1, d: 1, inv: "L′" }, "L′": { a: "x", l: -1, d: -1, inv: "L" },
+    "R": { a: "x", l: 1, d: -1, inv: "R′" }, "R′": { a: "x", l: 1, d: 1, inv: "R" },
+    "F": { a: "z", l: 1, d: -1, inv: "F′" }, "F′": { a: "z", l: 1, d: 1, inv: "F" },
+    "B": { a: "z", l: -1, d: 1, inv: "B′" }, "B′": { a: "z", l: -1, d: -1, inv: "B" }
+  };
+  const hist = [], q = []; let act = null, timer = null;
+  const st = document.getElementById("st");
+  function checkSolved() {
+    const wp = new THREE.Vector3(), wq = new THREE.Quaternion();
+    return cubies.every((c) => {
+      c.getWorldPosition(wp); c.getWorldQuaternion(wq);
+      return wp.distanceTo(c.userData.p0) < 0.05 && Math.abs(wq.dot(c.userData.q0)) > 0.995;
+    });
+  }
+  Object.keys(M).forEach((k) => {
+    const b = document.createElement("button"); b.textContent = k;
+    b.onclick = () => { if (timer) { clearInterval(timer); timer = null; } q.push({ k, rec: true, dur: 200 }); };
+    document.getElementById("btns").appendChild(b);
+  });
+  document.getElementById("scr").onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; }
+    const ks = Object.keys(M);
+    for (let i = 0; i < 12; i++) q.push({ k: ks[Math.floor(Math.random() * ks.length)], rec: true, dur: 110 });
+  };
+  document.getElementById("sol").onclick = () => {
+    if (timer) clearInterval(timer);
+    const step = () => { if (!hist.length) { clearInterval(timer); timer = null; return; } q.push({ k: M[hist.pop()].inv, rec: false, dur: 220 }); };
+    step(); timer = setInterval(step, 500);
+  };
+  addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+  (function loop(now) {
+    requestAnimationFrame(loop);
+    if (!act && q.length) {
+      const j = q.shift(), def = M[j.k];
+      if (j.rec) hist.push(j.k);
+      const pv = new THREE.Group(); grp.add(pv);
+      const sel = cubies.filter((c) => Math.round(c.position[def.a]) === def.l);
+      sel.forEach((c) => pv.attach(c));
+      act = { pv, sel, a: def.a, tgt: def.d * Math.PI / 2, t0: now, dur: j.dur };
+    }
+    if (act) {
+      const p = Math.min(1, (now - act.t0) / act.dur);
+      act.pv.rotation[act.a] = act.tgt * p;
+      if (p >= 1) {
+        act.pv.updateMatrixWorld();
+        act.sel.forEach((c) => { grp.attach(c); c.position.set(Math.round(c.position.x), Math.round(c.position.y), Math.round(c.position.z)); });
+        grp.remove(act.pv); act = null;
+        st.textContent = checkSolved() ? "Solved" : `Scrambled (${hist.length})`;
+      }
+    }
+    controls.update(); renderer.render(scene, camera);
+  })(performance.now());
+})();
+</script>
+</body>
+</html>

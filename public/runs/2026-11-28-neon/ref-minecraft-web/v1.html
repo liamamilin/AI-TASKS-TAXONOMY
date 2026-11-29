@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three.js Block World</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #87ceeb; font-family: system-ui, sans-serif; }
+  .crosshair {
+    position: fixed; left: 50%; top: 50%; width: 16px; height: 16px;
+    margin: -8px 0 0 -8px; pointer-events: none;
+  }
+  .crosshair::before, .crosshair::after {
+    content: ""; position: absolute; background: rgba(255,255,255,0.85);
+  }
+  .crosshair::before { left: 7px; top: 0; width: 2px; height: 16px; }
+  .crosshair::after { top: 7px; left: 0; height: 2px; width: 16px; }
+  .hud {
+    position: fixed; top: 12px; left: 12px; background: rgba(15, 22, 30, 0.72);
+    color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 13px; line-height: 1.5;
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<div class="crosshair"></div>
+<div class="hud">WASD / Arrows: Move · Space: Jump · Drag: Look · Click: Mine / Shift+Click: Place</div>
+<script>
+(() => {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x88ccf1);
+  scene.fog = new THREE.Fog(0x88ccf1, 20, 62);
+
+  const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.1, 120);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  document.body.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+  const dir = new THREE.DirectionalLight(0xfff5df, 0.75);
+  dir.position.set(20, 35, 16);
+  scene.add(dir);
+
+  // Procedural pixel-art textures (no external images, no audio)
+  function makeTex(palette) {
+    const c = document.createElement("canvas");
+    c.width = c.height = 16;
+    const g = c.getContext("2d");
+    for (let y = 0; y < 16; y++) {
+      for (let x = 0; x < 16; x++) {
+        g.fillStyle = palette[(x * 7 + y * 13 + (x ^ y)) % palette.length];
+        g.fillRect(x, y, 1, 1);
+      }
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.magFilter = THREE.NearestFilter;
+    t.minFilter = THREE.NearestFilter;
+    return t;
+  }
+
+  const mats = {
+    grass: new THREE.MeshLambertMaterial({ map: makeTex(["#59a944", "#4f9b3c", "#66b850", "#498e37"]) }),
+    dirt: new THREE.MeshLambertMaterial({ map: makeTex(["#8b5e3c", "#7d5232", "#966745"]) }),
+    stone: new THREE.MeshLambertMaterial({ map: makeTex(["#8c9298", "#7b8187", "#999fa6"]) }),
+    sand: new THREE.MeshLambertMaterial({ map: makeTex(["#ebd28a", "#e2c578", "#f2dc9b"]) }),
+    wood: new THREE.MeshLambertMaterial({ map: makeTex(["#734c29", "#633f20", "#825731"]) }),
+    leaves: new THREE.MeshLambertMaterial({ map: makeTex(["#387d39", "#2e6d30", "#449144"]) }),
+    water: new THREE.MeshLambertMaterial({ map: makeTex(["#2b89c6", "#3598d6", "#257ab3"]), transparent: true, opacity: 0.76 })
+  };
+
+  const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+  const blocks = new Map();
+  const meshes = [];
+  const keyOf = (x, y, z) => `${x},${y},${z}`;
+
+  function placeBlock(x, y, z, type) {
+    const k = keyOf(x, y, z);
+    if (blocks.has(k)) return;
+    const m = new THREE.Mesh(boxGeo, mats[type]);
+    m.position.set(x, y, z);
+    m.userData = { x, y, z, type };
+    scene.add(m);
+    blocks.set(k, m);
+    if (type !== "water") meshes.push(m);
+  }
+
+  // Generate 24x24 island with grass hills, sandy beach, shallow water pond, and trees
+  const SIZE = 12;
+  for (let x = -SIZE; x <= SIZE; x++) {
+    for (let z = -SIZE; z <= SIZE; z++) {
+      const pondDist = Math.hypot(x - 3, z - 2);
+      if (pondDist < 4.2) {
+        placeBlock(x, -1, z, "sand");
+        placeBlock(x, 0, z, "water");
+      } else if (pondDist < 6.0) {
+        placeBlock(x, 0, z, "sand");
+      } else {
+        const h = Math.max(0, Math.round(Math.sin(x * 0.28) * Math.cos(z * 0.25) * 2 + 1));
+        for (let y = 0; y < h; y++) placeBlock(x, y, z, y === 0 ? "stone" : "dirt");
+        placeBlock(x, h, z, "grass");
+      }
+    }
+  }
+
+  // Add a few trees
+  for (const [tx, tz] of [[-5, -5], [-7, 4], [7, -6]]) {
+    let topY = 0;
+    while (blocks.has(keyOf(tx, topY + 1, tz))) topY++;
+    for (let y = 1; y <= 3; y++) placeBlock(tx, topY + y, tz, "wood");
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dz = -1; dz <= 1; dz++) {
+        for (let dy = 3; dy <= 4; dy++) {
+          if (Math.abs(dx) + Math.abs(dz) < 3) placeBlock(tx + dx, topY + dy, tz + dz, "leaves");
+        }
+      }
+    }
+  }
+
+  // First-person player positioned looking directly at grass, sand & water
+  const player = { x: -3, y: 3.4, z: 7.5, vy: 0, yaw: -0.52, pitch: -0.22 };
+  const keys = new Set();
+  window.addEventListener("keydown", (e) => keys.add(e.code));
+  window.addEventListener("keyup", (e) => keys.delete(e.code));
+
+  let dragging = false, lx = 0, ly = 0;
+  renderer.domElement.addEventListener("pointerdown", (e) => {
+    dragging = true; lx = e.clientX; ly = e.clientY;
+  });
+  window.addEventListener("pointerup", () => dragging = false);
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    player.yaw -= (e.clientX - lx) * 0.004;
+    player.pitch = Math.max(-1.3, Math.min(1.3, player.pitch - (e.clientY - ly) * 0.004));
+    lx = e.clientX; ly = e.clientY;
+  });
+
+  const raycaster = new THREE.Raycaster();
+  renderer.domElement.addEventListener("click", (e) => {
+    raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+    const hits = raycaster.intersectObjects(meshes);
+    if (!hits.length || hits[0].distance > 7) return;
+    const hit = hits[0];
+    if (e.shiftKey) {
+      const n = hit.face.normal;
+      const p = hit.object.position;
+      placeBlock(p.x + n.x, p.y + n.y, p.z + n.z, "sand");
+    } else {
+      const m = hit.object;
+      const k = keyOf(m.userData.x, m.userData.y, m.userData.z);
+      scene.remove(m);
+      blocks.delete(k);
+      const idx = meshes.indexOf(m);
+      if (idx >= 0) meshes.splice(idx, 1);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  function groundHeight(x, z) {
+    const gx = Math.round(x), gz = Math.round(z);
+    for (let y = 8; y >= -1; y--) {
+      const b = blocks.get(keyOf(gx, y, gz));
+      if (b && b.userData.type !== "water") return y + 0.5;
+    }
+    return 0;
+  }
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, clock.getDelta());
+    const speed = 5.5 * dt;
+    const fwdX = -Math.sin(player.yaw), fwdZ = -Math.cos(player.yaw);
+    const rightX = Math.cos(player.yaw), rightZ = -Math.sin(player.yaw);
+    if (keys.has("KeyW") || keys.has("ArrowUp")) { player.x += fwdX * speed; player.z += fwdZ * speed; }
+    if (keys.has("KeyS") || keys.has("ArrowDown")) { player.x -= fwdX * speed; player.z -= fwdZ * speed; }
+    if (keys.has("KeyA") || keys.has("ArrowLeft")) { player.x -= rightX * speed; player.z -= rightZ * speed; }
+    if (keys.has("KeyD") || keys.has("ArrowRight")) { player.x += rightX * speed; player.z += rightZ * speed; }
+
+    const floorY = groundHeight(player.x, player.z) + 1.65;
+    player.vy -= 18 * dt;
+    player.y += player.vy * dt;
+    if (player.y <= floorY) {
+      player.y = floorY;
+      player.vy = 0;
+      if (keys.has("Space")) player.vy = 6.5;
+    }
+
+    camera.position.set(player.x, player.y, player.z);
+    camera.rotation.order = "YXZ";
+    camera.rotation.y = player.yaw;
+    camera.rotation.x = player.pitch;
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>

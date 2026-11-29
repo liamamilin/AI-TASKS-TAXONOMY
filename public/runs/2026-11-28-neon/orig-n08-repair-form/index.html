@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>维修咖啡馆分诊单</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f6f7f9; color: #1c2430; font-family: system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid #d8dee6; border-radius: 12px; padding: 20px; }
+  h1 { margin: 0 0 6px; font-size: 20px; }
+  .sub { font-size: 13px; color: #52606d; margin: 0 0 16px; }
+  .field { margin-bottom: 14px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  input[type="text"], select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #9aa5b1; border-radius: 8px; font: 14px system-ui; }
+  fieldset { border: 1px solid #cbd2d9; border-radius: 8px; padding: 8px 12px; margin: 0 0 14px; }
+  legend { font-weight: 600; font-size: 14px; padding: 0 4px; }
+  .radio-row { display: flex; gap: 18px; }
+  .radio-row label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer; }
+  :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+  .err-summary { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
+  .err-summary ul { margin: 6px 0 0; padding-left: 18px; }
+  .err-summary a { color: #991b1b; }
+  .field-err { color: #b91c1c; font-size: 12px; margin-top: 4px; min-height: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  button { padding: 8px 16px; border-radius: 8px; border: 1px solid #2563eb; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+  button.ghost { background: #fff; color: #2563eb; }
+  .result { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 14px; }
+  .result.reject { background: #fef2f2; border-color: #fecaca; }
+</style>
+</head>
+<body>
+<main>
+  <h1>维修咖啡馆分诊登记（虚构离线原型）</h1>
+  <p class="sub">仅做无危险手工物品演示分流，不收集姓名或联系方式，不向服务器提交数据。</p>
+
+  <div id="errSummary" class="err-summary" role="alert" tabindex="-1" hidden>
+    <strong>请先修正以下问题：</strong>
+    <ul id="errList"></ul>
+  </div>
+
+  <form id="triageForm" novalidate>
+    <div class="field">
+      <label for="item">物品名称（必填，不超过 40 字）</label>
+      <input id="item" name="item" type="text" aria-describedby="item-error">
+      <div class="field-err" id="item-error"></div>
+    </div>
+
+    <div class="field">
+      <label for="category">物品类别</label>
+      <select id="category" name="category">
+        <option value="纸品">纸品</option>
+        <option value="布艺">布艺</option>
+        <option value="其他">其他</option>
+      </select>
+    </div>
+
+    <fieldset aria-describedby="hazard-error">
+      <legend>是否属于危险物品（发热、带电、尖锐化学等，必选）</legend>
+      <div class="radio-row">
+        <label for="hazard-no"><input id="hazard-no" type="radio" name="hazard" value="否"> 否</label>
+        <label for="hazard-yes"><input id="hazard-yes" type="radio" name="hazard" value="是"> 是</label>
+      </div>
+      <div class="field-err" id="hazard-error"></div>
+    </fieldset>
+
+    <div class="field">
+      <label for="note">补充说明（选填，不超过 100 字）</label>
+      <textarea id="note" name="note" rows="3" aria-describedby="note-error"></textarea>
+      <div class="field-err" id="note-error"></div>
+    </div>
+
+    <div class="actions">
+      <button type="submit">提交分诊</button>
+      <button type="button" class="ghost" id="clearBtn">清空重填</button>
+    </div>
+  </form>
+
+  <section id="resultSection" class="result" hidden>
+    <h2 style="margin:0 0 8px;font-size:17px;">分诊结果</h2>
+    <p id="resultRoute" style="font-weight:700;margin:0 0 6px;"></p>
+    <p id="resultMeta" style="font-size:13px;margin:0 0 12px;"></p>
+    <div class="actions">
+      <button type="button" id="backBtn">返回修改</button>
+      <button type="button" class="ghost" id="dlBtn">下载 receipt.json</button>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const form = document.getElementById("triageForm");
+  const errSummary = document.getElementById("errSummary");
+  const errList = document.getElementById("errList");
+  const resultSection = document.getElementById("resultSection");
+  let latestReceipt = null;
+
+  function routeItem(input) {
+    if (input.hazard === "是") {
+      return { route: "不接收：此演示只处理无危险手工物品", rule_id: "R1_HAZARD_FIRST", rejected: true };
+    }
+    if (input.category === "纸品") return { route: "纸艺桌", rule_id: "R2_PAPER_DESK", rejected: false };
+    if (input.category === "布艺") return { route: "缝补桌", rule_id: "R3_FABRIC_DESK", rejected: false };
+    return { route: "咨询桌", rule_id: "R4_INFO_DESK", rejected: false };
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const itemEl = document.getElementById("item");
+    const noteEl = document.getElementById("note");
+    const catEl = document.getElementById("category");
+    const hazardChecked = form.querySelector('input[name="hazard"]:checked');
+
+    const itemVal = itemEl.value.trim();
+    const noteVal = noteEl.value.trim();
+    const errors = [];
+
+    document.getElementById("item-error").textContent = "";
+    document.getElementById("hazard-error").textContent = "";
+    document.getElementById("note-error").textContent = "";
+    itemEl.setAttribute("aria-invalid", "false");
+    noteEl.setAttribute("aria-invalid", "false");
+
+    if (!itemVal) {
+      errors.push({ id: "item", msg: "请填写物品名称。" });
+      document.getElementById("item-error").textContent = "请填写物品名称。";
+      itemEl.setAttribute("aria-invalid", "true");
+    } else if (Array.from(itemVal).length > 40) {
+      errors.push({ id: "item", msg: "物品名称不能超过 40 个字。" });
+      document.getElementById("item-error").textContent = "物品名称不能超过 40 个字。";
+      itemEl.setAttribute("aria-invalid", "true");
+    }
+
+    if (!hazardChecked) {
+      errors.push({ id: "hazard-no", msg: "请选择是否属于危险物品。" });
+      document.getElementById("hazard-error").textContent = "请选择是否属于危险物品。";
+    }
+
+    if (Array.from(noteVal).length > 100) {
+      errors.push({ id: "note", msg: "补充说明不能超过 100 个字。" });
+      document.getElementById("note-error").textContent = "补充说明不能超过 100 个字。";
+      noteEl.setAttribute("aria-invalid", "true");
+    }
+
+    if (errors.length) {
+      errList.innerHTML = errors.map((er) => `<li><a href="#${er.id}">${er.msg}</a></li>`).join("");
+      errSummary.hidden = false;
+      resultSection.hidden = true;
+      errSummary.focus();
+      return;
+    }
+
+    errSummary.hidden = true;
+    const input = { item: itemVal, category: catEl.value, hazard: hazardChecked.value, note: noteVal };
+    const decision = routeItem(input);
+    latestReceipt = { input, route: decision.route, rule_id: decision.rule_id };
+
+    resultSection.className = "result" + (decision.rejected ? " reject" : "");
+    document.getElementById("resultRoute").textContent = `分流结果：${decision.route}`;
+    document.getElementById("resultMeta").textContent = `命中规则：${decision.rule_id} ｜ 物品：${input.item}（${input.category}，危险：${input.hazard}）`;
+    form.hidden = true;
+    resultSection.hidden = false;
+    document.getElementById("backBtn").focus();
+  });
+
+  document.getElementById("backBtn").onclick = () => {
+    resultSection.hidden = true;
+    form.hidden = false;
+    document.getElementById("item").focus();
+  };
+  document.getElementById("clearBtn").onclick = () => {
+    form.reset();
+    errSummary.hidden = true;
+    document.getElementById("item-error").textContent = "";
+    document.getElementById("hazard-error").textContent = "";
+    document.getElementById("note-error").textContent = "";
+  };
+  document.getElementById("dlBtn").onclick = () => {
+    if (!latestReceipt) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(latestReceipt, null, 2)], { type: "application/json" }));
+    a.download = "receipt.json";
+    a.click();
+  };
+})();
+</script>
+</body>
+</html>

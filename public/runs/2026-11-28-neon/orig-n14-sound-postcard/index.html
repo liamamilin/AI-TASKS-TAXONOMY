@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纸城声音明信片</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f5f3ee; color: #1f2933; font-family: system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 640px; margin: 20px auto; background: #fff; border: 1px solid #dcd6ca; border-radius: 14px; padding: 20px; }
+  h1 { margin: 0 0 6px; font-size: 20px; }
+  p.sub { font-size: 13px; color: #52606d; margin: 0 0 14px; }
+  audio { width: 100%; margin: 8px 0 16px; }
+  .cues { display: flex; flex-direction: column; gap: 10px; }
+  .cue { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; background: #faf9f6; font-size: 14px; }
+  .cue.active { border-color: #2563eb; background: #eff6ff; }
+  .cue strong { display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>纸城声音明信片（8 秒程序合成 WAV）</h1>
+  <p class="sub">合成音频：22050Hz · 16-bit 单声道 · 随机种子 42。点击下方播放按钮开始，不自动播放，不请求麦克风。</p>
+  <audio id="player" controls preload="metadata" src="postcard.wav"></audio>
+  <section class="cues" id="cues">
+    <div class="cue" data-start="0.5" data-end="1.3"><strong>0.5–1.3 秒 · 门铃</strong>两声轻门铃在门外响起。</div>
+    <div class="cue" data-start="2.0" data-end="4.0"><strong>2.0–4.0 秒 · 脚步</strong>四步脚步依次靠近（2.0 / 2.5 / 3.0 / 3.5 秒，每步 0.2 秒）。</div>
+    <div class="cue" data-start="5.0" data-end="7.0"><strong>5.0–7.0 秒 · 开信</strong>拆开纸信的沙沙声，随后归于安静留白。</div>
+  </section>
+</main>
+<script>
+(() => {
+  const audio = document.getElementById("player");
+  const cues = [...document.querySelectorAll(".cue")];
+  audio.addEventListener("timeupdate", () => {
+    const t = audio.currentTime;
+    cues.forEach((el) => {
+      const s = Number(el.dataset.start), e = Number(el.dataset.end);
+      el.classList.toggle("active", t >= s && t <= e);
+    });
+  });
+})();
+</script>
+</body>
+</html>

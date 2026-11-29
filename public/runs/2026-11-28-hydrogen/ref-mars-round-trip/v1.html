@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earth-Mars Round Trip — Hydrogen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#05040d;font-family:system-ui;color:#f3e8ff;}.hud{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(16,12,28,0.85);padding:7px 16px;border-radius:999px;border:1px solid #4c3b73;font-size:13px;}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<div class="hud" id="hud">Earth → Mars</div>
+<script>
+(() => {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05040d);
+  const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 200); camera.position.set(0, 25, 28); camera.lookAt(0, 0, 0);
+  const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(innerWidth, innerHeight); document.body.appendChild(renderer.domElement);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(2, 20, 20), new THREE.MeshBasicMaterial({ color: 0xfbbf24 })));
+  const rE = 10, rM = 15.2;
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(0.9, 16, 16), new THREE.MeshLambertMaterial({ color: 0x3b82f6 }));
+  const mars = new THREE.Mesh(new THREE.SphereGeometry(0.7, 16, 16), new THREE.MeshLambertMaterial({ color: 0xef4444 }));
+  const ship = new THREE.Mesh(new THREE.SphereGeometry(0.35, 10, 10), new THREE.MeshBasicMaterial({ color: 0x34d399 }));
+  scene.add(earth, mars, ship);
+
+  let day = 0; const wE = 6.283 / 365.25, wM = 6.283 / 687, T1 = 259, T2 = 455, T3 = 259, mars0 = Math.PI - wM * T1;
+  const hud = document.getElementById("hud");
+  addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+  const clk = new THREE.Clock();
+  (function loop() {
+    requestAnimationFrame(loop);
+    day = (day + clk.getDelta() * 55) % (T1 + T2 + T3 + 60);
+    const pE = new THREE.Vector3(Math.cos(wE * day) * rE, 0, Math.sin(wE * day) * rE);
+    const pM = new THREE.Vector3(Math.cos(mars0 + wM * day) * rM, 0, Math.sin(mars0 + wM * day) * rM);
+    earth.position.copy(pE); mars.position.copy(pM);
+    if (day <= T1) {
+      const u = day / T1, r = rE + (rM - rE) * u, a = u * Math.PI;
+      ship.position.set(Math.cos(a) * r, Math.sin(u * Math.PI) * 2, Math.sin(a) * r);
+      hud.textContent = "Outbound: Earth → Mars";
+    } else if (day <= T1 + T2) {
+      ship.position.copy(pM).add(new THREE.Vector3(0, 0.9, 0));
+      hud.textContent = "Waiting on Mars for Return Window";
+    } else if (day <= T1 + T2 + T3) {
+      const u = (day - T1 - T2) / T3, a0 = mars0 + wM * (T1 + T2), a1 = wE * (T1 + T2 + T3);
+      const da = ((a1 - a0) % 6.283 + 6.283) % 6.283, a = a0 + da * u, r = rM + (rE - rM) * u;
+      ship.position.set(Math.cos(a) * r, Math.sin(u * Math.PI) * 2, Math.sin(a) * r);
+      hud.textContent = "Return: Mars → Earth";
+    } else { ship.position.copy(pE); hud.textContent = "Returned to Earth"; }
+    renderer.render(scene, camera);
+  })();
+})();
+</script>
+</body>
+</html>

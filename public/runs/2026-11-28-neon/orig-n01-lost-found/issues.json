@@ -1,0 +1,46 @@
+{
+  "issues": [
+    {
+      "type": "duplicate_replaced",
+      "field": "id",
+      "id": "A01",
+      "replacedSourceLine": 2,
+      "keptSourceLine": 4
+    },
+    {
+      "type": "invalid_date",
+      "field": "date",
+      "original": "04/05/26",
+      "sourceLine": 5,
+      "id": "A03"
+    },
+    {
+      "type": "invalid_count",
+      "field": "count",
+      "original": "",
+      "sourceLine": 5,
+      "id": "A03"
+    },
+    {
+      "type": "invalid_date",
+      "field": "date",
+      "original": "2026-02-30",
+      "sourceLine": 6,
+      "id": "A04"
+    },
+    {
+      "type": "unknown_zone",
+      "field": "zone",
+      "original": "北门",
+      "sourceLine": 6,
+      "id": "A04"
+    },
+    {
+      "type": "invalid_count",
+      "field": "count",
+      "original": "-1",
+      "sourceLine": 6,
+      "id": "A04"
+    }
+  ]
+}

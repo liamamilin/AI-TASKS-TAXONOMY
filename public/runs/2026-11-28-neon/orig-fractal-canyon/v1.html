@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分形光影峡谷</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { overflow: hidden; background: #1c100b; font-family: system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  button {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: rgba(34, 18, 12, 0.82); color: #ffebd6; border: 1px solid rgba(255, 190, 125, 0.45);
+    border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<button id="toggleBtn">暂停巡航</button>
+<script>
+(() => {
+  const canvas = document.getElementById("gl");
+  const gl = canvas.getContext("webgl");
+  if (!gl) return;
+
+  const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+  const fs = `
+    precision highp float;
+    uniform vec2 u_res;
+    uniform float u_time;
+
+    float map(vec3 p){
+      float pathX = sin(p.z * 0.14) * 1.8;
+      vec3 q = p;
+      q.x -= pathX;
+      // Canyon walls with sandstone strata folds
+      float wall = 2.6 - abs(q.x) + sin(q.y * 2.4 + q.z * 0.35) * 0.32 + sin(q.y * 6.5) * 0.08;
+      // Periodic arch ribs overhead
+      float zMod = mod(q.z, 9.0) - 4.5;
+      float arch = length(vec2(max(abs(q.x) - 0.8, 0.0), q.y - 2.6)) - 0.55;
+      arch = max(arch, abs(zMod) - 0.55);
+      // Canyon floor
+      float floorD = q.y + 1.45 + 0.14 * sin(q.z * 0.6) * cos(q.x * 1.2);
+      return min(min(wall, floorD), arch);
+    }
+
+    vec3 calcNormal(vec3 p){
+      vec2 e = vec2(0.01, 0.0);
+      return normalize(vec3(
+        map(p + e.xyy) - map(p - e.xyy),
+        map(p + e.yxy) - map(p - e.yxy),
+        map(p + e.yyx) - map(p - e.yyx)
+      ));
+    }
+
+    void main(){
+      vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+      float z = u_time * 2.6;
+      vec3 ro = vec3(sin(z * 0.14) * 1.8, 0.15 + sin(u_time * 0.5) * 0.12, z);
+      vec3 look = vec3(sin((z + 3.0) * 0.14) * 1.8, 0.1, z + 3.0);
+      vec3 fw = normalize(look - ro);
+      vec3 rt = normalize(cross(fw, vec3(0.0, 1.0, 0.0)));
+      vec3 up = cross(rt, fw);
+      vec3 rd = normalize(fw * 1.35 + rt * uv.x + up * uv.y);
+
+      float d = 0.0;
+      for(int i=0;i<64;i++){
+        float h = map(ro + rd * d);
+        if(h < 0.008 || d > 48.0) break;
+        d += h * 0.72;
+      }
+
+      vec3 sunset = mix(vec3(0.95, 0.56, 0.30), vec3(0.28, 0.14, 0.24), clamp(uv.y + 0.45, 0.0, 1.0));
+      vec3 col = sunset;
+      if(d < 48.0){
+        vec3 p = ro + rd * d;
+        vec3 n = calcNormal(p);
+        vec3 ldir = normalize(vec3(0.3, 0.85, 0.45));
+        float diff = max(dot(n, ldir), 0.0);
+        float strata = 0.5 + 0.5 * sin(p.y * 8.0 + sin(p.z * 0.6) * 2.0);
+        vec3 rock = mix(vec3(0.58, 0.26, 0.14), vec3(0.86, 0.48, 0.24), strata);
+        col = rock * (0.28 + 0.85 * diff) + vec3(0.22, 0.12, 0.18) * (1.0 - diff);
+        float fog = 1.0 - exp(-d * 0.055);
+        col = mix(col, sunset, fog);
+      }
+      gl_FragColor = vec4(pow(col, vec3(0.88)), 1.0);
+    }
+  `;
+
+  function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "p");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, "u_res");
+  const uTime = gl.getUniformLocation(prog, "u_time");
+
+  let paused = false, simTime = 0, last = performance.now();
+  document.getElementById("toggleBtn").onclick = (e) => {
+    paused = !paused;
+    e.target.textContent = paused ? "继续巡航" : "暂停巡航";
+  };
+
+  function resize() { canvas.width = innerWidth; canvas.height = innerHeight; gl.viewport(0, 0, canvas.width, canvas.height); }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!paused) simTime += dt;
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, simTime);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

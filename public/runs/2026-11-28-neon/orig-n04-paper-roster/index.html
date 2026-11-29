@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纸船社四班排班器</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f5f6f8; color: #1f2933; font-family: system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: #fff; border: 1px solid #d9e0e7; border-radius: 12px; padding: 16px; }
+  h1 { margin: 0 0 8px; font-size: 20px; }
+  h2 { margin: 0 0 10px; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
+  th { background: #f1f5f9; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button { padding: 7px 14px; border-radius: 8px; border: 1px solid #2563eb; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+  button.ghost { background: #fff; color: #2563eb; }
+  .status { font-weight: 700; margin-bottom: 8px; }
+  .status.ok { color: #15803d; }
+  .status.fail { color: #b91c1c; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>纸船社四班排班器（合成数据）</h1>
+    <div style="overflow-x:auto;">
+      <table id="availTable">
+        <thead><tr><th>成员</th><th>钥匙员</th><th>S1 (09:00–10:00)</th><th>S2 (10:00–11:00)</th><th>S3 (11:00–12:00)</th><th>S4 (12:00–13:00)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button id="solveBtn" type="button">生成排班</button>
+      <button id="clearAllBtn" class="ghost" type="button">清空全部可用</button>
+      <button id="resetBtn" class="ghost" type="button">恢复默认可用</button>
+      <button id="dlBtn" class="ghost" type="button">下载 roster.json</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>排班结果与约束检查</h2>
+    <p id="statusMsg" class="status"></p>
+    <div id="rosterBox"></div>
+    <ul id="checksList" style="margin:10px 0 0;padding-left:20px;font-size:13px;"></ul>
+  </section>
+</main>
+<script>
+(() => {
+  const SLOTS = [
+    { id: "S1", time: "09:00–10:00" },
+    { id: "S2", time: "10:00–11:00" },
+    { id: "S3", time: "11:00–12:00" },
+    { id: "S4", time: "12:00–13:00" }
+  ];
+  const DEFAULT_PEOPLE = [
+    { id: "甲", key: true,  available: ["S1", "S3"] },
+    { id: "乙", key: true,  available: ["S2", "S4"] },
+    { id: "丙", key: false, available: ["S1", "S4"] },
+    { id: "丁", key: false, available: ["S2", "S3"] },
+    { id: "戊", key: false, available: ["S1", "S3"] },
+    { id: "己", key: false, available: ["S2", "S4"] }
+  ];
+  let people = structuredClone(DEFAULT_PEOPLE);
+  let latestRoster = null;
+
+  function renderAvail() {
+    const tbody = document.querySelector("#availTable tbody");
+    tbody.innerHTML = "";
+    people.forEach((p, pi) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${p.id}</td><td>${p.key ? "是" : "否"}</td>` + SLOTS.map((s) => {
+        const checked = p.available.includes(s.id) ? "checked" : "";
+        return `<td><input type="checkbox" data-pi="${pi}" data-sid="${s.id}" ${checked}></td>`;
+      }).join("");
+      tbody.appendChild(tr);
+    });
+  }
+
+  function solve() {
+    const counts = Object.fromEntries(people.map((p) => [p.id, 0]));
+    const lastSlot = Object.fromEntries(people.map((p) => [p.id, -9]));
+    const assign = [];
+
+    function backtrack(idx) {
+      if (idx === SLOTS.length) return true;
+      const sid = SLOTS[idx].id;
+      const cands = people.filter((p) => p.available.includes(sid) && counts[p.id] < 2 && lastSlot[p.id] !== idx - 1);
+      for (let i = 0; i < cands.length; i++) {
+        for (let j = i + 1; j < cands.length; j++) {
+          const a = cands[i], b = cands[j];
+          if (!a.key && !b.key) continue;
+          const prevA = lastSlot[a.id], prevB = lastSlot[b.id];
+          counts[a.id]++; counts[b.id]++;
+          lastSlot[a.id] = idx; lastSlot[b.id] = idx;
+          assign.push({ slot: sid, time: SLOTS[idx].time, people: [a.id, b.id] });
+          if (backtrack(idx + 1)) return true;
+          assign.pop();
+          counts[a.id]--; counts[b.id]--;
+          lastSlot[a.id] = prevA; lastSlot[b.id] = prevB;
+        }
+      }
+      return false;
+    }
+
+    const ok = backtrack(0);
+    const statusEl = document.getElementById("statusMsg");
+    const box = document.getElementById("rosterBox");
+    const ul = document.getElementById("checksList");
+    ul.innerHTML = "";
+
+    if (!ok) {
+      const unmet = [];
+      for (const s of SLOTS) {
+        const av = people.filter((p) => p.available.includes(s.id));
+        if (av.length < 2) unmet.push(`${s.id} 可用人数不足 2 人`);
+        if (!av.some((p) => p.key)) unmet.push(`${s.id} 没有可用钥匙员`);
+      }
+      if (!unmet.length) unmet.push("在每人最多 2 班且不能连班的限制下无法分配全部 8 人次");
+      latestRoster = { status: "unsolvable", assignments: [], unmetConstraints: unmet };
+      statusEl.className = "status fail";
+      statusEl.textContent = "无解：当前可用时间无法满足硬约束（已清空旧方案）。";
+      box.innerHTML = "";
+      unmet.forEach((m) => { const li = document.createElement("li"); li.textContent = `未满足：${m}`; ul.appendChild(li); });
+      return;
+    }
+
+    latestRoster = { status: "solved", assignments: assign };
+    statusEl.className = "status ok";
+    statusEl.textContent = "已找到满足全部硬约束的排班方案（共 8 人次）。";
+    box.innerHTML = `<table><thead><tr><th>班次</th><th>时段</th><th>安排成员</th></tr></thead><tbody>${assign.map((a) => `<tr><td>${a.slot}</td><td>${a.time}</td><td>${a.people.join("、")}</td></tr>`).join("")}</tbody></table>`;
+    [
+      "4 个班次各 2 名不同成员，总计 8 人次，均在各自可用班次内",
+      "每班至少包含 1 名钥匙员",
+      "每人最多 2 班，且无人连上相邻班次"
+    ].forEach((m) => { const li = document.createElement("li"); li.textContent = `通过：${m}`; ul.appendChild(li); });
+  }
+
+  document.querySelector("#availTable tbody").addEventListener("change", (e) => {
+    const cb = e.target.closest("input[type=checkbox]");
+    if (!cb) return;
+    const p = people[Number(cb.dataset.pi)];
+    const sid = cb.dataset.sid;
+    if (cb.checked && !p.available.includes(sid)) p.available.push(sid);
+    if (!cb.checked) p.available = p.available.filter((x) => x !== sid);
+  });
+  document.getElementById("solveBtn").onclick = solve;
+  document.getElementById("clearAllBtn").onclick = () => { people.forEach((p) => p.available = []); renderAvail(); solve(); };
+  document.getElementById("resetBtn").onclick = () => { people = structuredClone(DEFAULT_PEOPLE); renderAvail(); solve(); };
+  document.getElementById("dlBtn").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(latestRoster, null, 2)], { type: "application/json" }));
+    a.download = "roster.json";
+    a.click();
+  };
+
+  renderAvail();
+  solve();
+})();
+</script>
+</body>
+</html>

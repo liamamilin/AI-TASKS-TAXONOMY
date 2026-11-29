@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江南雨巷庭院</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { overflow: hidden; background: #101824; font-family: system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
+  .bar {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(15, 23, 36, 0.78); color: #eef3fa; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px; padding: 7px 14px; display: flex; gap: 10px; align-items: center; font-size: 13px;
+  }
+  button {
+    background: #24344d; color: #fff; border: 1px solid #48628a;
+    border-radius: 999px; padding: 5px 12px; cursor: pointer; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="bar">
+  <span>拖动旋转视角</span>
+  <button id="timeBtn">切换白昼</button>
+  <button id="rainBtn">关闭细雨</button>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  window.addEventListener("resize", resize);
+  resize();
+
+  let yaw = 0.65, night = true, raining = true;
+  let dragging = false, lx = 0;
+  canvas.addEventListener("pointerdown", (e) => { dragging = true; lx = e.clientX; });
+  window.addEventListener("pointerup", () => dragging = false);
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    yaw += (e.clientX - lx) * 0.008;
+    lx = e.clientX;
+  });
+
+  document.getElementById("timeBtn").onclick = (e) => { night = !night; e.target.textContent = night ? "切换白昼" : "切换夜雨"; };
+  document.getElementById("rainBtn").onclick = (e) => { raining = !raining; e.target.textContent = raining ? "关闭细雨" : "开启细雨"; };
+
+  const rainDrops = Array.from({ length: 130 }, () => ({ x: Math.random(), y: Math.random(), spd: 0.45 + Math.random() * 0.4 }));
+  const ripples = Array.from({ length: 5 }, (_, i) => ({ x: (Math.random() - 0.5) * 2.2, z: (Math.random() - 0.5) * 2.0, ph: i * 1.25 }));
+
+  function proj(x, y, z) {
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    const rx = x * c - z * s;
+    const rz = x * s + z * c;
+    const scale = Math.min(W, H) * 0.052;
+    return {
+      x: W / 2 + rx * scale * 1.2,
+      y: H * 0.58 + (rz * 0.58 - y) * scale,
+      depth: rz
+    };
+  }
+
+  function poly(pts, fill, stroke) {
+    ctx.beginPath();
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+
+  function boxFaces(x, y, z, w, h, d, cTop, cSideA, cSideB) {
+    const hw = w / 2, hd = d / 2;
+    const corners = [
+      [x - hw, y, z - hd], [x + hw, y, z - hd], [x + hw, y, z + hd], [x - hw, y, z + hd],
+      [x - hw, y + h, z - hd], [x + hw, y + h, z - hd], [x + hw, y + h, z + hd], [x - hw, y + h, z + hd]
+    ].map(([px, py, pz]) => proj(px, py, pz));
+    const faces = [
+      { idx: [4,5,6,7], col: cTop },
+      { idx: [0,1,5,4], col: cSideA },
+      { idx: [1,2,6,5], col: cSideB },
+      { idx: [2,3,7,6], col: cSideA },
+      { idx: [3,0,4,7], col: cSideB }
+    ];
+    return faces.map((f) => {
+      const pts = f.idx.map((i) => corners[i]);
+      const depth = pts.reduce((s, p) => s + p.depth, 0) / pts.length;
+      return { pts, col: f.col, depth };
+    });
+  }
+
+  function draw(now) {
+    const t = now * 0.001;
+    // Sky gradient
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    if (night) { sky.addColorStop(0, "#0b1322"); sky.addColorStop(1, "#1b2c44"); }
+    else { sky.addColorStop(0, "#bcd9ea"); sky.addColorStop(1, "#e7eff2"); }
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    const wall = night ? "#c8cdd4" : "#f4f1ea";
+    const wallShade = night ? "#9da5b2" : "#dfd9cc";
+    const roof = night ? "#283342" : "#3f4c5c";
+    const roofShade = night ? "#1b232e" : "#2f3945";
+    const groundCol = night ? "#3b4752" : "#c7c4b8";
+    const waterCol = night ? "#1d4460" : "#5e9eb8";
+
+    const list = [];
+    // Base courtyard platform
+    list.push(...boxFaces(0, -0.5, 0, 10, 0.5, 10, groundCol, "#2e3640", "#242b33"));
+    // Central pond (slightly above platform)
+    const pondPts = [[-2.4,0.02,-2.2],[2.4,0.02,-2.2],[2.4,0.02,2.2],[-2.4,0.02,2.2]].map(([a,b,c]) => proj(a,b,c));
+    list.push({ pts: pondPts, col: waterCol, depth: 0.01, isPond: true });
+    // Stone bridge across pond
+    list.push(...boxFaces(0, 0.05, 0, 4.8, 0.25, 1.0, night ? "#8d96a0" : "#b8b4a8", "#6d757e", "#5a626b"));
+    // Main Jiangnan Hall (back)
+    list.push(...boxFaces(0, 0, -3.7, 7.6, 2.2, 2.1, wall, wall, wallShade));
+    list.push(...boxFaces(0, 2.2, -3.7, 8.4, 0.45, 2.8, roof, roof, roofShade));
+    list.push(...boxFaces(0, 2.65, -3.7, 7.0, 0.45, 1.8, roof, roofShade, roof));
+    // Left gallery wall
+    list.push(...boxFaces(-4.3, 0, 0.8, 0.6, 1.7, 6.4, wall, wall, wallShade));
+    list.push(...boxFaces(-4.3, 1.7, 0.8, 1.1, 0.3, 6.8, roof, roof, roofShade));
+    // Right pavilion
+    list.push(...boxFaces(3.8, 0, 2.5, 2.0, 1.8, 2.0, wall, wall, wallShade));
+    list.push(...boxFaces(3.8, 1.8, 2.5, 2.6, 0.4, 2.6, roof, roof, roofShade));
+
+    list.sort((a, b) => a.depth - b.depth);
+    for (const f of list) {
+      poly(f.pts, f.col, "rgba(0,0,0,0.08)");
+      if (f.isPond) {
+        // Pond ripples
+        ctx.strokeStyle = night ? "rgba(170,220,255,0.4)" : "rgba(255,255,255,0.55)";
+        ctx.lineWidth = 1.2;
+        for (const r of ripples) {
+          const p = proj(r.x, 0.04, r.z);
+          const rad = ((t * 18 + r.ph * 14) % 28);
+          ctx.globalAlpha = 1 - rad / 28;
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, rad, rad * 0.55, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    // Warm lanterns under eaves
+    for (const [lx, ly, lz] of [[-2.4, 1.9, -2.5], [0, 1.9, -2.5], [2.4, 1.9, -2.5], [3.0, 1.6, 2.5]]) {
+      const p = proj(lx, ly, lz);
+      if (night) {
+        const g = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, 28);
+        g.addColorStop(0, "rgba(255, 196, 86, 0.85)");
+        g.addColorStop(1, "rgba(255, 140, 40, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 28, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#e03e2d";
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, 5, 7, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Slanted fine rain
+    if (raining) {
+      ctx.strokeStyle = night ? "rgba(195, 220, 255, 0.32)" : "rgba(95, 125, 150, 0.28)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const d of rainDrops) {
+        d.y = (d.y + d.spd * 0.025) % 1;
+        d.x = (d.x - d.spd * 0.005 + 1) % 1;
+        const rx = d.x * W, ry = d.y * H;
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - 5, ry + 16);
+      }
+      ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

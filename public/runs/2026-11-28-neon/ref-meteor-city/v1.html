@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meteor Hitting a City</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1c2838; font-family: system-ui, sans-serif; }
+  button {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: #ff6b35; color: #fff; border: none; border-radius: 999px;
+    padding: 8px 18px; font-weight: 700; cursor: pointer;
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<button id="replay">Replay Impact</button>
+<script>
+(() => {
+  const scene = new THREE.Scene();
+  const skyNormal = new THREE.Color(0x6b93bd);
+  const skyImpact = new THREE.Color(0x5a2a22);
+  scene.background = skyNormal.clone();
+  scene.fog = new THREE.Fog(0x6b93bd, 30, 120);
+
+  const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 220);
+  const baseCamPos = new THREE.Vector3(26, 20, 32);
+  camera.position.copy(baseCamPos);
+  camera.lookAt(0, 4, 0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  document.body.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const sun = new THREE.DirectionalLight(0xfff1d6, 0.85);
+  sun.position.set(24, 38, 22);
+  scene.add(sun);
+
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(180, 180),
+    new THREE.MeshLambertMaterial({ color: 0x3b424c })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  scene.add(ground);
+
+  // City buildings
+  const buildings = [];
+  for (let gx = -5; gx <= 5; gx++) {
+    for (let gz = -5; gz <= 5; gz++) {
+      if (gx === 0 && gz === 0) continue;
+      const h = 3 + ((Math.abs(gx * 17 + gz * 31) % 10) * 1.15);
+      const col = 0x5c6b7a + ((Math.abs(gx + gz) % 3) * 0x101012);
+      const mat = new THREE.MeshLambertMaterial({ color: col });
+      const b = new THREE.Mesh(new THREE.BoxGeometry(2.2, h, 2.2), mat);
+      b.position.set(gx * 3.4, h / 2, gz * 3.4);
+      b.userData = { h, origCol: col, dist: Math.hypot(gx * 3.4, gz * 3.4) };
+      scene.add(b);
+      buildings.push(b);
+    }
+  }
+
+  // Meteor + glow + shockwave
+  const meteor = new THREE.Mesh(
+    new THREE.DodecahedronGeometry(2.2, 1),
+    new THREE.MeshStandardMaterial({ color: 0x5c2c16, emissive: 0xff5a1f, emissiveIntensity: 1.4 })
+  );
+  scene.add(meteor);
+
+  const fireball = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 24, 24),
+    new THREE.MeshBasicMaterial({ color: 0xff8c2b, transparent: true, opacity: 0 })
+  );
+  scene.add(fireball);
+
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.8, 1.35, 40),
+    new THREE.MeshBasicMaterial({ color: 0xffc864, side: THREE.DoubleSide, transparent: true, opacity: 0 })
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.25;
+  scene.add(ring);
+
+  let t = 0, impacted = false;
+  function reset() {
+    t = 0; impacted = false;
+    meteor.visible = true;
+    fireball.material.opacity = 0;
+    ring.material.opacity = 0;
+    scene.background.copy(skyNormal);
+    scene.fog.color.copy(skyNormal);
+    for (const b of buildings) {
+      b.scale.set(1, 1, 1);
+      b.rotation.set(0, 0, 0);
+      b.position.y = b.userData.h / 2;
+      b.material.color.setHex(b.userData.origCol);
+    }
+  }
+  document.getElementById("replay").onclick = reset;
+
+  window.addEventListener("resize", () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, clock.getDelta());
+    t += dt;
+
+    if (t < 3.2) {
+      const p = t / 3.2;
+      meteor.position.set(28 * (1 - p), 40 * (1 - p) + 1.2, -16 * (1 - p));
+      meteor.rotation.x += dt * 3;
+      meteor.rotation.y += dt * 2.2;
+    } else {
+      if (!impacted) {
+        impacted = true;
+        meteor.visible = false;
+        for (const b of buildings) {
+          if (b.userData.dist < 11) {
+            const dmg = 1 - b.userData.dist / 12;
+            b.scale.y = Math.max(0.25, 1 - dmg * 0.72);
+            b.position.y = (b.userData.h * b.scale.y) / 2;
+            b.rotation.z = (b.position.x > 0 ? -1 : 1) * dmg * 0.35;
+            b.material.color.setHex(0x2c2422);
+          }
+        }
+      }
+      const et = t - 3.2;
+      const shake = Math.max(0, 1 - et * 1.4) * 1.1;
+      camera.position.set(
+        baseCamPos.x + (Math.random() - 0.5) * shake,
+        baseCamPos.y + (Math.random() - 0.5) * shake,
+        baseCamPos.z + (Math.random() - 0.5) * shake
+      );
+      camera.lookAt(0, 4, 0);
+
+      scene.background.lerp(skyImpact, Math.min(1, dt * 1.5));
+      scene.fog.color.copy(scene.background);
+
+      fireball.scale.setScalar(1 + et * 9);
+      fireball.material.opacity = Math.max(0, 0.85 - et * 0.45);
+      ring.scale.setScalar(1 + et * 18);
+      ring.material.opacity = Math.max(0, 0.9 - et * 0.4);
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>

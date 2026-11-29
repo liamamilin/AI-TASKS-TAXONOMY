@@ -1,0 +1,9 @@
+{
+  "direct": {
+    "people": 12
+  },
+  "derived": {
+    "total": 36,
+    "restock": 26
+  }
+}

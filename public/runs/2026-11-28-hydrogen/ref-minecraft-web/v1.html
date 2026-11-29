@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Web — Hydrogen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#88ccf1;font-family:system-ui;} .tip{position:fixed;top:10px;left:10px;background:rgba(0,0,0,0.65);color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<div class="tip">WASD/Arrows: Move · Drag: Look · Click: Break</div>
+<script>
+(() => {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x88ccf1);
+  const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.1, 100);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  document.body.appendChild(renderer.domElement);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+  const dir = new THREE.DirectionalLight(0xfff5df, 0.7); dir.position.set(18, 30, 14); scene.add(dir);
+
+  function tex(cols) {
+    const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d");
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { g.fillStyle = cols[(x * 5 + y * 11) % cols.length]; g.fillRect(x, y, 1, 1); }
+    const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; return t;
+  }
+  const mats = {
+    grass: new THREE.MeshLambertMaterial({ map: tex(["#58a844", "#4d983a", "#67b852"]) }),
+    sand: new THREE.MeshLambertMaterial({ map: tex(["#ebd28a", "#e0c272"]) }),
+    water: new THREE.MeshLambertMaterial({ map: tex(["#2b89c6", "#3598d6"]), transparent: true, opacity: 0.76 }),
+    stone: new THREE.MeshLambertMaterial({ map: tex(["#848a90", "#73797f"]) })
+  };
+  const geo = new THREE.BoxGeometry(1, 1, 1), solid = [];
+  for (let x = -10; x <= 10; x++) for (let z = -10; z <= 10; z++) {
+    const d = Math.hypot(x - 2, z - 2);
+    if (d < 3.6) {
+      const s = new THREE.Mesh(geo, mats.sand); s.position.set(x, -1, z); scene.add(s);
+      const w = new THREE.Mesh(geo, mats.water); w.position.set(x, 0, z); scene.add(w);
+    } else if (d < 5.2) {
+      const s = new THREE.Mesh(geo, mats.sand); s.position.set(x, 0, z); scene.add(s); solid.push(s);
+    } else {
+      const h = (Math.abs(x) + Math.abs(z)) % 4 === 0 ? 1 : 0;
+      if (h) { const st = new THREE.Mesh(geo, mats.stone); st.position.set(x, 0, z); scene.add(st); solid.push(st); }
+      const g = new THREE.Mesh(geo, mats.grass); g.position.set(x, h, z); scene.add(g); solid.push(g);
+    }
+  }
+  const p = { x: -3, y: 2.8, z: 7, yaw: -0.48, pitch: -0.22 };
+  const keys = new Set();
+  addEventListener("keydown", (e) => keys.add(e.code));
+  addEventListener("keyup", (e) => keys.delete(e.code));
+  let drag = false, lx = 0, ly = 0;
+  renderer.domElement.addEventListener("pointerdown", (e) => { drag = true; lx = e.clientX; ly = e.clientY; });
+  addEventListener("pointerup", () => drag = false);
+  addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    p.yaw -= (e.clientX - lx) * 0.004; p.pitch = Math.max(-1.2, Math.min(1.2, p.pitch - (e.clientY - ly) * 0.004));
+    lx = e.clientX; ly = e.clientY;
+  });
+  const ray = new THREE.Raycaster();
+  renderer.domElement.addEventListener("click", () => {
+    ray.setFromCamera(new THREE.Vector2(0, 0), camera);
+    const hits = ray.intersectObjects(solid);
+    if (hits.length && hits[0].distance < 6) { scene.remove(hits[0].object); solid.splice(solid.indexOf(hits[0].object), 1); }
+  });
+  addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+  const clk = new THREE.Clock();
+  (function loop() {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, clk.getDelta()), sp = 5 * dt;
+    if (keys.has("KeyW") || keys.has("ArrowUp")) { p.x -= Math.sin(p.yaw) * sp; p.z -= Math.cos(p.yaw) * sp; }
+    if (keys.has("KeyS") || keys.has("ArrowDown")) { p.x += Math.sin(p.yaw) * sp; p.z += Math.cos(p.yaw) * sp; }
+    if (keys.has("KeyA") || keys.has("ArrowLeft")) { p.x -= Math.cos(p.yaw) * sp; p.z += Math.sin(p.yaw) * sp; }
+    if (keys.has("KeyD") || keys.has("ArrowRight")) { p.x += Math.cos(p.yaw) * sp; p.z -= Math.sin(p.yaw) * sp; }
+    camera.position.set(p.x, p.y, p.z);
+    camera.rotation.order = "YXZ"; camera.rotation.y = p.yaw; camera.rotation.x = p.pitch;
+    renderer.render(scene, camera);
+  })();
+})();
+</script>
+</body>
+</html>

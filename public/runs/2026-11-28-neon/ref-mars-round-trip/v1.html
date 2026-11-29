@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earth-Mars Round Trip 3D</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { overflow: hidden; background: #04070f; color: #e2ecff; font-family: system-ui, sans-serif; }
+  .hud {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(12, 18, 32, 0.85); border: 1px solid #2b3f66; border-radius: 999px;
+    padding: 8px 18px; display: flex; gap: 14px; align-items: center; font-size: 13px;
+  }
+  button {
+    background: #1d3557; color: #fff; border: 1px solid #457b9d;
+    border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+<div class="hud">
+  <span id="phase">Outbound: Earth → Mars</span>
+  <span id="day">Mission Day 0</span>
+  <button id="replay">Restart</button>
+</div>
+<script>
+(() => {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x04070f);
+
+  const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 300);
+  camera.position.set(0, 26, 30);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  document.body.appendChild(renderer.domElement);
+
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+
+  scene.add(new THREE.AmbientLight(0x88aacc, 0.65));
+  const sunLight = new THREE.PointLight(0xfff1c2, 2.2, 140);
+  scene.add(sunLight);
+
+  // Sun
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(2.2, 24, 24), new THREE.MeshBasicMaterial({ color: 0xffcc44 }));
+  scene.add(sun);
+
+  const rEarth = 10;
+  const rMars = 15.2;
+
+  function makeOrbit(r, color) {
+    const pts = [];
+    for (let i = 0; i <= 128; i++) {
+      const a = (i / 128) * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r));
+    }
+    return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.45 }));
+  }
+  scene.add(makeOrbit(rEarth, 0x3b82f6));
+  scene.add(makeOrbit(rMars, 0xe05a3a));
+
+  const earth = new THREE.Mesh(new THREE.SphereGeometry(0.95, 20, 20), new THREE.MeshStandardMaterial({ color: 0x2f80ed, roughness: 0.5 }));
+  const mars = new THREE.Mesh(new THREE.SphereGeometry(0.72, 20, 20), new THREE.MeshStandardMaterial({ color: 0xd95338, roughness: 0.7 }));
+  const ship = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.0, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  scene.add(earth, mars, ship);
+
+  // Trail line
+  const maxTrail = 220;
+  const trailPos = new Float32Array(maxTrail * 3);
+  const trailGeo = new THREE.BufferGeometry();
+  trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPos, 3));
+  const trailLine = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color: 0x38f2b5 }));
+  scene.add(trailLine);
+
+  const wEarth = (Math.PI * 2) / 365.25;
+  const wMars = (Math.PI * 2) / 687.0;
+  // Mission timeline (days): 0-259 Outbound, 259-714 Mars Surface Wait, 714-973 Return
+  const T_OUT = 259, T_WAIT = 455, T_RET = 259, T_TOTAL = T_OUT + T_WAIT + T_RET;
+
+  // Compute initial Mars phase so Mars arrives at angle PI at day 259
+  const marsAngle0 = Math.PI - wMars * T_OUT;
+
+  let day = 0, trailCount = 0;
+  const phaseEl = document.getElementById("phase");
+  const dayEl = document.getElementById("day");
+
+  function reset() { day = 0; trailCount = 0; trailGeo.setDrawRange(0, 0); }
+  document.getElementById("replay").onclick = reset;
+
+  function planetPos(r, a) { return new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r); }
+
+  window.addEventListener("resize", () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, clock.getDelta());
+    day += dt * 55;
+    if (day > T_TOTAL + 80) reset();
+
+    const aE = wEarth * day;
+    const aM = marsAngle0 + wMars * day;
+    const pE = planetPos(rEarth, aE);
+    const pM = planetPos(rMars, aM);
+    earth.position.copy(pE);
+    mars.position.copy(pM);
+
+    const pShip = new THREE.Vector3();
+    if (day <= T_OUT) {
+      phaseEl.textContent = "Phase 1: Outbound Transfer (Earth → Mars)";
+      const u = day / T_OUT;
+      const pStart = planetPos(rEarth, 0);
+      const pEnd = planetPos(rMars, Math.PI);
+      const r = rEarth + (rMars - rEarth) * u;
+      const ang = u * Math.PI;
+      pShip.set(Math.cos(ang) * r, Math.sin(u * Math.PI) * 2.2, Math.sin(ang) * r);
+    } else if (day <= T_OUT + T_WAIT) {
+      phaseEl.textContent = "Phase 2: Mars Surface Stay (Waiting for Return Window)";
+      pShip.copy(pM).add(new THREE.Vector3(0, 0.9, 0));
+    } else if (day <= T_TOTAL) {
+      phaseEl.textContent = "Phase 3: Return Transfer (Mars → Earth)";
+      const u = (day - T_OUT - T_WAIT) / T_RET;
+      const aDepart = marsAngle0 + wMars * (T_OUT + T_WAIT);
+      const aArrive = wEarth * T_TOTAL;
+      const deltaA = ((aArrive - aDepart) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const ang = aDepart + deltaA * u;
+      const r = rMars + (rEarth - rMars) * u;
+      pShip.set(Math.cos(ang) * r, Math.sin(u * Math.PI) * 2.2, Math.sin(ang) * r);
+    } else {
+      phaseEl.textContent = "Mission Complete: Landed Back on Earth";
+      pShip.copy(pE).add(new THREE.Vector3(0, 1.1, 0));
+    }
+
+    ship.position.copy(pShip);
+    if (trailCount < maxTrail) {
+      trailPos[trailCount * 3] = pShip.x;
+      trailPos[trailCount * 3 + 1] = pShip.y;
+      trailPos[trailCount * 3 + 2] = pShip.z;
+      trailCount++;
+      trailGeo.attributes.position.needsUpdate = true;
+      trailGeo.setDrawRange(0, trailCount);
+    }
+    dayEl.textContent = `Day ${Math.min(T_TOTAL, Math.floor(day))} / ${T_TOTAL}`;
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>

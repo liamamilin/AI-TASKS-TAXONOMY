@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>口袋资料夹 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f5f3ff; font-family: system-ui; }
+  main { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 14px; }
+  .note { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>口袋资料夹找回器</h1>
+    <input id="q" placeholder="搜索..."> <select id="tg"><option>全部</option><option>活动</option><option>库存</option><option>规则</option></select>
+    <button id="dl">下载 results.json</button>
+  </section>
+  <section class="card"><h2>命中</h2><div id="hits"></div></section>
+  <section class="card"><h2>钉住（最多2条）</h2><div id="pins"></div></section>
+  <section class="card"><h2>全部原文</h2><div id="all"></div></section>
+</main>
+<script>
+(() => {
+  const NOTES = [
+    { id: "C1", tag: "活动", title: "纸船会", body: "周六 10:00 在蓝厅折纸。" },
+    { id: "C2", tag: "库存", title: "蓝纸", body: "蓝厅剩蓝纸12张，日期04-01。" },
+    { id: "C3", tag: "活动", title: "换书角", body: "周日 14:00 在黄厅交换旧书。" },
+    { id: "C4", tag: "规则", title: "纸船规则", body: "蓝厅纸船不可放入水池。" },
+    { id: "C5", tag: "库存", title: "彩笔", body: "黄厅有彩笔3盒。" },
+    { id: "C6", tag: "规则", title: "换书规则", body: "旧书不可夹带食品。" }
+  ];
+  const pins = []; let lat = null;
+  const mk = (n, btn) => {
+    const d = document.createElement("div"); d.className = "note";
+    const s = document.createElement("strong"); s.textContent = `${n.id} [${n.tag}] ${n.title}: `;
+    const p = document.createElement("span"); p.textContent = n.body; d.append(s, p);
+    if (btn) {
+      const b = document.createElement("button"); b.style.marginLeft = "8px";
+      b.textContent = pins.includes(n.id) ? "取下" : "钉住";
+      b.onclick = () => { const i = pins.indexOf(n.id); if (i >= 0) pins.splice(i, 1); else if (pins.length < 2) pins.push(n.id); render(); };
+      d.appendChild(b);
+    }
+    return d;
+  };
+  function render() {
+    const q = document.getElementById("q").value, tg = document.getElementById("tg").value;
+    const ts = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = NOTES.filter((n) => (tg === "全部" || n.tag === tg) && ts.every((t) => `${n.title} ${n.body}`.toLowerCase().includes(t)));
+    lat = { query: q, tag: tg, ids: hits.map((h) => h.id), notes: hits };
+    const hEl = document.getElementById("hits"); hEl.innerHTML = ""; hits.forEach((n) => hEl.appendChild(mk(n, true)));
+    const pEl = document.getElementById("pins"); pEl.innerHTML = ""; pins.map((id) => NOTES.find((n) => n.id === id)).forEach((n) => pEl.appendChild(mk(n, true)));
+    const aEl = document.getElementById("all"); aEl.innerHTML = ""; NOTES.forEach((n) => aEl.appendChild(mk(n, false)));
+  }
+  document.getElementById("q").oninput = render; document.getElementById("tg").onchange = render;
+  document.getElementById("dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(lat, null, 2)])); a.download = "results.json"; a.click(); };
+  render();
+})();
+</script>
+</body>
+</html>

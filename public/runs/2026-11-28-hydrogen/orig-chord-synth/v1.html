@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纸上和弦合成器 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; background: #f5f3ff; font-family: system-ui; padding: 16px; }
+  .box { width: min(100%, 660px); background: #fff; border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  canvas { width: 100%; height: 100px; background: #141024; border-radius: 8px; }
+  .pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pad { padding: 14px; border: 1px solid #c4b5fd; border-radius: 10px; background: #faf5ff; cursor: pointer; font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="box">
+  <h1>纸上和弦合成器</h1>
+  <canvas id="sc" width="620" height="100"></canvas>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+    <select id="wv"><option value="triangle">三角波</option><option value="sine">正弦波</option><option value="sawtooth">锯齿波</option></select>
+    <input id="flt" type="range" min="300" max="5000" value="1600">
+    <button id="lp">自动轮播</button>
+  </div>
+  <div class="pads" id="pads"></div>
+</main>
+<script>
+(() => {
+  const CH = [[261.6,329.6,392,493.9],[293.7,349.2,440,523.3],[329.6,392,493.9,587.3],[349.2,440,523.3,659.3],[392,493.9,587.3,698.5],[220,261.6,329.6,392],[246.9,293.7,349.2,440],[293.7,370,440,554.4]];
+  const NM = ["Cmaj7","Dm7","Em7","Fmaj7","G7","Am7","Bm7b5","Dmaj7"];
+  let ac = null, flt = null, an = null, arr = null;
+  function play(i) {
+    if (!ac) { ac = new (AudioContext || webkitAudioContext)(); flt = ac.createBiquadFilter(); flt.frequency.value = +document.getElementById("flt").value; an = ac.createAnalyser(); arr = new Uint8Array(an.frequencyBinCount); flt.connect(an); an.connect(ac.destination); }
+    const g = ac.createGain(); g.gain.setValueAtTime(0.18, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 1.1); g.connect(flt);
+    CH[i].forEach((f) => { const o = ac.createOscillator(); o.type = document.getElementById("wv").value; o.frequency.value = f; o.connect(g); o.start(); o.stop(ac.currentTime + 1.1); });
+  }
+  NM.forEach((n, i) => { const b = document.createElement("button"); b.className = "pad"; b.textContent = `${i + 1}. ${n}`; b.onclick = () => play(i); document.getElementById("pads").appendChild(b); });
+  addEventListener("keydown", (e) => { const i = +e.key - 1; if (i >= 0 && i < 8) play(i); });
+  document.getElementById("flt").oninput = (e) => { if (flt) flt.frequency.value = +e.target.value; };
+  let tm = null, st = 0; document.getElementById("lp").onclick = () => { if (tm) { clearInterval(tm); tm = null; } else tm = setInterval(() => play([0, 5, 1, 4][st++ % 4]), 1000); };
+  const ctx = document.getElementById("sc").getContext("2d");
+  (function draw() {
+    ctx.fillStyle = "#141024"; ctx.fillRect(0, 0, 620, 100); ctx.strokeStyle = "#c084fc"; ctx.beginPath();
+    if (an) { an.getByteTimeDomainData(arr); arr.forEach((v, i) => { const x = (i / arr.length) * 620, y = (v / 255) * 100; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); }
+    else { ctx.moveTo(0, 50); ctx.lineTo(620, 50); }
+    ctx.stroke(); requestAnimationFrame(draw);
+  })();
+})();
+</script>
+</body>
+</html>

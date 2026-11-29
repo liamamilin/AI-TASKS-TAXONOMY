@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>照片改名先后悔药 · 只读对照页</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f6f7f9; color: #1e293b; font-family: system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: #fff; border: 1px solid #d8dee6; border-radius: 12px; padding: 16px; }
+  h1 { margin: 0 0 6px; font-size: 20px; }
+  h2 { margin: 0 0 8px; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
+  th { background: #f1f5f9; }
+  code { font-family: ui-monospace, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>照片改名先后悔药 · 执行对照（合成沙盒文件）</h1>
+    <p style="margin:0;font-size:14px;">所有操作仅限于 <code>sandbox/</code> 目录。初始冲突计划被全批拦截，修复后仅改名 IMG_01/IMG_02，撤销后三个文件恢复原路径与原 SHA-256 字节。</p>
+  </section>
+  <section class="card">
+    <h2>阶段对比</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>阶段</th><th>动作</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr><td>1. 冲突计划</td><td>IMG_01 与 IMG_02 均映射到 2026-04-01_cloud.jpg</td><td>同时报告 duplicate_target 与 occupied_target，整批拦截，3 个文件未动</td></tr>
+          <tr><td>2. 越界探针</td><td>测试 from=../outside.jpg 与无效日期</td><td>直接拒绝，目录外无任何写入</td></tr>
+          <tr><td>3. 修复应用</td><td>IMG_01 → 2026-04-01_red.jpg；IMG_02 → 2026-04-01_blue.jpg</td><td>应用成功，2026-04-01_cloud.jpg 保持原位与原字节</td></tr>
+          <tr><td>4. 撤销恢复</td><td>执行 undo.json 逆向改名</td><td>全部恢复为 IMG_01.jpg、IMG_02.jpg、2026-04-01_cloud.jpg，SHA-256 与初态完全一致</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

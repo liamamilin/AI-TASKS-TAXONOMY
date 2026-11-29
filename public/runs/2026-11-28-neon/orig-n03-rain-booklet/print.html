@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雨天集市 · 两页 A5 信息册</title>
+<style>
+  @page { size: A5 portrait; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: #edeae2; color: #1c2228;
+    font-family: system-ui, -apple-system, sans-serif; line-height: 1.55;
+  }
+  .toolbar {
+    max-width: 148mm; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center;
+    background: #fff; border: 1px solid #d5cfc2; border-radius: 10px; padding: 8px 12px; font-size: 13px;
+  }
+  .toolbar button {
+    padding: 6px 12px; border-radius: 6px; border: 1px solid #2b5876; background: #2b5876; color: #fff; cursor: pointer;
+  }
+  .sheet {
+    width: min(100%, 148mm);
+    min-height: 190mm;
+    margin: 0 auto 16px;
+    background: #fff;
+    padding: 10mm;
+    border: 1px solid #d8d3c8;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tag { font-size: 11px; letter-spacing: 0.08em; color: #5b6672; border-bottom: 1px solid #d8dee6; padding-bottom: 6px; margin-bottom: 10px; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  h2 { margin: 12px 0 6px; font-size: 15px; border-left: 3px solid #2b5876; padding-left: 8px; }
+  .meta { font-size: 13px; background: #f4f7fa; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+  .station { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+  .station strong { display: block; margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { border: 1px solid #d8dee6; padding: 7px 8px; text-align: left; }
+  th { background: #f1f5f9; }
+  .foot { font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 6px; margin-top: 12px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none !important; }
+    .sheet {
+      width: auto; min-height: auto; height: 190mm;
+      margin: 0; padding: 0; border: none; box-shadow: none;
+      page-break-after: always; break-after: page;
+    }
+    .sheet:last-of-type { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span>A5 竖版两页小册（148×210mm，边距 10mm）</span>
+  <button type="button" onclick="window.print()">打印 / 导出 PDF</button>
+</div>
+
+<section class="sheet">
+  <div>
+    <div class="tag">虚构活动示例 · 第 1 页 / 共 2 页 · 公众导览</div>
+    <h1>雨天集市</h1>
+    <div class="meta">
+      <div><strong>日期：</strong>2026年4月12日</div>
+      <div><strong>公众开放：</strong>13:00–17:00</div>
+      <div><strong>地点：</strong>纸船厅（虚构地点）</div>
+      <div><strong>入场：</strong>免费，不需预约</div>
+    </div>
+    <h2>三大活动站点</h2>
+    <div class="station">
+      <strong>修伞角（13:00–15:00）</strong>
+      <div>仅演示，不接收真实维修。</div>
+    </div>
+    <div class="station">
+      <strong>纸花桌（14:00–16:30）</strong>
+      <div>材料共 30 份，先到先取。</div>
+    </div>
+    <div class="station">
+      <strong>安静交换架（13:00–17:00）</strong>
+      <div>不收食品。</div>
+    </div>
+    <h2>雨天安排</h2>
+    <p style="font-size:13px;margin:0;">全程室内照常；不要在门外排队。</p>
+  </div>
+  <div class="foot">虚构活动示例 · 公众导览页</div>
+</section>
+
+<section class="sheet">
+  <div>
+    <div class="tag">虚构活动示例 · 第 2 页 / 共 2 页 · 摊主工作单</div>
+    <h1>摊主当日流程</h1>
+    <p style="font-size:13px;margin:0 0 8px;">地点：纸船厅（虚构地点） · 日期：2026年4月12日</p>
+    <table>
+      <thead><tr><th>时点</th><th>工作事项</th></tr></thead>
+      <tbody>
+        <tr><td>12:20</td><td>摊主入场布置</td></tr>
+        <tr><td>12:50</td><td>通道检查，保持 1.2 米</td></tr>
+        <tr><td>17:00</td><td>停止交换</td></tr>
+        <tr><td>17:20</td><td>清点并离场</td></tr>
+      </tbody>
+    </table>
+    <h2>现场执行要点</h2>
+    <ul style="font-size:13px;padding-left:18px;margin:6px 0 0;">
+      <li>雨天全程室内照常，请提醒来宾不要在门外排队。</li>
+      <li>修伞角仅作演示，不接收真实维修；安静交换架不收食品。</li>
+      <li>纸花桌材料共 30 份，发完即止。</li>
+    </ul>
+  </div>
+  <div class="foot">虚构活动示例 · 摊主工作单（未列虚构联系人）</div>
+</section>
+</body>
+</html>

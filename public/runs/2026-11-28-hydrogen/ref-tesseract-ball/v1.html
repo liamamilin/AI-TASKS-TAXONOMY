@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesseract Ball — Hydrogen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0a0814;}canvas{display:block;width:100vw;height:100vh;}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(() => {
+  const c = document.getElementById("c"), ctx = c.getContext("2d");
+  let W = 0, H = 0;
+  const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  addEventListener("resize", resize); resize();
+  const vs = Array.from({ length: 16 }, (_, i) => [i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1, i & 8 ? 1 : -1]);
+  const edges = [];
+  for (let i = 0; i < 16; i++) for (let b = 0; b < 4; b++) { const j = i ^ (1 << b); if (i < j) edges.push([i, j, b === 3]); }
+  let axw = 0, ayz = 0, p = [0.2, -0.1, 0.15, -0.05], v = [1.2, 1.05, -0.9, 1.1], last = performance.now();
+  function proj(v4) {
+    let [x, y, z, w] = v4;
+    let ca = Math.cos(axw), sa = Math.sin(axw); [x, w] = [x * ca - w * sa, x * sa + w * ca];
+    let cb = Math.cos(ayz), sb = Math.sin(ayz); [y, z] = [y * cb - z * sb, y * sb + z * cb];
+    const s4 = 3.0 / (3.0 - w), s3 = 4.0 / (4.0 - z * s4), sc = Math.min(W, H) * 0.24;
+    return { x: W / 2 + x * s4 * s3 * sc, y: H / 2 + y * s4 * s3 * sc, s: s4 * s3 };
+  }
+  function loop(now) {
+    const dt = Math.min(0.033, (now - last) / 1000); last = now;
+    axw += dt * 0.78; ayz += dt * 0.52;
+    for (let k = 0; k < 4; k++) { p[k] += v[k] * dt; if (p[k] > 0.86 || p[k] < -0.86) { p[k] = Math.sign(p[k]) * 0.86; v[k] *= -1; } }
+    ctx.fillStyle = "rgba(10,8,20,0.35)"; ctx.fillRect(0, 0, W, H);
+    const pts = vs.map(proj);
+    for (const [i, j, isW] of edges) {
+      ctx.strokeStyle = isW ? "rgba(232,121,249,0.75)" : "rgba(139,92,246,0.75)";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+    }
+    const bp = proj(p);
+    ctx.fillStyle = "#34d399"; ctx.beginPath(); ctx.arc(bp.x, bp.y, Math.max(6, 11 * bp.s), 0, 6.283); ctx.fill();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

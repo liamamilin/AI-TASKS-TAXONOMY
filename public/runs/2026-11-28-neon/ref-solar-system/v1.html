@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar System Simulation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #050812; color: #e2ecf8; overflow: hidden; font-family: system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .hud {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(12, 18, 32, 0.82); border: 1px solid #2b3c5e; border-radius: 999px;
+    padding: 7px 16px; display: flex; gap: 14px; align-items: center; font-size: 13px;
+  }
+  button {
+    background: #1e2f4d; color: #fff; border: 1px solid #3c588a;
+    border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <button id="toggle">Pause</button>
+  <label>Speed <input id="speed" type="range" min="0.2" max="5" step="0.1" value="1"></label>
+  <span id="days">Day 0</span>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  window.addEventListener("resize", resize);
+  resize();
+
+  const stars = Array.from({ length: 220 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + 0.3 }));
+
+  // Real orbital periods in Earth days
+  const planets = [
+    { name: "Mercury", period: 87.97,  orbit: 0.11, r: 4.0,  color: "#b7b2aa" },
+    { name: "Venus",   period: 224.70, orbit: 0.17, r: 6.2,  color: "#e6c37a" },
+    { name: "Earth",   period: 365.25, orbit: 0.24, r: 6.8,  color: "#4da3ff" },
+    { name: "Mars",    period: 686.98, orbit: 0.31, r: 5.2,  color: "#e06c4b" },
+    { name: "Jupiter", period: 4332.6, orbit: 0.43, r: 14.0, color: "#d8a472" },
+    { name: "Saturn",  period: 10759,  orbit: 0.56, r: 11.5, color: "#ebd08b", ring: true },
+    { name: "Uranus",  period: 30687,  orbit: 0.69, r: 8.2,  color: "#8de0ec" },
+    { name: "Neptune", period: 60190,  orbit: 0.81, r: 8.0,  color: "#4b7be5" }
+  ];
+
+  let paused = false, speed = 1, simDays = 0;
+  document.getElementById("toggle").onclick = (e) => {
+    paused = !paused;
+    e.target.textContent = paused ? "Resume" : "Pause";
+  };
+  document.getElementById("speed").oninput = (e) => { speed = parseFloat(e.target.value); };
+  const daysEl = document.getElementById("days");
+
+  let last = performance.now();
+  function draw(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!paused) simDays += dt * 48 * speed;
+    daysEl.textContent = `Day ${Math.floor(simDays)}`;
+
+    ctx.fillStyle = "#050812";
+    ctx.fillRect(0, 0, W, H);
+
+    for (const s of stars) {
+      ctx.fillStyle = "rgba(220,235,255,0.6)";
+      ctx.fillRect(s.x * W, s.y * H, s.r, s.r);
+    }
+
+    const cx = W / 2, cy = H / 2;
+    const maxR = Math.min(W, H) * 0.46;
+
+    // Sun
+    const sunG = ctx.createRadialGradient(cx, cy, 4, cx, cy, 42);
+    sunG.addColorStop(0, "#fffbe0");
+    sunG.addColorStop(0.45, "#ffc63b");
+    sunG.addColorStop(1, "rgba(255, 140, 20, 0)");
+    ctx.fillStyle = sunG;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 42, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Planets
+    for (const p of planets) {
+      const or = p.orbit * maxR;
+      ctx.strokeStyle = "rgba(140, 170, 220, 0.2)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, or, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const angle = (simDays / p.period) * Math.PI * 2;
+      const px = cx + Math.cos(angle) * or;
+      const py = cy + Math.sin(angle) * or;
+
+      if (p.ring) {
+        ctx.strokeStyle = "rgba(235, 210, 145, 0.72)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(px, py, p.r * 1.9, p.r * 0.7, -0.35, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(px, py, p.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(220, 232, 248, 0.85)";
+      ctx.font = "11px system-ui, sans-serif";
+      ctx.fillText(p.name, px + p.r + 5, py + 4);
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>折射玻璃球</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { overflow: hidden; background: #0c1220; font-family: system-ui, sans-serif; color: #e2ecf8; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
+  .bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(12, 18, 30, 0.82); border: 1px solid rgba(140, 180, 255, 0.3);
+    border-radius: 999px; padding: 7px 16px; display: flex; gap: 12px; align-items: center; font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="bar">
+  <span>拖动旋转视角</span>
+  <label>折射率 IOR <input id="ior" type="range" min="1.05" max="2.2" step="0.02" value="1.52"><span id="iorV">1.52</span></label>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById("gl");
+  const gl = canvas.getContext("webgl");
+  if (!gl) return;
+
+  const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+  const fs = `
+    precision highp float;
+    uniform vec2 u_res;
+    uniform float u_time;
+    uniform vec2 u_rot;
+    uniform float u_ior;
+
+    vec3 envColor(vec3 ro, vec3 rd){
+      if(rd.y < -0.001){
+        float t = (-1.1 - ro.y) / rd.y;
+        if(t > 0.0){
+          vec3 p = ro + rd * t;
+          float chk = mod(floor(p.x * 1.4) + floor(p.z * 1.4), 2.0);
+          vec3 base = mix(vec3(0.14, 0.17, 0.22), vec3(0.88, 0.85, 0.78), chk);
+          // Caustic highlight under orb
+          float d2 = dot(p.xz, p.xz);
+          float caustic = exp(-d2 * 1.35) * 0.95;
+          base += vec3(0.65, 0.82, 1.0) * caustic;
+          float fog = exp(-t * 0.055);
+          return mix(vec3(0.18, 0.26, 0.38), base, fog);
+        }
+      }
+      vec3 sky = mix(vec3(0.22, 0.36, 0.56), vec3(0.05, 0.09, 0.18), clamp(rd.y * 1.4, 0.0, 1.0));
+      vec3 sunDir = normalize(vec3(0.55, 0.65, 0.45));
+      sky += vec3(1.0, 0.92, 0.78) * pow(max(dot(rd, sunDir), 0.0), 48.0) * 1.6;
+      return sky;
+    }
+
+    vec2 intersectSphere(vec3 ro, vec3 rd, float r){
+      float b = dot(ro, rd);
+      float c = dot(ro, ro) - r * r;
+      float h = b * b - c;
+      if(h < 0.0) return vec2(-1.0);
+      h = sqrt(h);
+      return vec2(-b - h, -b + h);
+    }
+
+    void main(){
+      vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+      float yaw = u_rot.x + u_time * 0.18;
+      float pitch = clamp(u_rot.y, -0.5, 0.75);
+      vec3 ro = vec3(sin(yaw) * cos(pitch), sin(pitch) + 0.18, cos(yaw) * cos(pitch)) * 3.6;
+      vec3 f = normalize(-ro);
+      vec3 r = normalize(cross(f, vec3(0.0, 1.0, 0.0)));
+      vec3 u = cross(r, f);
+      vec3 rd = normalize(f * 1.45 + r * uv.x + u * uv.y);
+
+      vec2 hit = intersectSphere(ro, rd, 1.0);
+      vec3 col = envColor(ro, rd);
+      if(hit.x > 0.0){
+        vec3 p = ro + rd * hit.x;
+        vec3 n = normalize(p);
+        float fres = 0.04 + 0.96 * pow(1.0 - max(dot(-rd, n), 0.0), 5.0);
+        vec3 refl = envColor(p + n * 0.002, reflect(rd, n));
+
+        // RGB chromatic dispersion refraction (two surfaces)
+        vec3 refrCol = vec3(0.0);
+        float iors[3];
+        iors[0] = u_ior - 0.04; iors[1] = u_ior; iors[2] = u_ior + 0.04;
+        for(int ch = 0; ch < 3; ch++){
+          float eta = 1.0 / iors[ch];
+          vec3 rdIn = refract(rd, n, eta);
+          vec2 hit2 = intersectSphere(p + rdIn * 0.002, rdIn, 1.0);
+          vec3 p2 = p + rdIn * max(0.01, hit2.y);
+          vec3 n2 = -normalize(p2);
+          vec3 rdOut = refract(rdIn, n2, iors[ch]);
+          if(length(rdOut) < 0.01) rdOut = reflect(rdIn, n2);
+          vec3 cOut = envColor(p2 + rdOut * 0.002, rdOut);
+          if(ch == 0) refrCol.r = cOut.r;
+          else if(ch == 1) refrCol.g = cOut.g;
+          else refrCol.b = cOut.b;
+        }
+        col = mix(refrCol, refl, fres);
+      }
+      gl_FragColor = vec4(pow(col, vec3(0.9)), 1.0);
+    }
+  `;
+
+  function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "p");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, "u_res");
+  const uTime = gl.getUniformLocation(prog, "u_time");
+  const uRot = gl.getUniformLocation(prog, "u_rot");
+  const uIor = gl.getUniformLocation(prog, "u_ior");
+
+  let rot = [0.4, 0.18], down = false, lx = 0, ly = 0, ior = 1.52;
+  canvas.addEventListener("pointerdown", (e) => { down = true; lx = e.clientX; ly = e.clientY; });
+  window.addEventListener("pointerup", () => down = false);
+  window.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    rot[0] -= (e.clientX - lx) * 0.007;
+    rot[1] = Math.max(-0.45, Math.min(0.7, rot[1] + (e.clientY - ly) * 0.005));
+    lx = e.clientX; ly = e.clientY;
+  });
+  document.getElementById("ior").oninput = (e) => { ior = parseFloat(e.target.value); document.getElementById("iorV").textContent = ior.toFixed(2); };
+
+  function resize() { canvas.width = innerWidth; canvas.height = innerHeight; gl.viewport(0, 0, canvas.width, canvas.height); }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function frame(now) {
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, now * 0.001);
+    gl.uniform2f(uRot, rot[0], rot[1]);
+    gl.uniform1f(uIor, ior);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

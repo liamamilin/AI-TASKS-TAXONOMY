@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>离线字幕校时台</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f6f7f9; color: #1e293b; font-family: system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: #fff; border: 1px solid #d8dee6; border-radius: 12px; padding: 16px; }
+  h1 { margin: 0 0 8px; font-size: 20px; }
+  h2 { margin: 0 0 8px; font-size: 16px; }
+  textarea { width: 100%; min-height: 160px; font-family: ui-monospace, monospace; font-size: 13px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+  input[type="number"] { width: 110px; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  button { padding: 6px 12px; border-radius: 8px; border: 1px solid #2563eb; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+  button.ghost { background: #fff; color: #2563eb; }
+  .stage { background: #0f172a; color: #f8fafc; border-radius: 10px; padding: 18px; min-height: 82px; text-align: center; font-size: 16px; }
+  pre { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; overflow-x: auto; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>离线字幕校时台（合成 SRT 示例）</h1>
+    <textarea id="rawSrt"></textarea>
+    <div class="row">
+      <label>时间偏移 (ms)：<input id="deltaInput" type="number" value="-700" step="100"></label>
+      <button id="runBtn" type="button">重新校时</button>
+      <button id="dlSrt" class="ghost" type="button">下载 corrected.srt</button>
+      <button id="dlVtt" class="ghost" type="button">下载 corrected.vtt</button>
+      <button id="dlRep" class="ghost" type="button">下载 report.json</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>0–8 秒无视频游标演示（start ≤ t &lt; end）</h2>
+    <div class="row">
+      <input id="scrubber" type="range" min="0" max="8000" step="100" value="2200" style="flex:1;">
+      <strong id="timeReadout">2.2 s</strong>
+    </div>
+    <div class="stage" id="activeStage"></div>
+  </section>
+  <section class="card">
+    <h2>校时报告（丢弃与重叠，重叠只报告不擅改）</h2>
+    <pre id="reportPre"></pre>
+  </section>
+</main>
+<script>
+(() => {
+  const DEFAULT_SRT = "1\n00:00:00,100 --> 00:00:00,500\n片头\n\n2\n00:00:01,000 --> 00:00:03,000\n小纸船出发了\n\n3\n00:00:02,800 --> 00:00:04,000\n风把它吹向窗边\n\n4\n00:00:05,000 --> 00:00:07,000\n<i>这是原样文字</i>\n";
+
+  function parseMs(ts) {
+    const m = /(\d{2}):(\d{2}):(\d{2})[,.](\d{3})/.exec(ts.trim());
+    if (!m) return 0;
+    return (+m[1] * 3600 + +m[2] * 60 + +m[3]) * 1000 + +m[4];
+  }
+  function fmtMs(ms, sep) {
+    const h = Math.floor(ms / 3600000);
+    const mi = Math.floor((ms % 3600000) / 60000);
+    const s = Math.floor((ms % 60000) / 1000);
+    const r = ms % 1000;
+    return `${String(h).padStart(2,"0")}:${String(mi).padStart(2,"0")}:${String(s).padStart(2,"0")}${sep}${String(r).padStart(3,"0")}`;
+  }
+
+  let latest = { cues: [], srt: "", vtt: "", report: {} };
+
+  function process() {
+    const raw = document.getElementById("rawSrt").value;
+    const delta = Number(document.getElementById("deltaInput").value) || 0;
+    const blocks = raw.trim().split(/\r?\n\r?\n+/);
+    const kept = [];
+    const dropped = [];
+    blocks.forEach((b, idx) => {
+      const lines = b.split(/\r?\n/);
+      if (lines.length < 3) return;
+      const origId = Number(lines[0].trim()) || idx + 1;
+      const [sRaw, eRaw] = lines[1].split("-->");
+      const text = lines.slice(2).join("\n");
+      const start = Math.max(0, parseMs(sRaw) + delta);
+      const end = Math.max(0, parseMs(eRaw) + delta);
+      if (end <= start) {
+        dropped.push({ originalIndex: origId, text, reason: "修正后 end <= start" });
+      } else {
+        kept.push({ originalIndex: origId, start, end, text, order: idx });
+      }
+    });
+    kept.sort((a, b) => a.start - b.start || a.order - b.order);
+    const overlaps = [];
+    for (let i = 0; i < kept.length; i++) {
+      for (let j = i + 1; j < kept.length; j++) {
+        const ov = Math.min(kept[i].end, kept[j].end) - Math.max(kept[i].start, kept[j].start);
+        if (ov > 0) overlaps.push({ aOriginalIndex: kept[i].originalIndex, bOriginalIndex: kept[j].originalIndex, overlapMs: ov });
+      }
+    }
+    const srt = kept.map((c, i) => `${i + 1}\n${fmtMs(c.start, ",")} --> ${fmtMs(c.end, ",")}\n${c.text}`).join("\n\n") + "\n";
+    const vtt = "WEBVTT\n\n" + kept.map((c) => `${fmtMs(c.start, ".")} --> ${fmtMs(c.end, ".")}\n${c.text}`).join("\n\n") + "\n";
+    const report = { delta_ms: delta, keptCount: kept.length, dropped, overlaps, cues: kept.map((c, i) => ({ index: i + 1, originalIndex: c.originalIndex, startMs: c.start, endMs: c.end, text: c.text })) };
+    latest = { cues: kept, srt, vtt, report };
+    document.getElementById("reportPre").textContent = JSON.stringify(report, null, 2);
+    renderStage();
+  }
+
+  function renderStage() {
+    const t = Number(document.getElementById("scrubber").value);
+    document.getElementById("timeReadout").textContent = `${(t / 1000).toFixed(1)} s`;
+    const active = latest.cues.filter((c) => c.start <= t && t < c.end);
+    const stage = document.getElementById("activeStage");
+    stage.innerHTML = "";
+    if (!active.length) {
+      const p = document.createElement("p");
+      p.textContent = "（当前时刻无活动字幕）";
+      p.style.opacity = "0.6";
+      stage.appendChild(p);
+      return;
+    }
+    active.forEach((c) => {
+      const div = document.createElement("div");
+      div.textContent = c.text; // Plain text safe rendering
+      stage.appendChild(div);
+    });
+  }
+
+  function dl(name, txt, mime) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: mime }));
+    a.download = name;
+    a.click();
+  }
+
+  document.getElementById("rawSrt").value = DEFAULT_SRT;
+  document.getElementById("runBtn").onclick = process;
+  document.getElementById("scrubber").oninput = renderStage;
+  document.getElementById("dlSrt").onclick = () => dl("corrected.srt", latest.srt, "text/plain;charset=utf-8");
+  document.getElementById("dlVtt").onclick = () => dl("corrected.vtt", latest.vtt, "text/vtt;charset=utf-8");
+  document.getElementById("dlRep").onclick = () => dl("report.json", JSON.stringify(latest.report, null, 2), "application/json");
+  process();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "issues": [
+    {
+      "field": "id",
+      "replacedSourceLine": 2,
+      "keptSourceLine": 4,
+      "id": "A01"
+    },
+    {
+      "field": "date",
+      "original": "04/05/26",
+      "sourceLine": 5,
+      "id": "A03"
+    },
+    {
+      "field": "count",
+      "original": "",
+      "sourceLine": 5,
+      "id": "A03"
+    },
+    {
+      "field": "date",
+      "original": "2026-02-30",
+      "sourceLine": 6,
+      "id": "A04"
+    },
+    {
+      "field": "zone",
+      "original": "北门",
+      "sourceLine": 6,
+      "id": "A04"
+    },
+    {
+      "field": "count",
+      "original": "-1",
+      "sourceLine": 6,
+      "id": "A04"
+    }
+  ]
+}

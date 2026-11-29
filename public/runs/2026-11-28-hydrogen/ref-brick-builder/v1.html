@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Brick Builder — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { overflow: hidden; background: #ede9fe; font-family: system-ui; }
+  .bar { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid #c4b5fd; border-radius: 10px; padding: 6px 10px; display: flex; gap: 6px; align-items: center; }
+  button, select { padding: 5px 9px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; font-weight: 600; }
+  button.on { background: #7c3aed; color: #fff; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+<div class="bar">
+  <select id="sz"><option value="1,1">1x1</option><option value="2,2" selected>2x2</option><option value="4,2">4x2</option></select>
+  <input id="col" type="color" value="#7c3aed">
+  <button id="rot">Rotate</button>
+  <button id="mAdd" class="on">Place</button>
+  <button id="mDel">Remove</button>
+</div>
+<script>
+(() => {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xede9fe);
+  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200); camera.position.set(13, 13, 15);
+  const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(innerWidth, innerHeight); document.body.appendChild(renderer.domElement);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+  const dl = new THREE.DirectionalLight(0xffffff, 0.75); dl.position.set(14, 26, 16); scene.add(dl);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(16, 0.4, 16), new THREE.MeshLambertMaterial({ color: 0x4ca95c }));
+  base.position.y = -0.2; scene.add(base);
+  scene.add(new THREE.GridHelper(16, 16, 0x2f6b3a, 0x3b8548));
+
+  let rotQ = 0, mode = "add"; const bricks = [];
+  document.getElementById("rot").onclick = () => rotQ = (rotQ + 1) % 4;
+  const mAdd = document.getElementById("mAdd"), mDel = document.getElementById("mDel");
+  mAdd.onclick = () => { mode = "add"; mAdd.classList.add("on"); mDel.classList.remove("on"); };
+  mDel.onclick = () => { mode = "del"; mDel.classList.add("on"); mAdd.classList.remove("on"); };
+
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down = { x: 0, y: 0 };
+  renderer.domElement.onpointerdown = (e) => down = { x: e.clientX, y: e.clientY };
+  renderer.domElement.onpointerup = (e) => {
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return;
+    mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = -(e.clientY / innerHeight) * 2 + 1;
+    ray.setFromCamera(mouse, camera);
+    if (mode === "del") {
+      const hits = ray.intersectObjects(bricks);
+      if (hits.length) { scene.remove(hits[0].object); bricks.splice(bricks.indexOf(hits[0].object), 1); }
+      return;
+    }
+    const hits = ray.intersectObjects([base, ...bricks]);
+    if (!hits.length) return;
+    const [w0, d0] = document.getElementById("sz").value.split(",").map(Number);
+    const w = rotQ % 2 ? d0 : w0, d = rotQ % 2 ? w0 : d0;
+    const p = hits[0].point.clone().add(hits[0].face.normal.clone().multiplyScalar(0.5));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 1, d - 0.04), new THREE.MeshStandardMaterial({ color: document.getElementById("col").value }));
+    m.position.set(w % 2 ? Math.floor(p.x) + 0.5 : Math.round(p.x), Math.max(0.5, Math.floor(p.y) + 0.5), d % 2 ? Math.floor(p.z) + 0.5 : Math.round(p.z));
+    scene.add(m); bricks.push(m);
+  };
+  addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+  (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+})();
+</script>
+</body>
+</html>

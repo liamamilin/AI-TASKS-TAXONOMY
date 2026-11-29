@@ -44,10 +44,14 @@ export function modelsView() {
   const geminiRuns = runs.filter((r) => runModelKey(r) === "gemini")
   const lunaRuns = runs.filter((r) => runModelKey(r) === "luna")
   const solRuns = runs.filter((r) => runModelKey(r) === "sol62")
+  const neonRuns = runs.filter((r) => runModelKey(r) === "neon")
+  const hydrogenRuns = runs.filter((r) => runModelKey(r) === "hydrogen")
   const grokTasks = new Set(grokRuns.map((r) => r.taskId))
   const geminiTasks = new Set(geminiRuns.map((r) => r.taskId))
   const lunaTasks = new Set(lunaRuns.map((r) => r.taskId))
   const solTasks = new Set(solRuns.map((r) => r.taskId))
+  const neonTasks = new Set(neonRuns.map((r) => r.taskId))
+  const hydrogenTasks = new Set(hydrogenRuns.map((r) => r.taskId))
   const compareCount = taskList.filter((t) => new Set(runsForTask(t.id).map(runModelKey)).size >= 2).length
   const geminiOnlyCount = taskList.filter((t) => geminiTasks.has(t.id) && !grokTasks.has(t.id)).length
   const partialTaskCount = taskList.filter((t) => runsForTask(t.id).some((r) => r.status === "partial")).length
@@ -101,6 +105,8 @@ export function modelsView() {
       keys.has("gemini") && !keys.has("grok") ? "gemini-only" : "",
       keys.has("luna") ? "luna" : "",
       keys.has("sol62") ? "sol62" : "",
+      keys.has("neon") ? "neon" : "",
+      keys.has("hydrogen") ? "hydrogen" : "",
       hasPartial ? "partial" : "",
     ].filter(Boolean).join(" ")
     const searchBlob = `${task.id} ${task.title} ${kindLabel(task.kind)}`.toLowerCase()
@@ -163,6 +169,8 @@ export function modelsView() {
           <button type="button" class="chip" data-matrix-filter="gemini-only">待补 Grok <span class="chip-n">${geminiOnlyCount}</span></button>
           <button type="button" class="chip" data-matrix-filter="luna">GPT-6 Luna <span class="chip-n">${lunaTasks.size}</span></button>
           <button type="button" class="chip" data-matrix-filter="sol62">GPT-6.2 Sol <span class="chip-n">${solTasks.size}</span></button>
+          <button type="button" class="chip" data-matrix-filter="neon">Neon <span class="chip-n">${neonTasks.size}</span></button>
+          <button type="button" class="chip" data-matrix-filter="hydrogen">Hydrogen <span class="chip-n">${hydrogenTasks.size}</span></button>
           <button type="button" class="chip" data-matrix-filter="partial">含部分验证 <span class="chip-n">${partialTaskCount}</span></button>
         </div>
         <div class="search-tools">

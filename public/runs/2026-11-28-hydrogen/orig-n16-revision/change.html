@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小修订也得算数 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f5f3ff; font-family: system-ui; }
+  main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 14px; }
+  button { padding: 6px 12px; border-radius: 7px; border: 1px solid #6d28d9; background: #fff; color: #6d28d9; cursor: pointer; font-weight: 600; }
+  button.on { background: #6d28d9; color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>风筝纸工坊修订联动</h1>
+    <button id="bR" class="on">修订版</button> <button id="bO">原版</button>
+    人数 <input id="pp" type="number" min="0" value="12" style="width:60px;">
+    <button id="dlR">revised.json</button> <button id="dlL">change-log.json</button>
+  </section>
+  <section class="card" id="views"></section>
+</main>
+<script>
+(() => {
+  const ORIG = Object.freeze({ title: "风筝纸工坊", date: "2026-04-18", place: "云尾室", host_id: "HOST-SYN-01", people: 8, per: 3, stock: 10 });
+  let mode = "rev", revObj = null, logObj = null;
+  const spec = (rev, p) => {
+    const ppl = rev ? p : ORIG.people, tot = ppl * ORIG.per, buy = Math.max(0, tot - ORIG.stock);
+    const sch = rev ? ["签到 10:30–10:40", "制作 10:40–11:30", "收拾 11:30–11:40"] : ["签到 10:00–10:10", "制作 10:10–10:50", "收拾 10:50–11:00"];
+    return { ...ORIG, people: ppl, total_paper_needed: tot, paper_to_restock: buy, schedule: sch };
+  };
+  function render() {
+    const o = spec(false, ORIG.people); revObj = spec(true, Math.max(0, +document.getElementById("pp").value || 0));
+    const c = mode === "rev" ? revObj : o;
+    logObj = { direct: { people: revObj.people }, derived: { total: revObj.total_paper_needed, restock: revObj.paper_to_restock, schedule: revObj.schedule } };
+    document.getElementById("views").innerHTML = `<p><strong>公告：</strong>${c.title} · ${c.date} · ${c.place} · ${c.host_id} · ${c.people}人</p><p><strong>流程：</strong>${c.schedule.join(" / ")}</p><p><strong>物资：</strong>总需 ${c.total_paper_needed}，已有 ${c.stock}，需补 ${c.paper_to_restock}</p>`;
+  }
+  document.getElementById("bR").onclick = () => { mode = "rev"; document.getElementById("bR").className = "on"; document.getElementById("bO").className = ""; render(); };
+  document.getElementById("bO").onclick = () => { mode = "orig"; document.getElementById("bO").className = "on"; document.getElementById("bR").className = ""; render(); };
+  document.getElementById("pp").oninput = render;
+  const dl = (n, x) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(x, null, 2)])); a.download = n; a.click(); };
+  document.getElementById("dlR").onclick = () => dl("revised.json", revObj);
+  document.getElementById("dlL").onclick = () => dl("change-log.json", logObj);
+  render();
+})();
+</script>
+</body>
+</html>

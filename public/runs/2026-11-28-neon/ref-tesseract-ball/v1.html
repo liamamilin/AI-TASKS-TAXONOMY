@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ball Bouncing Inside a Rotating Tesseract</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #070b14; overflow: hidden; font-family: system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // 16 vertices of 4D hypercube [-1, 1]^4
+  const verts = [];
+  for (let i = 0; i < 16; i++) {
+    verts.push([
+      (i & 1) ? 1 : -1,
+      (i & 2) ? 1 : -1,
+      (i & 4) ? 1 : -1,
+      (i & 8) ? 1 : -1
+    ]);
+  }
+  // 32 edges (differ by 1 bit)
+  const edges = [];
+  for (let i = 0; i < 16; i++) {
+    for (let b = 0; b < 4; b++) {
+      const j = i ^ (1 << b);
+      if (i < j) edges.push([i, j, b === 3]);
+    }
+  }
+
+  let aXW = 0, aYZ = 0, aXZ = 0;
+  const ball = { p: [0.1, 0.2, -0.15, 0.05], v: [1.35, 0.92, -1.15, 0.84], r: 0.14 };
+  const trail = [];
+
+  function rot4(v, xw, yz, xz) {
+    let [x, y, z, w] = v;
+    let c = Math.cos(xw), s = Math.sin(xw);
+    [x, w] = [x * c - w * s, x * s + w * c];
+    c = Math.cos(yz); s = Math.sin(yz);
+    [y, z] = [y * c - z * s, y * s + z * c];
+    c = Math.cos(xz); s = Math.sin(xz);
+    [x, z] = [x * c - z * s, x * s + z * c];
+    return [x, y, z, w];
+  }
+
+  function project(v4) {
+    const [x, y, z, w] = rot4(v4, aXW, aYZ, aXZ);
+    const d4 = 3.1;
+    const s4 = d4 / (d4 - w);
+    const x3 = x * s4, y3 = y * s4, z3 = z * s4;
+    const d3 = 4.2;
+    const s3 = d3 / (d3 - z3);
+    const scale = Math.min(W, H) * 0.24;
+    return { x: W / 2 + x3 * s3 * scale, y: H / 2 + y3 * s3 * scale, scale: s4 * s3, w };
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.035, (now - last) / 1000);
+    last = now;
+    aXW += dt * 0.72;
+    aYZ += dt * 0.48;
+    aXZ += dt * 0.35;
+
+    const bound = 1 - ball.r;
+    for (let k = 0; k < 4; k++) {
+      ball.p[k] += ball.v[k] * dt;
+      if (ball.p[k] > bound) { ball.p[k] = bound; ball.v[k] *= -1; }
+      if (ball.p[k] < -bound) { ball.p[k] = -bound; ball.v[k] *= -1; }
+    }
+    trail.push([...ball.p]);
+    if (trail.length > 44) trail.shift();
+
+    ctx.fillStyle = "rgba(7, 11, 20, 0.35)";
+    ctx.fillRect(0, 0, W, H);
+
+    const pts = verts.map(project);
+    for (const [i, j, isW] of edges) {
+      ctx.beginPath();
+      ctx.moveTo(pts[i].x, pts[i].y);
+      ctx.lineTo(pts[j].x, pts[j].y);
+      ctx.strokeStyle = isW ? "rgba(167, 139, 250, 0.75)" : "rgba(56, 189, 248, 0.72)";
+      ctx.lineWidth = isW ? 1.8 : 2.1;
+      ctx.stroke();
+    }
+
+    // Ball trail
+    for (let i = 1; i < trail.length; i++) {
+      const p0 = project(trail[i - 1]), p1 = project(trail[i]);
+      const al = i / trail.length;
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(p1.x, p1.y);
+      ctx.strokeStyle = `rgba(255, 112, 82, ${al * 0.65})`;
+      ctx.lineWidth = 3 * al;
+      ctx.stroke();
+    }
+
+    // Ball
+    const bp = project(ball.p);
+    const br = Math.max(6, 12 * bp.scale);
+    const g = ctx.createRadialGradient(bp.x - 3, bp.y - 3, 1, bp.x, bp.y, br);
+    g.addColorStop(0, "#fff2e0");
+    g.addColorStop(0.5, "#ff7849");
+    g.addColorStop(1, "#c82848");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(bp.x, bp.y, br, 0, Math.PI * 2);
+    ctx.fill();
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

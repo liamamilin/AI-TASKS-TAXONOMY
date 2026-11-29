@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analog Clock 10:10 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; min-height: 100vh; background: #ffffff; display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  .dial { position: relative; width: min(82vw, 82vh, 340px); aspect-ratio: 1; border-radius: 50%; background: #ffffff; border: 7px solid #18181b; }
+  .n { position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px; display: grid; place-items: center; font-weight: 700; color: #18181b; transform: rotate(calc(var(--i) * 30deg)) translateY(calc(min(82vw, 82vh, 340px) * -0.37)) rotate(calc(var(--i) * -30deg)); }
+  .h, .m, .s { position: absolute; left: 50%; bottom: 50%; transform-origin: bottom center; border-radius: 99px; }
+  .h { width: 7px; height: 26%; margin-left: -3.5px; background: #18181b; transform: rotate(305deg); }
+  .m { width: 5px; height: 37%; margin-left: -2.5px; background: #27272a; transform: rotate(60deg); }
+  .s { width: 2px; height: 42%; margin-left: -1px; background: #dc2626; animation: sweep 60s linear infinite; }
+  .dot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #dc2626; }
+  @keyframes sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="dial" role="img" aria-label="10:10 analog clock">
+    <span class="n" style="--i:12">12</span><span class="n" style="--i:1">1</span><span class="n" style="--i:2">2</span><span class="n" style="--i:3">3</span>
+    <span class="n" style="--i:4">4</span><span class="n" style="--i:5">5</span><span class="n" style="--i:6">6</span><span class="n" style="--i:7">7</span>
+    <span class="n" style="--i:8">8</span><span class="n" style="--i:9">9</span><span class="n" style="--i:10">10</span><span class="n" style="--i:11">11</span>
+    <div class="h"></div><div class="m"></div><div class="s"></div><div class="dot"></div>
+  </div>
+</body>
+</html>

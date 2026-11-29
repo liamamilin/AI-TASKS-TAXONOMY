@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>点心摊看板 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f5f3ff; color: #1e1b4b; font-family: system-ui; }
+  main { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border: 1px solid #ddd6fe; border-radius: 12px; padding: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 6px; text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>点心摊剩余看板</h1>
+    <select id="df"><option value="all">全部</option><option value="2026-04-01">2026-04-01</option><option value="2026-04-02">2026-04-02</option></select>
+    <button id="dl">下载 summary.json</button>
+  </section>
+  <section class="card" id="sum"></section>
+  <section class="card" id="svgBox"></section>
+  <section class="card"><table id="tbl"><thead><tr><th>日期</th><th>品类</th><th>制作</th><th>售出</th></tr></thead><tbody></tbody></table></section>
+</main>
+<script>
+(() => {
+  const rows = [
+    { day: "2026-04-01", item: "月牙饼", made: 20, sold: 15 },
+    { day: "2026-04-01", item: "星星酥", made: 10, sold: 10 },
+    { day: "2026-04-02", item: "月牙饼", made: 12, sold: null },
+    { day: "2026-04-02", item: "星星酥", made: 16, sold: 12 }
+  ];
+  let latest = null;
+  function render() {
+    const f = document.getElementById("df").value;
+    const sc = f === "all" ? rows : rows.filter((r) => r.day === f);
+    const byItem = ["月牙饼", "星星酥"].map((name) => {
+      const ls = sc.filter((r) => r.item === name);
+      let made = 0, km = 0, ks = 0, miss = 0;
+      ls.forEach((r) => { made += r.made; if (r.sold === null || r.sold === "") miss++; else { km += r.made; ks += Number(r.sold); } });
+      const left = km > 0 ? km - ks : null;
+      return { item: name, totalMade: made, knownSold: ks, computableDenominator: km, leftover: left, leftoverRatePct: left === null ? null : Number(((left / km) * 100).toFixed(2)), missingRows: miss };
+    });
+    latest = { filter: f, byItem, totalComputableLeftover: byItem.reduce((s, x) => s + (x.leftover ?? 0), 0), totalMissingRows: byItem.reduce((s, x) => s + x.missingRows, 0) };
+    document.getElementById("sum").innerHTML = byItem.map((x) => `<p><strong>${x.item}</strong>：制作 ${x.totalMade}，已知售出 ${x.knownSold}，可计算剩余 ${x.leftover === null ? "未知" : `${x.leftover}（分母 ${x.computableDenominator}，${x.leftoverRatePct}%）`}，缺测 ${x.missingRows} 行</p>`).join("");
+    document.getElementById("svgBox").innerHTML = `<svg viewBox="0 0 360 80" style="width:100%;max-width:420px;">${byItem.map((x, i) => x.leftover === null ? `<text x="10" y="${24 + i * 32}" font-size="12">${x.item}: 未知</text>` : `<text x="10" y="${24 + i * 32}" font-size="12">${x.item}</text><rect x="70" y="${12 + i * 32}" width="${x.leftover * 24}" height="16" fill="#6d28d9"/><text x="${76 + x.leftover * 24}" y="${24 + i * 32}" font-size="12">${x.leftover} 个</text>`).join("")}</svg>`;
+  }
+  document.querySelector("#tbl tbody").innerHTML = rows.map((r, i) => `<tr><td>${r.day}</td><td>${r.item}</td><td>${r.made}</td><td><input data-i="${i}" value="${r.sold ?? ""}" style="width:60px;"></td></tr>`).join("");
+  document.querySelector("#tbl tbody").oninput = (e) => { const v = e.target.value.trim(); rows[e.target.dataset.i].sold = v === "" ? null : Number(v); render(); };
+  document.getElementById("df").onchange = render;
+  document.getElementById("dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(latest, null, 2)])); a.download = "summary.json"; a.click(); };
+  render();
+})();
+</script>
+</body>
+</html>

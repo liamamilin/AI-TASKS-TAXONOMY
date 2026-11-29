@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeonOS Web Desktop</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    height: 100vh; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: linear-gradient(135deg, #1b2845 0%, #274060 45%, #587b9c 100%);
+    color: #1a1e26; user-select: none;
+  }
+  .menubar {
+    height: 28px; background: rgba(20, 26, 38, 0.72); color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px; font-size: 13px; backdrop-filter: blur(12px);
+  }
+  .desktop { position: relative; height: calc(100vh - 28px); }
+  .win {
+    position: absolute; background: rgba(255,255,255,0.95); border-radius: 12px;
+    box-shadow: 0 18px 46px rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.6);
+    display: none; flex-direction: column; overflow: hidden; min-width: 320px;
+  }
+  .win.open { display: flex; }
+  .titlebar {
+    height: 34px; background: #eef1f6; border-bottom: 1px solid #d8dee9;
+    display: flex; align-items: center; padding: 0 12px; gap: 8px; cursor: move;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: none; cursor: pointer; }
+  .close { background: #ff5f56; }
+  .min { background: #ffbd2e; }
+  .max { background: #27c93f; }
+  .title { font-size: 13px; font-weight: 600; margin-left: 6px; color: #334155; }
+  .content { padding: 12px; flex: 1; overflow: auto; user-select: text; }
+  textarea { width: 100%; height: 180px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; font: 14px/1.5 system-ui; }
+  .dock {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.22); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 18px;
+    padding: 8px 12px; display: flex; gap: 10px;
+  }
+  .dock button {
+    background: rgba(255,255,255,0.9); border: none; border-radius: 12px;
+    padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  }
+  .dock button:hover { transform: translateY(-3px); }
+  .file-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .file-list li { background: #f1f5f9; padding: 7px 10px; border-radius: 6px; font-size: 13px; display: flex; justify-content: space-between; }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .calc-grid button { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="menubar">
+  <div><strong>NeonOS</strong> &nbsp; File &nbsp; Edit &nbsp; View &nbsp; Window</div>
+  <div id="clock">12:00</div>
+</div>
+<div class="desktop" id="desktop">
+  <section class="win open" id="win-notes" style="left:36px;top:32px;width:360px;">
+    <div class="titlebar"><button class="dot close" data-close="win-notes"></button><span class="dot min"></span><span class="dot max"></span><span class="title">Notes</span></div>
+    <div class="content">
+      <textarea id="noteArea" placeholder="Type your notes here...">Welcome to NeonOS! Notes stay saved while you switch or close windows.</textarea>
+    </div>
+  </section>
+
+  <section class="win open" id="win-files" style="left:420px;top:40px;width:340px;">
+    <div class="titlebar"><button class="dot close" data-close="win-files"></button><span class="dot min"></span><span class="dot max"></span><span class="title">Finder</span></div>
+    <div class="content">
+      <div style="display:flex;gap:6px;">
+        <input id="newFileName" placeholder="New file name..." style="flex:1;padding:6px;border:1px solid #cbd5e1;border-radius:6px;">
+        <button id="addFileBtn" style="padding:6px 10px;border:none;border-radius:6px;background:#2563eb;color:#fff;cursor:pointer;">+ New</button>
+      </div>
+      <ul class="file-list" id="fileList"></ul>
+    </div>
+  </section>
+
+  <section class="win" id="win-paint" style="left:160px;top:90px;width:400px;">
+    <div class="titlebar"><button class="dot close" data-close="win-paint"></button><span class="dot min"></span><span class="dot max"></span><span class="title">Paint</span></div>
+    <div class="content">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+        <input type="color" id="brushColor" value="#2563eb">
+        <button id="clearPaint" style="padding:4px 10px;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer;">Clear</button>
+      </div>
+      <canvas id="paintCanvas" width="368" height="220" style="border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:crosshair;"></canvas>
+    </div>
+  </section>
+
+  <section class="win" id="win-calc" style="left:280px;top:120px;width:260px;">
+    <div class="titlebar"><button class="dot close" data-close="win-calc"></button><span class="dot min"></span><span class="dot max"></span><span class="title">Calculator</span></div>
+    <div class="content">
+      <input id="calcDisp" readonly value="0" style="width:100%;text-align:right;font-size:20px;padding:8px;border:1px solid #cbd5e1;border-radius:6px;">
+      <div class="calc-grid" id="calcGrid"></div>
+    </div>
+  </section>
+</div>
+
+<div class="dock">
+  <button data-open="win-notes">📝 Notes</button>
+  <button data-open="win-files">📁 Finder</button>
+  <button data-open="win-paint">🎨 Paint</button>
+  <button data-open="win-calc">🧮 Calc</button>
+</div>
+
+<script>
+(() => {
+  let zTop = 10;
+  const bringFront = (el) => { el.style.zIndex = ++zTop; };
+  document.querySelectorAll(".win").forEach((w) => {
+    w.addEventListener("mousedown", () => bringFront(w));
+    const bar = w.querySelector(".titlebar");
+    bar.addEventListener("mousedown", (e) => {
+      if (e.target.tagName === "BUTTON") return;
+      bringFront(w);
+      const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+      const move = (ev) => { w.style.left = `${ev.clientX - sx}px`; w.style.top = `${Math.max(0, ev.clientY - sy)}px`; };
+      const up = () => { window.removeEventListener("mousemove", move); window.removeEventListener("mouseup", up); };
+      window.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", up);
+    });
+  });
+
+  document.querySelectorAll("[data-open]").forEach((b) => {
+    b.onclick = () => { const w = document.getElementById(b.dataset.open); w.classList.add("open"); bringFront(w); };
+  });
+  document.querySelectorAll("[data-close]").forEach((b) => {
+    b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+  });
+
+  const tick = () => {
+    const d = new Date();
+    document.getElementById("clock").textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  };
+  tick(); setInterval(tick, 10000);
+
+  // Finder
+  const files = ["README.txt", "Budget_2026.csv", "Sketch.png"];
+  const fileList = document.getElementById("fileList");
+  function renderFiles() {
+    fileList.innerHTML = files.map((f) => `<li><span>${f}</span><span style="color:#64748b;">File</span></li>`).join("");
+  }
+  renderFiles();
+  document.getElementById("addFileBtn").onclick = () => {
+    const inp = document.getElementById("newFileName");
+    const name = inp.value.trim();
+    if (!name) return;
+    files.push(name);
+    inp.value = "";
+    renderFiles();
+  };
+
+  // Paint
+  const pc = document.getElementById("paintCanvas");
+  const pctx = pc.getContext("2d");
+  let drawing = false;
+  pc.addEventListener("pointerdown", (e) => { drawing = true; pctx.beginPath(); pctx.moveTo(e.offsetX, e.offsetY); });
+  pc.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    pctx.strokeStyle = document.getElementById("brushColor").value;
+    pctx.lineWidth = 3; pctx.lineCap = "round";
+    pctx.lineTo(e.offsetX, e.offsetY); pctx.stroke();
+  });
+  window.addEventListener("pointerup", () => drawing = false);
+  document.getElementById("clearPaint").onclick = () => pctx.clearRect(0, 0, pc.width, pc.height);
+
+  // Calculator
+  const calcDisp = document.getElementById("calcDisp");
+  let expr = "";
+  ["7","8","9","/","4","5","6","*","1","2","3","-","0","C","=","+"].forEach((k) => {
+    const b = document.createElement("button");
+    b.textContent = k;
+    b.onclick = () => {
+      if (k === "C") { expr = ""; calcDisp.value = "0"; }
+      else if (k === "=") {
+        try { expr = String(Function(`"use strict";return (${expr || 0})`)()); calcDisp.value = expr; }
+        catch { calcDisp.value = "Err"; expr = ""; }
+      } else { expr += k; calcDisp.value = expr; }
+    };
+    document.getElementById("calcGrid").appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>

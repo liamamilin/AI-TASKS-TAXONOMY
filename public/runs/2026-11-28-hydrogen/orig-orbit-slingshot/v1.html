@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>引力弹弓送信 — Hydrogen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#080514;font-family:system-ui;color:#f3e8ff;}canvas{display:block;width:100vw;height:100vh;}.hud{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(16,12,28,0.88);padding:8px 14px;border-radius:12px;display:flex;gap:10px;align-items:center;border:1px solid #5b458d;font-size:13px;}button{background:#6d28d9;color:#fff;border:none;border-radius:7px;padding:5px 11px;cursor:pointer;}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><strong id="lv">1/3</strong><input id="ang" type="range" min="-80" max="80" value="-22"><input id="spd" type="range" min="150" max="400" value="270"><button id="go">发射</button><button id="nx">下一关</button><span id="st">就绪</span></div>
+<script>
+(() => {
+  const c = document.getElementById("c"), ctx = c.getContext("2d");
+  let W = 0, H = 0; const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  addEventListener("resize", resize); resize();
+  const LVLS = [
+    { s: [0.12, 0.55], t: [0.85, 0.35], ps: [{ x: 0.48, y: 0.48, r: 32, gm: 4.2e6 }] },
+    { s: [0.1, 0.7], t: [0.88, 0.25], ps: [{ x: 0.38, y: 0.42, r: 28, gm: 3.3e6 }, { x: 0.65, y: 0.62, r: 30, gm: 4e6 }] },
+    { s: [0.1, 0.5], t: [0.88, 0.5], ps: [{ x: 0.35, y: 0.32, r: 25, gm: 3e6 }, { x: 0.55, y: 0.64, r: 32, gm: 4.4e6 }] }
+  ];
+  let lv = 0, pr = null, tr = [], last = performance.now();
+  const geom = () => { const L = LVLS[lv]; return { s: { x: L.s[0] * W, y: L.s[1] * H }, t: { x: L.t[0] * W, y: L.t[1] * H, r: 16 }, ps: L.ps.map((p) => ({ x: p.x * W, y: p.y * H, r: p.r, gm: p.gm })) }; };
+  const acc = (x, y, ps) => { let ax = 0, ay = 0; ps.forEach((p) => { const dx = p.x - x, dy = p.y - y, d2 = Math.max(400, dx * dx + dy * dy), d = Math.sqrt(d2); ax += (dx / d) * p.gm / d2; ay += (dy / d) * p.gm / d2; }); return [ax, ay]; };
+  document.getElementById("go").onclick = () => { const g = geom(), r = (+document.getElementById("ang").value * Math.PI) / 180, sp = +document.getElementById("spd").value; pr = { x: g.s.x, y: g.s.y, vx: Math.cos(r) * sp, vy: Math.sin(r) * sp, ok: true }; tr = []; document.getElementById("st").textContent = "飞行中"; };
+  document.getElementById("nx").onclick = () => { lv = (lv + 1) % LVLS.length; pr = null; tr = []; document.getElementById("lv").textContent = `${lv + 1}/3`; document.getElementById("st").textContent = "就绪"; };
+  (function loop(now) {
+    const dt = Math.min(0.033, (now - last) / 1000); last = now;
+    const g = geom();
+    if (pr && pr.ok) {
+      const [ax, ay] = acc(pr.x, pr.y, g.ps); pr.vx += ax * dt; pr.vy += ay * dt; pr.x += pr.vx * dt; pr.y += pr.vy * dt; tr.push([pr.x, pr.y]);
+      if (Math.hypot(pr.x - g.t.x, pr.y - g.t.y) < g.t.r + 6) { pr.ok = false; document.getElementById("st").textContent = "送达！"; }
+      else if (g.ps.some((p) => Math.hypot(pr.x - p.x, pr.y - p.y) < p.r)) { pr.ok = false; document.getElementById("st").textContent = "撞星失败"; }
+      else if (pr.x < 0 || pr.x > W || pr.y < 0 || pr.y > H) { pr.ok = false; document.getElementById("st").textContent = "飞出边界"; }
+    }
+    ctx.fillStyle = "#080514"; ctx.fillRect(0, 0, W, H);
+    // Predict dashed line
+    const r0 = (+document.getElementById("ang").value * Math.PI) / 180, sp0 = +document.getElementById("spd").value;
+    let px = g.s.x, py = g.s.y, vx = Math.cos(r0) * sp0, vy = Math.sin(r0) * sp0;
+    ctx.setLineDash([5, 5]); ctx.strokeStyle = "#fbbf24"; ctx.beginPath(); ctx.moveTo(px, py);
+    for (let i = 0; i < 55; i++) { const [ax, ay] = acc(px, py, g.ps); vx += ax * 0.03; vy += ay * 0.03; px += vx * 0.03; py += vy * 0.03; ctx.lineTo(px, py); }
+    ctx.stroke(); ctx.setLineDash([]);
+    g.ps.forEach((p) => { ctx.fillStyle = "#8b5cf6"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); });
+    ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(g.t.x, g.t.y, g.t.r, 0, 6.283); ctx.fill();
+    if (tr.length > 1) { ctx.strokeStyle = "#f472b6"; ctx.beginPath(); tr.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); }
+    if (pr) { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(pr.x, pr.y, 5, 0, 6.283); ctx.fill(); }
+    requestAnimationFrame(loop);
+  })(performance.now());
+})();
+</script>
+</body>
+</html>

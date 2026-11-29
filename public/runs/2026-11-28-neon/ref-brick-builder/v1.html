@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Brick Builder</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { overflow: hidden; background: #e8eef5; font-family: system-ui, sans-serif; }
+  .toolbar {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.92); border: 1px solid #cbd5e1; border-radius: 12px;
+    padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1); max-width: 96vw;
+  }
+  button, select {
+    padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 7px;
+    background: #f8fafc; cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .swatches { display: flex; gap: 5px; }
+  .swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .swatch.active { border-color: #111; transform: scale(1.12); }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <select id="sizeSel">
+    <option value="1,1">1 × 1</option>
+    <option value="2,1">2 × 1</option>
+    <option value="2,2" selected>2 × 2</option>
+    <option value="4,2">4 × 2</option>
+  </select>
+  <div class="swatches" id="swatches"></div>
+  <button id="rotBtn">Rotate (R)</button>
+  <button id="modePlace" class="active">Place</button>
+  <button id="modeRemove">Remove</button>
+  <button id="clearBtn">Clear</button>
+</div>
+<script>
+(() => {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xe6edf5);
+  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
+  camera.position.set(14, 14, 16);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  document.body.appendChild(renderer.domElement);
+
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+  const dir = new THREE.DirectionalLight(0xffffff, 0.75);
+  dir.position.set(16, 28, 18);
+  scene.add(dir);
+
+  // 16x16 Baseplate
+  const baseplate = new THREE.Mesh(
+    new THREE.BoxGeometry(16, 0.4, 16),
+    new THREE.MeshLambertMaterial({ color: 0x4ca95c })
+  );
+  baseplate.position.y = -0.2;
+  baseplate.userData.isBase = true;
+  scene.add(baseplate);
+  const grid = new THREE.GridHelper(16, 16, 0x2f6b3a, 0x3b8548);
+  grid.position.y = 0.01;
+  scene.add(grid);
+
+  const COLORS = ["#d93829", "#2563eb", "#facc15", "#16a34a", "#f97316", "#f8fafc", "#1e293b"];
+  let color = COLORS[0];
+  let rotQuarter = 0;
+  let mode = "place";
+  const bricks = [];
+
+  const swatchesEl = document.getElementById("swatches");
+  COLORS.forEach((hex, idx) => {
+    const b = document.createElement("button");
+    b.className = "swatch" + (idx === 0 ? " active" : "");
+    b.style.background = hex;
+    b.onclick = () => {
+      color = hex;
+      swatchesEl.querySelectorAll(".swatch").forEach((el) => el.classList.remove("active"));
+      b.classList.add("active");
+    };
+    swatchesEl.appendChild(b);
+  });
+
+  function currentSize() {
+    const [w, d] = document.getElementById("sizeSel").value.split(",").map(Number);
+    return rotQuarter % 2 === 0 ? [w, d] : [d, w];
+  }
+
+  function makeBrick(w, d, hex) {
+    const group = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({ color: hex, roughness: 0.35 });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 1, d - 0.04), mat);
+    body.position.y = 0.5;
+    group.add(body);
+    const studGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.18, 12);
+    for (let ix = 0; ix < w; ix++) {
+      for (let iz = 0; iz < d; iz++) {
+        const s = new THREE.Mesh(studGeo, mat);
+        s.position.set(-w / 2 + 0.5 + ix, 1.09, -d / 2 + 0.5 + iz);
+        group.add(s);
+      }
+    }
+    group.userData = { isBrick: true, w, d };
+    return group;
+  }
+
+  document.getElementById("rotBtn").onclick = () => { rotQuarter = (rotQuarter + 1) % 4; };
+  window.addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "r") rotQuarter = (rotQuarter + 1) % 4; });
+
+  const modePlace = document.getElementById("modePlace");
+  const modeRemove = document.getElementById("modeRemove");
+  modePlace.onclick = () => { mode = "place"; modePlace.classList.add("active"); modeRemove.classList.remove("active"); };
+  modeRemove.onclick = () => { mode = "remove"; modeRemove.classList.add("active"); modePlace.classList.remove("active"); };
+  document.getElementById("clearBtn").onclick = () => {
+    bricks.forEach((b) => scene.remove(b));
+    bricks.length = 0;
+  };
+
+  const raycaster = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+  let downPos = { x: 0, y: 0 };
+  renderer.domElement.addEventListener("pointerdown", (e) => { downPos = { x: e.clientX, y: e.clientY }; });
+  renderer.domElement.addEventListener("pointerup", (e) => {
+    if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 5) return;
+    mouse.x = (e.clientX / innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / innerHeight) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+
+    if (mode === "remove") {
+      const hits = raycaster.intersectObjects(bricks, true);
+      if (!hits.length) return;
+      let obj = hits[0].object;
+      while (obj.parent && !obj.userData.isBrick) obj = obj.parent;
+      if (obj.userData.isBrick) {
+        scene.remove(obj);
+        const i = bricks.indexOf(obj);
+        if (i >= 0) bricks.splice(i, 1);
+      }
+      return;
+    }
+
+    const targets = [baseplate, ...bricks];
+    const hits = raycaster.intersectObjects(targets, true);
+    if (!hits.length) return;
+    const hit = hits[0];
+    const [w, d] = currentSize();
+    const p = hit.point.clone().add(hit.face.normal.clone().multiplyScalar(0.5));
+    const snapX = w % 2 === 0 ? Math.round(p.x) : Math.floor(p.x) + 0.5;
+    const snapZ = d % 2 === 0 ? Math.round(p.z) : Math.floor(p.z) + 0.5;
+    const snapY = Math.max(0, Math.floor(p.y));
+    const brick = makeBrick(w, d, color);
+    brick.position.set(snapX, snapY, snapZ);
+    scene.add(brick);
+    bricks.push(brick);
+  });
+
+  window.addEventListener("resize", () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "immutable": {
+    "title": "风筝纸工坊",
+    "date": "2026-04-18",
+    "place": "云尾室",
+    "host_id": "HOST-SYN-01"
+  },
+  "directChanges": [
+    {
+      "field": "people",
+      "from": 8,
+      "to": 12
+    },
+    {
+      "field": "start_shift_minutes",
+      "from": 0,
+      "to": 30
+    },
+    {
+      "field": "making_duration_minutes",
+      "from": 40,
+      "to": 50
+    }
+  ],
+  "derivedChanges": [
+    {
+      "field": "total_paper_needed",
+      "from": 24,
+      "to": 36
+    },
+    {
+      "field": "paper_to_restock",
+      "from": 14,
+      "to": 26
+    },
+    {
+      "field": "schedule",
+      "from": [
+        "10:00-10:10",
+        "10:10-10:50",
+        "10:50-11:00"
+      ],
+      "to": [
+        "10:30-10:40",
+        "10:40-11:30",
+        "11:30-11:40"
+      ]
+    }
+  ]
+}

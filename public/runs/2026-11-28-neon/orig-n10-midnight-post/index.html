@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>午夜邮局</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #101622; color: #e8eef7; font-family: "Songti SC", "Noto Serif SC", Georgia, serif; line-height: 1.75; }
+  main { max-width: 680px; margin: 20px auto; background: #182235; border: 1px solid #2b3c5c; border-radius: 14px; padding: 24px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 12px; font-family: system-ui, sans-serif; font-size: 13px; color: #9db4d8; border-bottom: 1px solid #2b3c5c; padding-bottom: 10px; margin-bottom: 16px; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  h2 { margin: 0 0 12px; font-size: 17px; color: #f6d38b; }
+  .prose { font-size: 16px; margin: 0 0 20px; }
+  .choices { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .choice-btn {
+    padding: 10px 14px; border-radius: 10px; border: 1px solid #486599;
+    background: #223250; color: #f4f8ff; text-align: left; font-size: 15px; cursor: pointer;
+    font-family: system-ui, sans-serif;
+  }
+  .choice-btn:hover:not(:disabled) { background: #2d436b; }
+  .choice-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .reason { font-size: 12px; color: #fca5a5; display: block; margin-top: 3px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid #2b3c5c; padding-top: 14px; }
+  .nav button { padding: 7px 13px; border-radius: 8px; border: 1px solid #486599; background: transparent; color: #cbd9f0; cursor: pointer; font-family: system-ui, sans-serif; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>午夜邮局</h1>
+  <div class="meta">
+    <span id="locMeta">当前位置：门厅</span>
+    <span id="stampMeta">剩余邮票：1</span>
+    <span id="stepMeta">已走步数：0</span>
+  </div>
+  <h2 id="nodeTitle"></h2>
+  <p class="prose" id="nodeBody"></p>
+  <div class="choices" id="choicesBox"></div>
+  <div class="nav">
+    <button type="button" id="backBtn">后退一步</button>
+    <button type="button" id="restartBtn">一键重读</button>
+    <button type="button" id="dlBtn">下载 reading-log.json</button>
+  </div>
+</main>
+<script>
+(() => {
+  const STORY = {
+    title: "午夜邮局",
+    initial: { node: "A", stamps: 1 },
+    nodes: {
+      A: {
+        label: "门厅",
+        body: "海雾在午夜漫过石阶，邮局门厅只亮着一盏琥珀吊灯。纸鸥邮差正梳理翼尖的墨迹，桌上放着你随身带来的一枚银边邮票。门外远处传来守灯人缓慢擦拭玻璃的声响，你决定先去柜台问问寄信的规矩，还是绕到灯塔下吹会儿海风。",
+        choices: [
+          { text: "先去柜台", to: "B" },
+          { text: "先看灯塔", to: "C" }
+        ]
+      },
+      B: {
+        label: "柜台",
+        body: "柜台后的铜秤微微晃动，纸鸥邮差翻开夜班簿，轻声告诉你第一班邮船还有半刻钟启航。你可以趁现在贴上那枚唯一的邮票寄出第一封信，也可以先把邮票小心收进衣袋，等走进后面的分信台再作决定。",
+        choices: [
+          { text: "寄出第一封信", to: "D", spend: 1 },
+          { text: "把邮票留着", to: "D", spend: 0 }
+        ]
+      },
+      C: {
+        label: "灯塔",
+        body: "螺旋石梯尽头风声清朗，守灯人正把灯芯调得更稳。他递给你半杯温茶，说午夜寄出的信总会绕过最暗的礁石。你可以转身回到邮局柜台继续办理邮递，也可以就地坐下，陪守灯人一起看潮水慢慢退去。",
+        choices: [
+          { text: "回柜台", to: "B" },
+          { text: "陪守灯人等天亮", to: "E1" }
+        ]
+      },
+      D: {
+        label: "分信台",
+        body: "分信台摆着两只木格，一只刻着明日晨光，另一只敞向海风。纸鸥邮差指着刻字木格提醒你，寄给明天的特快必须贴足一枚完整邮票；若邮票已经用掉，便只能把信笺展开，站在窗前轻声读给夜里的海风听。",
+        choices: [
+          { text: "寄给明天", to: "E2", requires_stamps: 1, spend: 1 },
+          { text: "把信读给海风", to: "E3" }
+        ]
+      },
+      E1: {
+        label: "结局：守候",
+        body: "你没有急着寄出信，只是和守灯人并肩看着海面渐渐泛白。纸鸥邮差收起夜班灯笼从石阶下飞过，朝灯塔点了点头。天亮时那枚邮票仍完好地躺在你的掌心，而这整夜安静的守候，本身已经替你把心事安放妥当。",
+        choices: []
+      },
+      E2: {
+        label: "结局：送达",
+        body: "你把珍藏的邮票端正贴在信封右上角，纸鸥邮差盖下蓝墨邮戳，展开雪白纸翼跃入晨雾。守灯人在高处旋亮最后一轮光束为它引路。你看着信件稳稳飞向地平线，知道它一定会在日出之前准确送达明天的收件人手中。",
+        choices: []
+      },
+      E3: {
+        label: "结局：放下",
+        body: "你推开分信台旁的小木窗，把未封口的信纸展开，逐字轻声读给潮声与海风。纸鸥邮差安静停在窗棂上倾听，远处灯塔的光掠过字句。读完最后一行时风忽然变轻，你折好空信封放回衣袋，心里感到前所未有的轻松。",
+        choices: []
+      }
+    }
+  };
+
+  let stack = [];
+  let log = [];
+
+  function reset() {
+    stack = [{ node: STORY.initial.node, stamps: STORY.initial.stamps }];
+    log = [{ step: 0, node: "A", label: STORY.nodes.A.label, stamps: 1, choice: null }];
+    render();
+  }
+
+  function current() { return stack[stack.length - 1]; }
+
+  function render() {
+    const cur = current();
+    const n = STORY.nodes[cur.node];
+    document.getElementById("locMeta").textContent = `当前位置：${n.label}`;
+    document.getElementById("stampMeta").textContent = `剩余邮票：${cur.stamps}`;
+    document.getElementById("stepMeta").textContent = `已走步数：${stack.length - 1}`;
+    document.getElementById("nodeTitle").textContent = `${cur.node} · ${n.label}`;
+    document.getElementById("nodeBody").textContent = n.body;
+
+    const box = document.getElementById("choicesBox");
+    box.innerHTML = "";
+    n.choices.forEach((ch) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      const blocked = ch.requires_stamps && cur.stamps < ch.requires_stamps;
+      btn.disabled = Boolean(blocked);
+      btn.textContent = ch.text;
+      if (blocked) {
+        const span = document.createElement("span");
+        span.className = "reason";
+        span.textContent = "邮票已在柜台用完，无法选择「寄给明天」。";
+        btn.appendChild(span);
+      } else {
+        btn.onclick = () => {
+          const nextStamps = cur.stamps - (ch.spend || 0);
+          stack.push({ node: ch.to, stamps: nextStamps });
+          log.push({ step: stack.length - 1, from: cur.node, choice: ch.text, node: ch.to, label: STORY.nodes[ch.to].label, stamps: nextStamps });
+          render();
+        };
+      }
+      box.appendChild(btn);
+    });
+    document.getElementById("backBtn").disabled = stack.length <= 1;
+  }
+
+  document.getElementById("backBtn").onclick = () => {
+    if (stack.length <= 1) return;
+    stack.pop();
+    log.pop();
+    render();
+  };
+  document.getElementById("restartBtn").onclick = reset;
+  document.getElementById("dlBtn").onclick = () => {
+    const cur = current();
+    const payload = { title: STORY.title, ending: cur.node, finalStamps: cur.stamps, path: log };
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+    a.download = "reading-log.json";
+    a.click();
+  };
+
+  reset();
+})();
+</script>
+</body>
+</html>

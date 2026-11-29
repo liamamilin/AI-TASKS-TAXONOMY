@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tetris — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; display: flex; justify-content: center; align-items: center; gap: 18px; background: #120f1c; color: #f3e8ff; font-family: system-ui, sans-serif; padding: 14px; }
+  canvas { background: #1a1628; border: 2px solid #4c3b73; border-radius: 8px; }
+  .side { display: flex; flex-direction: column; gap: 10px; width: 140px; }
+  .card { background: #1a1628; border: 1px solid #4c3b73; border-radius: 8px; padding: 10px; }
+  button { background: #6d28d9; color: #fff; border: none; border-radius: 6px; padding: 8px; cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<canvas id="b" width="280" height="560"></canvas>
+<div class="side">
+  <div class="card"><div>Score</div><strong id="sc">0</strong></div>
+  <div class="card"><div>Lines</div><strong id="ln">0</strong></div>
+  <div id="st" style="color:#fb7185;min-height:20px;"></div>
+  <button id="rot">Rotate</button>
+  <button id="re">Restart</button>
+</div>
+<script>
+(() => {
+  const C = 10, R = 20, S = 28, ctx = document.getElementById("b").getContext("2d");
+  const SHAPES = [
+    { m: [[1,1,1,1]], c: "#38bdf8" }, { m: [[1,1],[1,1]], c: "#facc15" },
+    { m: [[0,1,0],[1,1,1]], c: "#c084fc" }, { m: [[0,1,1],[1,1,0]], c: "#4ade80" },
+    { m: [[1,1,0],[0,1,1]], c: "#f87171" }, { m: [[1,0,0],[1,1,1]], c: "#60a5fa" },
+    { m: [[0,0,1],[1,1,1]], c: "#fb923c" }
+  ];
+  let grid, p, score, lines, over, acc = 0, last = performance.now();
+  const hit = (m, px, py) => m.some((row, r) => row.some((v, c) => v && (px + c < 0 || px + c >= C || py + r >= R || (py + r >= 0 && grid[py + r][px + c]))));
+  function spawn() {
+    const s = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+    p = { m: s.m.map((r) => [...r]), c: s.c, x: 3, y: 0 };
+    if (hit(p.m, p.x, p.y)) { over = true; document.getElementById("st").textContent = "Game Over"; }
+  }
+  function reset() {
+    grid = Array.from({ length: R }, () => Array(C).fill(null));
+    score = 0; lines = 0; over = false;
+    document.getElementById("sc").textContent = "0";
+    document.getElementById("ln").textContent = "0";
+    document.getElementById("st").textContent = "";
+    spawn();
+  }
+  function rotate() {
+    if (over) return;
+    const nm = p.m[0].map((_, i) => p.m.map((r) => r[i]).reverse());
+    for (const k of [0, -1, 1, -2, 2]) if (!hit(nm, p.x + k, p.y)) { p.m = nm; p.x += k; break; }
+  }
+  function step() {
+    if (over) return;
+    if (!hit(p.m, p.x, p.y + 1)) { p.y++; return; }
+    p.m.forEach((row, r) => row.forEach((v, c) => { if (v && p.y + r >= 0) grid[p.y + r][p.x + c] = p.c; }));
+    let cl = 0;
+    for (let r = R - 1; r >= 0; r--) if (grid[r].every(Boolean)) { grid.splice(r, 1); grid.unshift(Array(C).fill(null)); cl++; r++; }
+    if (cl) { lines += cl; score += cl * 100; document.getElementById("sc").textContent = score; document.getElementById("ln").textContent = lines; }
+    spawn();
+  }
+  document.getElementById("rot").onclick = rotate;
+  document.getElementById("re").onclick = reset;
+  addEventListener("keydown", (e) => {
+    if (e.code === "ArrowLeft" && !over && !hit(p.m, p.x - 1, p.y)) p.x--;
+    if (e.code === "ArrowRight" && !over && !hit(p.m, p.x + 1, p.y)) p.x++;
+    if (e.code === "ArrowDown") step();
+    if (e.code === "ArrowUp") rotate();
+    if (e.code === "Space") { e.preventDefault(); while (!over && !hit(p.m, p.x, p.y + 1)) p.y++; step(); }
+  });
+  reset();
+  function loop(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (!over) { acc += dt; if (acc >= 0.55) { acc = 0; step(); } }
+    ctx.clearRect(0, 0, C * S, R * S);
+    grid.forEach((row, r) => row.forEach((c, x) => { if (c) { ctx.fillStyle = c; ctx.fillRect(x * S + 1, r * S + 1, S - 2, S - 2); } }));
+    if (p && !over) p.m.forEach((row, r) => row.forEach((v, x) => { if (v) { ctx.fillStyle = p.c; ctx.fillRect((p.x + x) * S + 1, (p.y + r) * S + 1, S - 2, S - 2); } }));
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

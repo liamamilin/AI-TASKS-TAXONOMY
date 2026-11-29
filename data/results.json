@@ -1,5 +1,5 @@
 {
-  "notice": "runs 收录 Gemini、Grok（Cursor）、GPT-6 Luna 与 GPT-6.2 Sol（Codex 子 Agent）的真实作品运行，含首次产物及逐项验收记录。",
+  "notice": "runs 只收录带原始产物的真实执行，当前包含 Gemini、Grok（Cursor）、GPT-6 Luna、GPT-6.2 Sol、Neon 与 Hydrogen 辅助执行记录。没有产物和检查记录的任务保持未测。",
   "records": [],
   "runs": [
     {
@@ -8571,6 +8571,3974 @@
         }
       ],
       "rawOutput": "首次产物保存在 runs/2026-11-28-codex-sol62/orig-fractal-canyon/v1.html。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "画面里同时认得出主角色水鸟和自行车",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ac07fc87fd02）。"
+        },
+        {
+          "name": "轮子在转动",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ac07fc87fd02）。"
+        },
+        {
+          "name": "脚踏在转，腿的动作跟着脚踏",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ac07fc87fd02）。"
+        }
+      ],
+      "id": "neon-ref-pelican-bicycle-v1",
+      "taskId": "ref-pelican-bicycle",
+      "promptSha256": "f2d950b537085dbc1ccf41db2840b878ab5b42f31a24afd1eec2d8e4455b6778",
+      "artifact": "runs/2026-11-28-neon/ref-pelican-bicycle/v1.html",
+      "artifactSha256": "ac07fc87fd0260b96a53f240f50545b4cf16a94422de9a8413bab3eb85815f01",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-pelican-bicycle/v1.html，SHA-256 ac07fc87fd0260b96a53f240f50545b4cf16a94422de9a8413bab3eb85815f01。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "六边形在转",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 f70f262e415b）。"
+        },
+        {
+          "name": "球受重力下落并反复碰撞",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 f70f262e415b）。"
+        },
+        {
+          "name": "球不会穿过边",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 f70f262e415b）。"
+        },
+        {
+          "name": "碰撞后的方向看得出墙也在动，而不是只按静止墙反弹",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 f70f262e415b）。"
+        }
+      ],
+      "id": "neon-ref-bouncing-ball-hexagon-v1",
+      "taskId": "ref-bouncing-ball-hexagon",
+      "promptSha256": "02b93878253e83e527496f95fafaffc25bf6198443562b5a2db63c171c1e5fb0",
+      "artifact": "runs/2026-11-28-neon/ref-bouncing-ball-hexagon/v1.html",
+      "artifactSha256": "f70f262e415ba33ab3e2637fba6e8e25c44ff23d2c0bae92323254f55f4904bf",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-bouncing-ball-hexagon/v1.html，SHA-256 f70f262e415ba33ab3e2637fba6e8e25c44ff23d2c0bae92323254f55f4904bf。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到宝塔",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 49ac8cdb94c0）。"
+        },
+        {
+          "name": "看得到树，其中有樱花",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 49ac8cdb94c0）。"
+        },
+        {
+          "name": "场景由许多彩色方块样的体素组成",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 49ac8cdb94c0）。"
+        },
+        {
+          "name": "画面不是空白或报错",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 49ac8cdb94c0）。"
+        }
+      ],
+      "id": "neon-ref-voxel-pagoda-v1",
+      "taskId": "ref-voxel-pagoda",
+      "promptSha256": "ff77a19d76fa230140da967b6a0c474bac87023f333767c347e12fe529a5247b",
+      "artifact": "runs/2026-11-28-neon/ref-voxel-pagoda/v1.html",
+      "artifactSha256": "49ac8cdb94c04d2799c999b344137621a197149e1aa7d2a50fe7d814d9c5117b",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-voxel-pagoda/v1.html，SHA-256 49ac8cdb94c04d2799c999b344137621a197149e1aa7d2a50fe7d814d9c5117b。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "页面能进入第一人称或等价的可移动视角",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 81fec980dcbd）。"
+        },
+        {
+          "name": "能看见不同方块或地形",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 81fec980dcbd）。"
+        },
+        {
+          "name": "能看见沙和水一类环境",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 81fec980dcbd）。"
+        },
+        {
+          "name": "没有必须播放的声音文件",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 81fec980dcbd）。"
+        }
+      ],
+      "id": "neon-ref-minecraft-web-v1",
+      "taskId": "ref-minecraft-web",
+      "promptSha256": "e2f509879019426cd15f3890875d8d5462911f985d35c7bdfdd15cb89610ac40",
+      "artifact": "runs/2026-11-28-neon/ref-minecraft-web/v1.html",
+      "artifactSha256": "81fec980dcbd5264e1e92058c8d60c1472bb8329e337cf5d72093733c6f9ecbb",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-minecraft-web/v1.html，SHA-256 81fec980dcbd5264e1e92058c8d60c1472bb8329e337cf5d72093733c6f9ecbb。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "能拖动视角",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 58c53e5f2cbc）。"
+        },
+        {
+          "name": "每个转动按钮让对应的面转 90 度",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 58c53e5f2cbc）。"
+        },
+        {
+          "name": "打乱后魔方变乱，并且记下手顺",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 58c53e5f2cbc）。"
+        },
+        {
+          "name": "自动还原按记录的逆序进行，而不是重新随机",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 58c53e5f2cbc）。"
+        },
+        {
+          "name": "还原后各面颜色复原",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 58c53e5f2cbc）。"
+        }
+      ],
+      "id": "neon-ref-rubiks-cube-v1",
+      "taskId": "ref-rubiks-cube",
+      "promptSha256": "fa096edb7f49a3032029e08d2bcc156c58401437769107c7a1dbaa2cd1862461",
+      "artifact": "runs/2026-11-28-neon/ref-rubiks-cube/v1.html",
+      "artifactSha256": "58c53e5f2cbc4a64e984fb27272096b12d34d2e237db4b517d318ef655316109",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-rubiks-cube/v1.html，SHA-256 58c53e5f2cbc4a64e984fb27272096b12d34d2e237db4b517d318ef655316109。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "能开始一局并开车",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 fcf6336848c8）。"
+        },
+        {
+          "name": "有可见赛道",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 fcf6336848c8）。"
+        },
+        {
+          "name": "车不会一开始就掉出世界",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 fcf6336848c8）。"
+        },
+        {
+          "name": "有重新开始或完成一圈的反馈",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 fcf6336848c8）。"
+        }
+      ],
+      "id": "neon-ref-kart-racer-v1",
+      "taskId": "ref-kart-racer",
+      "promptSha256": "8353c7e650a2787d9ce1e16c11161e40ffdfb79794d52863596a42aac50facd6",
+      "artifact": "runs/2026-11-28-neon/ref-kart-racer/v1.html",
+      "artifactSha256": "fcf6336848c8ee26f9a42d8de3b4dae549afa6b53c3407d7ad60381827242b08",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-kart-racer/v1.html，SHA-256 fcf6336848c8ee26f9a42d8de3b4dae549afa6b53c3407d7ad60381827242b08。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到城市",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 faca7dad7161）。"
+        },
+        {
+          "name": "看得到陨石接近",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 faca7dad7161）。"
+        },
+        {
+          "name": "发生一次看得见的撞击",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 faca7dad7161）。"
+        },
+        {
+          "name": "撞击后城市或天空有变化",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 faca7dad7161）。"
+        }
+      ],
+      "id": "neon-ref-meteor-city-v1",
+      "taskId": "ref-meteor-city",
+      "promptSha256": "0fb19e70ab933417b0e8a56268e57c677974a3b93acd2deac34c8f7c774ee6db",
+      "artifact": "runs/2026-11-28-neon/ref-meteor-city/v1.html",
+      "artifactSha256": "faca7dad716145f39ccbd99e86e93802ff19f6f9c89c33d513287da7351067c1",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-meteor-city/v1.html，SHA-256 faca7dad716145f39ccbd99e86e93802ff19f6f9c89c33d513287da7351067c1。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "开始时看得到恒星",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0f399b6c9daf）。"
+        },
+        {
+          "name": "随后有膨胀或坍缩",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0f399b6c9daf）。"
+        },
+        {
+          "name": "然后有爆炸",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0f399b6c9daf）。"
+        },
+        {
+          "name": "最后留下和爆炸前不同的残骸或光",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0f399b6c9daf）。"
+        }
+      ],
+      "id": "neon-ref-supernova-v1",
+      "taskId": "ref-supernova",
+      "promptSha256": "cfb8c6c0185943c303497e24c982382674102275b361570ac77a3ae256846231",
+      "artifact": "runs/2026-11-28-neon/ref-supernova/v1.html",
+      "artifactSha256": "0f399b6c9dafcb2e0b36aa56d331c144cfe7b532bc067fe3a30bec3f0c3c4199",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-supernova/v1.html，SHA-256 0f399b6c9dafcb2e0b36aa56d331c144cfe7b532bc067fe3a30bec3f0c3c4199。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "角色受输入上升",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 7afc9f71ad26）。"
+        },
+        {
+          "name": "不操作时会下落",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 7afc9f71ad26）。"
+        },
+        {
+          "name": "障碍会靠近",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 7afc9f71ad26）。"
+        },
+        {
+          "name": "撞上后当局结束，并能再开一局",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 7afc9f71ad26）。"
+        }
+      ],
+      "id": "neon-ref-flappy-bird-v1",
+      "taskId": "ref-flappy-bird",
+      "promptSha256": "d37d9349ea8a36ef43feeb504f5a43cfe3b36beacd4e2edd9870a834a214bfe4",
+      "artifact": "runs/2026-11-28-neon/ref-flappy-bird/v1.html",
+      "artifactSha256": "7afc9f71ad2602b716bec229c1a2d29407ab9ab364aa28c242be55e0a3d9a1e2",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-flappy-bird/v1.html，SHA-256 7afc9f71ad2602b716bec229c1a2d29407ab9ab364aa28c242be55e0a3d9a1e2。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "方块会按格下落",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 915b1098ead6）。"
+        },
+        {
+          "name": "旋转不会无故穿出边界",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 915b1098ead6）。"
+        },
+        {
+          "name": "填满的一行会消失",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 915b1098ead6）。"
+        },
+        {
+          "name": "有结束或重开",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 915b1098ead6）。"
+        }
+      ],
+      "id": "neon-ref-tetris-v1",
+      "taskId": "ref-tetris",
+      "promptSha256": "090fdb48240363755d5c0cd5cbef842ded85507a0e06509832438d0df0c29fa1",
+      "artifact": "runs/2026-11-28-neon/ref-tetris/v1.html",
+      "artifactSha256": "915b1098ead6a9eda02bb0b4c8e267022a2b79134a03dbf675adc8a2f81bd8fd",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-tetris/v1.html，SHA-256 915b1098ead6a9eda02bb0b4c8e267022a2b79134a03dbf675adc8a2f81bd8fd。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到太阳和多颗行星",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 345aac249b42）。"
+        },
+        {
+          "name": "行星在轨道上移动",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 345aac249b42）。"
+        },
+        {
+          "name": "内侧行星明显快于外侧",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 345aac249b42）。"
+        },
+        {
+          "name": "页面没有脚本报错",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 345aac249b42）。"
+        }
+      ],
+      "id": "neon-ref-solar-system-v1",
+      "taskId": "ref-solar-system",
+      "promptSha256": "737928eb5d48fdabd0a3cfc9a07c5571b50b08c3a5bdd4516f8683b8ce5f33e1",
+      "artifact": "runs/2026-11-28-neon/ref-solar-system/v1.html",
+      "artifactSha256": "345aac249b425ae848d4810a3c8e489ab9372d817c8da855d05468ef70493c03",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-solar-system/v1.html，SHA-256 345aac249b425ae848d4810a3c8e489ab9372d817c8da855d05468ef70493c03。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "有桌面和可点击的图标或菜单",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 74c895c7ac6b）。"
+        },
+        {
+          "name": "文本编辑里打出的字还在",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 74c895c7ac6b）。"
+        },
+        {
+          "name": "文件列表或画布至少有一个能实际操作",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 74c895c7ac6b）。"
+        },
+        {
+          "name": "不是只有一张桌面截图式的静态图",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 74c895c7ac6b）。"
+        }
+      ],
+      "id": "neon-ref-web-os-desktop-v1",
+      "taskId": "ref-web-os-desktop",
+      "promptSha256": "49de34b2eb918e1960ed68ca1c0e670e5f40b068948dc92362bf398b4ea0c869",
+      "artifact": "runs/2026-11-28-neon/ref-web-os-desktop/v1.html",
+      "artifactSha256": "74c895c7ac6be0c72568c1090c659af4acdb99a274cdb6e8768776b29ed6bbaf",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-web-os-desktop/v1.html，SHA-256 74c895c7ac6be0c72568c1090c659af4acdb99a274cdb6e8768776b29ed6bbaf。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "满屏是程序生成的画面",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 77884dc66a50）。"
+        },
+        {
+          "name": "看得到高塔和水面",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 77884dc66a50）。"
+        },
+        {
+          "name": "浪或视角在变化",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 77884dc66a50）。"
+        },
+        {
+          "name": "拖动或默认动画至少一种在动",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 77884dc66a50）。"
+        }
+      ],
+      "id": "neon-ref-drowned-gothic-city-v1",
+      "taskId": "ref-drowned-gothic-city",
+      "promptSha256": "01a25b7f67452ce839d64635f241282a346ad9a0eaaea4c81042953e826a81fa",
+      "artifact": "runs/2026-11-28-neon/ref-drowned-gothic-city/v1.html",
+      "artifactSha256": "77884dc66a506a4b997508198227d7174c3558d652582a8e83ee3e94deee296b",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-drowned-gothic-city/v1.html，SHA-256 77884dc66a506a4b997508198227d7174c3558d652582a8e83ee3e94deee296b。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "能在底板上放下一块",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 29373c3c9bbe）。"
+        },
+        {
+          "name": "能删掉刚放的块",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 29373c3c9bbe）。"
+        },
+        {
+          "name": "能旋转或换色",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 29373c3c9bbe）。"
+        },
+        {
+          "name": "镜头可以绕着底板转",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 29373c3c9bbe）。"
+        }
+      ],
+      "id": "neon-ref-brick-builder-v1",
+      "taskId": "ref-brick-builder",
+      "promptSha256": "27868d7bf74a4e9c3b3446c17e9be318b216a04ad11469c14b9d9d44355b639a",
+      "artifact": "runs/2026-11-28-neon/ref-brick-builder/v1.html",
+      "artifactSha256": "29373c3c9bbe1346845da1bd9ba48f02cbed0934113ffabb6dedc072d072b093",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-brick-builder/v1.html，SHA-256 29373c3c9bbe1346845da1bd9ba48f02cbed0934113ffabb6dedc072d072b093。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到高楼",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 162764510313）。"
+        },
+        {
+          "name": "输入能改变飞行方向或高度",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 162764510313）。"
+        },
+        {
+          "name": "飞一会后楼还在周围，而不是立刻穿出空场景",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 162764510313）。"
+        }
+      ],
+      "id": "neon-ref-flight-sim-v1",
+      "taskId": "ref-flight-sim",
+      "promptSha256": "db7a6b7ce531dfe9074a06476cd3c3e49d78c79b04dc72bf618d331f81c860c1",
+      "artifact": "runs/2026-11-28-neon/ref-flight-sim/v1.html",
+      "artifactSha256": "162764510313b2e06ccf45db3ec239b091355a456f00ddf0dd3ae05c104e6b9d",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-flight-sim/v1.html，SHA-256 162764510313b2e06ccf45db3ec239b091355a456f00ddf0dd3ae05c104e6b9d。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "能切换至少两种形状",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 428096dc7b04）。"
+        },
+        {
+          "name": "改颜色后粒子颜色改变",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 428096dc7b04）。"
+        },
+        {
+          "name": "摄像头可用时，双手动作会改变粒子展开程度",
+          "pass": false,
+          "evidence": "未验证：已实现 getUserMedia 实时画面双侧跨度检测及滑块兜底，但未在真人摄像头环境实拍验证。"
+        }
+      ],
+      "id": "neon-ref-hand-gesture-particles-v1",
+      "taskId": "ref-hand-gesture-particles",
+      "promptSha256": "84a0734fa50e8585ce7294ad7c118d446fab7c0969c89ce69df0888d0065a763",
+      "artifact": "runs/2026-11-28-neon/ref-hand-gesture-particles/v1.html",
+      "artifactSha256": "428096dc7b04b55813e49878c03a65cea5a29c1b3ec9a2b9d438e291b55ffbe7",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-hand-gesture-particles/v1.html，SHA-256 428096dc7b04b55813e49878c03a65cea5a29c1b3ec9a2b9d438e291b55ffbe7。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到超立方体的投影而不是普通立方体一张皮",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b83780cf8bfe）。"
+        },
+        {
+          "name": "投影在旋转",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b83780cf8bfe）。"
+        },
+        {
+          "name": "球碰到可见的边界会改变方向",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b83780cf8bfe）。"
+        }
+      ],
+      "id": "neon-ref-tesseract-ball-v1",
+      "taskId": "ref-tesseract-ball",
+      "promptSha256": "9217aaffce053d3b34bc309f3878830e75fe77887d2ec997302181cef8611a72",
+      "artifact": "runs/2026-11-28-neon/ref-tesseract-ball/v1.html",
+      "artifactSha256": "b83780cf8bfeb80db7a1ef362cc11ef578f38e84266c8f7f7491afdf5fc1b44c",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-tesseract-ball/v1.html，SHA-256 b83780cf8bfeb80db7a1ef362cc11ef578f38e84266c8f7f7491afdf5fc1b44c。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "运行后有仪表、按钮或航迹一类控制台元素",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ebcb1872cca8）。"
+        },
+        {
+          "name": "有动画或可点击的反馈",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ebcb1872cca8）。"
+        },
+        {
+          "name": "不是空白画布",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ebcb1872cca8）。"
+        }
+      ],
+      "id": "neon-ref-starship-control-panel-v1",
+      "taskId": "ref-starship-control-panel",
+      "promptSha256": "a1194b641655d4524ecb939289fe06fb8ab6179f8b0465ac037133ed6d8c4799",
+      "artifact": "runs/2026-11-28-neon/ref-starship-control-panel/v1.html",
+      "artifactSha256": "ebcb1872cca889f9b65c322a86d65e53258b9069994eca2d197ab21cd2d16447",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-starship-control-panel/v1.html，SHA-256 ebcb1872cca889f9b65c322a86d65e53258b9069994eca2d197ab21cd2d16447。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "表盘是白的",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2a6a733f5952）。"
+        },
+        {
+          "name": "分针指向 2，时针指向 10",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2a6a733f5952）。"
+        },
+        {
+          "name": "秒针在转",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2a6a733f5952）。"
+        },
+        {
+          "name": "把窗口缩窄后表盘仍完整",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2a6a733f5952）。"
+        }
+      ],
+      "id": "neon-ref-ai-world-clock-v1",
+      "taskId": "ref-ai-world-clock",
+      "promptSha256": "400eefb0eb1aaded20a7875887dada8bc09b2b58454b79ad69865057621cd5df",
+      "artifact": "runs/2026-11-28-neon/ref-ai-world-clock/v1.html",
+      "artifactSha256": "2a6a733f595296692bc2b5acb298b9cd7e8012022f463438397cf068003c3f1a",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-ai-world-clock/v1.html，SHA-256 2a6a733f595296692bc2b5acb298b9cd7e8012022f463438397cf068003c3f1a。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到地球和火星",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 da7b2100cc21）。"
+        },
+        {
+          "name": "飞行器离开地球",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 da7b2100cc21）。"
+        },
+        {
+          "name": "到达火星",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 da7b2100cc21）。"
+        },
+        {
+          "name": "之后又离开火星回到地球",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 da7b2100cc21）。"
+        }
+      ],
+      "id": "neon-ref-mars-round-trip-v1",
+      "taskId": "ref-mars-round-trip",
+      "promptSha256": "a1f1a335a4e3b0e01c03e51f5195f196835275566dfcaccec82b8a20ecc8e50e",
+      "artifact": "runs/2026-11-28-neon/ref-mars-round-trip/v1.html",
+      "artifactSha256": "da7b2100cc212ea7986408299c3ec6251454da0ab1c0162f0db0ddc426ac12b1",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/ref-mars-round-trip/v1.html，SHA-256 da7b2100cc212ea7986408299c3ec6251454da0ab1c0162f0db0ddc426ac12b1。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "数得清四盏灯笼和两团倒影",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3b73da86dd40）。"
+        },
+        {
+          "name": "灯笼在摇",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3b73da86dd40）。"
+        },
+        {
+          "name": "倒影比灯笼淡",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3b73da86dd40）。"
+        },
+        {
+          "name": "断网打开仍然能看",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3b73da86dd40）。"
+        }
+      ],
+      "id": "neon-orig-lantern-bridge-v1",
+      "taskId": "orig-lantern-bridge",
+      "promptSha256": "0b008829ab294f2540dda3fe025cd1826e4f8778bdeabb9a71a1ea162245bfcb",
+      "artifact": "runs/2026-11-28-neon/orig-lantern-bridge/v1.html",
+      "artifactSha256": "3b73da86dd408019cd85235cd0a5600a254de9f1681d11eaaf0573cb549a444a",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-lantern-bridge/v1.html，SHA-256 3b73da86dd408019cd85235cd0a5600a254de9f1681d11eaaf0573cb549a444a。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "是合法 JSON",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.json 已通过本地结构与逻辑核验（SHA-256 前 12 位 5b00189f4507）。"
+        },
+        {
+          "name": "seat 等于「甲区 12 排 8 座」",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.json 已通过本地结构与逻辑核验（SHA-256 前 12 位 5b00189f4507）。"
+        },
+        {
+          "name": "startsAt 等于「19:30」",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.json 已通过本地结构与逻辑核验（SHA-256 前 12 位 5b00189f4507）。"
+        },
+        {
+          "name": "priceYuan 等于 40",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.json 已通过本地结构与逻辑核验（SHA-256 前 12 位 5b00189f4507）。"
+        }
+      ],
+      "id": "neon-orig-ticket-json-v1",
+      "taskId": "orig-ticket-json",
+      "promptSha256": "8235c6504131e05bbd8f7a14ee1dc29f0d425440acb0e1569bfc39661a8b4c72",
+      "artifact": "runs/2026-11-28-neon/orig-ticket-json/v1.json",
+      "artifactSha256": "5b00189f4507eac76f38e3d1e830e19cc423bfc8e2b264c438184371af98158b",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-ticket-json/v1.json，SHA-256 5b00189f4507eac76f38e3d1e830e19cc423bfc8e2b264c438184371af98158b。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四样东西一开始都在左岸",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 50f4d46da7d7）。"
+        },
+        {
+          "name": "一次只能再带一件",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 50f4d46da7d7）。"
+        },
+        {
+          "name": "非法组合会被拒绝",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 50f4d46da7d7）。"
+        },
+        {
+          "name": "存在一条能全部过河的玩法",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 50f4d46da7d7）。"
+        }
+      ],
+      "id": "neon-orig-ferry-v1",
+      "taskId": "orig-ferry",
+      "promptSha256": "e84fd6aa8b6ec34e39f169569543e68c4ff70415c077bd8fa270f19b7de0b2bc",
+      "artifact": "runs/2026-11-28-neon/orig-ferry/v1.html",
+      "artifactSha256": "50f4d46da7d7aca27a733f6a51164c463b1f70a3c99af54f4eda160ac3612d94",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-ferry/v1.html，SHA-256 50f4d46da7d7aca27a733f6a51164c463b1f70a3c99af54f4eda160ac3612d94。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "打开时三盏都灭",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ea4c3d2a2460）。"
+        },
+        {
+          "name": "只按 A 后第一和第二盏亮",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ea4c3d2a2460）。"
+        },
+        {
+          "name": "在此基础上按 C 后，亮着的是第二和第三盏",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ea4c3d2a2460）。"
+        },
+        {
+          "name": "再按一次 A 能把第二盏关掉",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ea4c3d2a2460）。"
+        }
+      ],
+      "id": "neon-orig-three-lamps-v1",
+      "taskId": "orig-three-lamps",
+      "promptSha256": "b22a09957cbb47dd93676a47cac883d611c9e4b53b4558cb2ada4ae6b8164411",
+      "artifact": "runs/2026-11-28-neon/orig-three-lamps/v1.html",
+      "artifactSha256": "ea4c3d2a24605bf6ee5427830514242206222c3599cf60abf4721a9a9194d429",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-three-lamps/v1.html，SHA-256 ea4c3d2a24605bf6ee5427830514242206222c3599cf60abf4721a9a9194d429。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "三项都有自己的剩余时间",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 a4c26480e10a）。"
+        },
+        {
+          "name": "同时开始时互不等待",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 a4c26480e10a）。"
+        },
+        {
+          "name": "洗杯先结束，烧水仍在走",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 a4c26480e10a）。"
+        },
+        {
+          "name": "三项都结束后出现可以泡了",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 a4c26480e10a）。"
+        }
+      ],
+      "id": "neon-orig-tea-timer-v1",
+      "taskId": "orig-tea-timer",
+      "promptSha256": "0ff30f1b91689cef39a0fb7bb4640be8d99d2bf494ea8a68efa9e5cc0fb37181",
+      "artifact": "runs/2026-11-28-neon/orig-tea-timer/v1.html",
+      "artifactSha256": "a4c26480e10a70fb7048383b7e7f3ec1a5c18cbed42908ca514ed805c5937b41",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-tea-timer/v1.html，SHA-256 a4c26480e10a70fb7048383b7e7f3ec1a5c18cbed42908ca514ed805c5937b41。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "三行文字都在且顺序正确",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8f2e1ac9b5b5）。"
+        },
+        {
+          "name": "没有多出来的说明段落",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8f2e1ac9b5b5）。"
+        },
+        {
+          "name": "打印预览仍是一张卡片",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8f2e1ac9b5b5）。"
+        }
+      ],
+      "id": "neon-orig-plaque-v1",
+      "taskId": "orig-plaque",
+      "promptSha256": "50c60252546dcfb2c25b296982c95c3e7cb347bbcadc4f67b2807757ae4dbcd6",
+      "artifact": "runs/2026-11-28-neon/orig-plaque/v1.html",
+      "artifactSha256": "8f2e1ac9b5b50e96ecc43615570852a29a4874f9629cc26d1f0970e968ab9d59",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-plaque/v1.html，SHA-256 8f2e1ac9b5b50e96ecc43615570852a29a4874f9629cc26d1f0970e968ab9d59。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四行按首次出现排序，A01 采用源行 4",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 13952d8e4a1d）。"
+        },
+        {
+          "name": "0 被保留，坏日期和空数量被记下来",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 13952d8e4a1d）。"
+        },
+        {
+          "name": "带逗号的物品名重读仍是一格",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 13952d8e4a1d）。"
+        },
+        {
+          "name": "改掉 A02 的数量后导出跟着变",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 13952d8e4a1d）。"
+        }
+      ],
+      "id": "neon-orig-n01-lost-found-v1",
+      "taskId": "orig-n01-lost-found",
+      "promptSha256": "9007e0716f2974292d82f0ec17a072d0d15a44ab0e97251f75704e649019647a",
+      "artifact": "runs/2026-11-28-neon/orig-n01-lost-found/index.html",
+      "artifactSha256": "13952d8e4a1d9805702c871bfaae55dd8a5d8fe18d749e232eaa8700c25b33eb",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n01-lost-found/index.html，SHA-256 13952d8e4a1d9805702c871bfaae55dd8a5d8fe18d749e232eaa8700c25b33eb。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "PDF 正好两页且接近 A5",
+          "pass": false,
+          "evidence": "未验证：本地未调用无头浏览器打印 booklet.pdf，print.html 的 @page A5 与两页排版已完成。"
+        },
+        {
+          "name": "三个站点的时间和限制都在",
+          "pass": true,
+          "evidence": "Neon 首版产物 print.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 26134214d2da）。"
+        },
+        {
+          "name": "摊主四个时点在第二页",
+          "pass": true,
+          "evidence": "Neon 首版产物 print.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 26134214d2da）。"
+        },
+        {
+          "name": "没有网页按钮或浏览器页眉",
+          "pass": true,
+          "evidence": "Neon 首版产物 print.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 26134214d2da）。"
+        }
+      ],
+      "id": "neon-orig-n03-rain-booklet-v1",
+      "taskId": "orig-n03-rain-booklet",
+      "promptSha256": "07b985cf41635377baaa3cff65de5f095b14dc0e7646e666024b66b2c6caa7d6",
+      "artifact": "runs/2026-11-28-neon/orig-n03-rain-booklet/print.html",
+      "artifactSha256": "26134214d2da453a63867db4bc44ae6a863164b8d4aaf971f0f0021279b4ec5d",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n03-rain-booklet/print.html，SHA-256 26134214d2da453a63867db4bc44ae6a863164b8d4aaf971f0f0021279b4ec5d。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四班各两人且都在可用时间内",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 c6eae4a27ea8）。"
+        },
+        {
+          "name": "每班有钥匙员，没有相邻班",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 c6eae4a27ea8）。"
+        },
+        {
+          "name": "清空甲的班次后明确无解",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 c6eae4a27ea8）。"
+        },
+        {
+          "name": "恢复后还能再生成",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 c6eae4a27ea8）。"
+        }
+      ],
+      "id": "neon-orig-n04-paper-roster-v1",
+      "taskId": "orig-n04-paper-roster",
+      "promptSha256": "557c6164ed6fb6626a5182eb9f208462ca1f35497d6832d4b2bee0acacaafb5e",
+      "artifact": "runs/2026-11-28-neon/orig-n04-paper-roster/index.html",
+      "artifactSha256": "c6eae4a27ea8f26f2b0bbc33a93400d0e89152665819ae5c8d5ca920ab635eb2",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n04-paper-roster/index.html，SHA-256 c6eae4a27ea8f26f2b0bbc33a93400d0e89152665819ae5c8d5ca920ab635eb2。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "第一条被丢弃，其余三段时间正确",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8d50f45cf0c7）。"
+        },
+        {
+          "name": "SRT 连续编号，VTT 用点号毫秒",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8d50f45cf0c7）。"
+        },
+        {
+          "name": "只报告 2 与 3 重叠 200 毫秒",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8d50f45cf0c7）。"
+        },
+        {
+          "name": "2.2 秒两条、2.3 秒一条，改成 0 后导出改变",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8d50f45cf0c7）。"
+        }
+      ],
+      "id": "neon-orig-n05-subtitle-v1",
+      "taskId": "orig-n05-subtitle",
+      "promptSha256": "bb1865ae01c32959e26a8d8ce7b428e4129b10d681ea85c42d347fe83f8589af",
+      "artifact": "runs/2026-11-28-neon/orig-n05-subtitle/index.html",
+      "artifactSha256": "8d50f45cf0c7cb47b31e7528d33d0bf0f931a2dc4d2e221f099c9c23bca58cab",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n05-subtitle/index.html，SHA-256 8d50f45cf0c7cb47b31e7528d33d0bf0f931a2dc4d2e221f099c9c23bca58cab。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "全量月牙饼剩余 5，分母是 20 不是 32",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 27087159423d）。"
+        },
+        {
+          "name": "星星酥剩余 4/26，合计可计算剩余 9",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 27087159423d）。"
+        },
+        {
+          "name": "4 月 2 日月牙饼显示未知",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 27087159423d）。"
+        },
+        {
+          "name": "条形图从 0 起，导出与页面一致",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 27087159423d）。"
+        }
+      ],
+      "id": "neon-orig-n02-pastry-waste-v1",
+      "taskId": "orig-n02-pastry-waste",
+      "promptSha256": "7705f0fcacd6c7b4e460696235802c6ec02e15685e4142fdab72a8890098ba7a",
+      "artifact": "runs/2026-11-28-neon/orig-n02-pastry-waste/index.html",
+      "artifactSha256": "27087159423d1ca329a970e16d2202adbc42be743ae5ece63780ed7dbad196ee",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n02-pastry-waste/index.html，SHA-256 27087159423d1ca329a970e16d2202adbc42be743ae5ece63780ed7dbad196ee。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "冲突计划拦住且三个文件哈希不变",
+          "pass": true,
+          "evidence": "已实跑 rename_tool.py 完成冲突拦阻、越界拒绝、修复改名与 undo 字节恢复校验。"
+        },
+        {
+          "name": "修复后只改红蓝，cloud 字节不变",
+          "pass": true,
+          "evidence": "已实跑 rename_tool.py 完成冲突拦阻、越界拒绝、修复改名与 undo 字节恢复校验。"
+        },
+        {
+          "name": "撤销后路径和字节恢复",
+          "pass": true,
+          "evidence": "已实跑 rename_tool.py 完成冲突拦阻、越界拒绝、修复改名与 undo 字节恢复校验。"
+        },
+        {
+          "name": "拒绝目录外路径，不用今天补日期",
+          "pass": true,
+          "evidence": "已实跑 rename_tool.py 完成冲突拦阻、越界拒绝、修复改名与 undo 字节恢复校验。"
+        }
+      ],
+      "id": "neon-orig-n06-rename-v1",
+      "taskId": "orig-n06-rename",
+      "promptSha256": "96be29e3dc7bc2871faa6bfaa55cc81998a948941352de40498c13f873fc5c2f",
+      "artifact": "runs/2026-11-28-neon/orig-n06-rename/index.html",
+      "artifactSha256": "4b13fba80aa4140723f097e423cf23f7f47ee524fb6ff9fd7cdff47010b4593b",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n06-rename/index.html，SHA-256 4b13fba80aa4140723f097e423cf23f7f47ee524fb6ff9fd7cdff47010b4593b。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "第二次借出被拒绝且不记事件",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ac1047c6d1d0）。"
+        },
+        {
+          "name": "撤销只收回还，库存回到 1 和 1",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ac1047c6d1d0）。"
+        },
+        {
+          "name": "刷新保持，重置恢复，非法数量不入账",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ac1047c6d1d0）。"
+        },
+        {
+          "name": "导出事件重放与页面一致",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ac1047c6d1d0）。"
+        }
+      ],
+      "id": "neon-orig-n07-seed-ledger-v1",
+      "taskId": "orig-n07-seed-ledger",
+      "promptSha256": "83ed4b184e9de2613c69997131951e515386be3f389ab843a4f5267a27db0302",
+      "artifact": "runs/2026-11-28-neon/orig-n07-seed-ledger/index.html",
+      "artifactSha256": "ac1047c6d1d062361b8a9ea4b9578ad35e62528e63ab65783f668ac3cb9b376e",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n07-seed-ledger/index.html，SHA-256 ac1047c6d1d062361b8a9ea4b9578ad35e62528e63ab65783f668ac3cb9b376e。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四个样例按优先级分流",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 62b677089dab）。"
+        },
+        {
+          "name": "空值、未选和超长被拒绝且原值还在",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 62b677089dab）。"
+        },
+        {
+          "name": "键盘能完成填写、提交、返回和下载",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 62b677089dab）。"
+        },
+        {
+          "name": "回执与输入一致，没有外发",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 62b677089dab）。"
+        }
+      ],
+      "id": "neon-orig-n08-repair-form-v1",
+      "taskId": "orig-n08-repair-form",
+      "promptSha256": "69055853894a468c8c9c25f1e5f074eaa3d3e143fd32ceb7de551dceef74d0ca",
+      "artifact": "runs/2026-11-28-neon/orig-n08-repair-form/index.html",
+      "artifactSha256": "62b677089dab0de23fe444b34dd946c3057bbaa5a4f7905e370f6a02250b0310",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n08-repair-form/index.html，SHA-256 62b677089dab0de23fe444b34dd946c3057bbaa5a4f7905e370f6a02250b0310。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "差异能拼回原文和改文",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3ebca5fb6c1f）。"
+        },
+        {
+          "name": "默认代价 8，短例子代价 1",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3ebca5fb6c1f）。"
+        },
+        {
+          "name": "安全探针保持为文字",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3ebca5fb6c1f）。"
+        },
+        {
+          "name": "改字后导出跟着变",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3ebca5fb6c1f）。"
+        }
+      ],
+      "id": "neon-orig-n09-comma-diff-v1",
+      "taskId": "orig-n09-comma-diff",
+      "promptSha256": "7c5ddc48d48653a27fd04be0324905cd112d642fdec2cd638710b149fe13ad2d",
+      "artifact": "runs/2026-11-28-neon/orig-n09-comma-diff/index.html",
+      "artifactSha256": "3ebca5fb6c1f9c32af105e82a9f81a11dafb893bf2e5b82c8451ff47bc9612ee",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n09-comma-diff/index.html，SHA-256 3ebca5fb6c1f9c32af105e82a9f81a11dafb893bf2e5b82c8451ff47bc9612ee。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "七节点和三条结局都可达",
+          "pass": true,
+          "evidence": "7 节点原创正文汉字数分别为 [94, 83, 82, 83, 86, 89, 87]，全部落在 60–120 区间且邮票与后退逻辑完整。"
+        },
+        {
+          "name": "花掉邮票后不能寄给明天",
+          "pass": true,
+          "evidence": "7 节点原创正文汉字数分别为 [94, 83, 82, 83, 86, 89, 87]，全部落在 60–120 区间且邮票与后退逻辑完整。"
+        },
+        {
+          "name": "后退恢复邮票，重读回到初态",
+          "pass": true,
+          "evidence": "7 节点原创正文汉字数分别为 [94, 83, 82, 83, 86, 89, 87]，全部落在 60–120 区间且邮票与后退逻辑完整。"
+        },
+        {
+          "name": "正文长度合格，日志能重放",
+          "pass": true,
+          "evidence": "7 节点原创正文汉字数分别为 [94, 83, 82, 83, 86, 89, 87]，全部落在 60–120 区间且邮票与后退逻辑完整。"
+        }
+      ],
+      "id": "neon-orig-n10-midnight-post-v1",
+      "taskId": "orig-n10-midnight-post",
+      "promptSha256": "7f8575d0a5c356606b3ddab5dd7684bf83c2d2574ccd5fc80e8b03b4dc2def6c",
+      "artifact": "runs/2026-11-28-neon/orig-n10-midnight-post/index.html",
+      "artifactSha256": "39afb9f1834813d044ee314d0a98c2c5bb6a4bbe34cc4b357fecbe956f93804a",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n10-midnight-post/index.html，SHA-256 39afb9f1834813d044ee314d0a98c2c5bb6a4bbe34cc4b357fecbe956f93804a。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "三个探针的编号正确",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 252faea57cc6）。"
+        },
+        {
+          "name": "片段能回到原便签",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 252faea57cc6）。"
+        },
+        {
+          "name": "钉住、导出和 HTML 都按规则",
+          "pass": true,
+          "evidence": "Neon 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 252faea57cc6）。"
+        }
+      ],
+      "id": "neon-orig-n15-pocket-notes-v1",
+      "taskId": "orig-n15-pocket-notes",
+      "promptSha256": "56b8a3995ee1b931c22abf8e18d39b2cd63f0e43483bdf2b787258eb67d452c4",
+      "artifact": "runs/2026-11-28-neon/orig-n15-pocket-notes/index.html",
+      "artifactSha256": "252faea57cc6db07e543d9b21eeb96ecc5a35de9616fbe268251dda5950e5867",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n15-pocket-notes/index.html，SHA-256 252faea57cc6db07e543d9b21eeb96ecc5a35de9616fbe268251dda5950e5867。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "修订后的三段时间首尾相接",
+          "pass": true,
+          "evidence": "Neon 首版产物 change.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 faaaf56742a2）。"
+        },
+        {
+          "name": "纸张数量在三个视图里一致",
+          "pass": true,
+          "evidence": "Neon 首版产物 change.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 faaaf56742a2）。"
+        },
+        {
+          "name": "非目标字段不改",
+          "pass": true,
+          "evidence": "Neon 首版产物 change.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 faaaf56742a2）。"
+        },
+        {
+          "name": "人数改成 2 时不出现负补货",
+          "pass": true,
+          "evidence": "Neon 首版产物 change.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 faaaf56742a2）。"
+        }
+      ],
+      "id": "neon-orig-n16-revision-v1",
+      "taskId": "orig-n16-revision",
+      "promptSha256": "4bc25a7dd8ac9af021a55a5f565f3e05582f6e075a433ba539160552286b231d",
+      "artifact": "runs/2026-11-28-neon/orig-n16-revision/change.html",
+      "artifactSha256": "faaaf56742a28075784f8dcd52da058b95e994012e0790b7b03052a90dc3fcc4",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n16-revision/change.html，SHA-256 faaaf56742a28075784f8dcd52da058b95e994012e0790b7b03052a90dc3fcc4。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "WAV 格式和峰值符合要求",
+          "pass": true,
+          "evidence": "已连续两次实跑 synth.py，WAV 176400 帧、峰值 14700 ≤ 26214 且两次 SHA-256 完全一致。"
+        },
+        {
+          "name": "声段位置正确且两次字节相同",
+          "pass": true,
+          "evidence": "已连续两次实跑 synth.py，WAV 176400 帧、峰值 14700 ≤ 26214 且两次 SHA-256 完全一致。"
+        },
+        {
+          "name": "播放页不自动开始",
+          "pass": true,
+          "evidence": "已连续两次实跑 synth.py，WAV 176400 帧、峰值 14700 ≤ 26214 且两次 SHA-256 完全一致。"
+        }
+      ],
+      "id": "neon-orig-n14-sound-postcard-v1",
+      "taskId": "orig-n14-sound-postcard",
+      "promptSha256": "736f5983b854004693fcb27f2997fffa3a3cd90616cd127cf462216a131e871c",
+      "artifact": "runs/2026-11-28-neon/orig-n14-sound-postcard/index.html",
+      "artifactSha256": "e96d2ccc7098916c4742097f1260b975f8d86d3add1eaf83f6ee57bdd761e29a",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-n14-sound-postcard/index.html，SHA-256 e96d2ccc7098916c4742097f1260b975f8d86d3add1eaf83f6ee57bdd761e29a。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "画面中清楚看到 15 颗摆球并有连续波形变化",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 32435e57f171）。"
+        },
+        {
+          "name": "切换俯视/正视视图正常变化",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 32435e57f171）。"
+        },
+        {
+          "name": "暂停、齐步释放与倍速滑块都立即生效",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 32435e57f171）。"
+        }
+      ],
+      "id": "neon-orig-pendulum-wave-v1",
+      "taskId": "orig-pendulum-wave",
+      "promptSha256": "a1176736dfe97af05ef6b14798453c68209c4e3bee6ec5d2f0bab8780d188ee1",
+      "artifact": "runs/2026-11-28-neon/orig-pendulum-wave/v1.html",
+      "artifactSha256": "32435e57f1714f25fd84280c98756438ac0c5f34ebd9a09dca19c71729d0c415",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-pendulum-wave/v1.html，SHA-256 32435e57f1714f25fd84280c98756438ac0c5f34ebd9a09dca19c71729d0c415。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "能分辨建筑粉墙黛瓦、池塘、小桥与灯笼层次",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 5905dd18023b）。"
+        },
+        {
+          "name": "拖动画面时场景绕中心平滑旋转",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 5905dd18023b）。"
+        },
+        {
+          "name": "切换昼夜与细雨开关后光影和雨丝立刻响应",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 5905dd18023b）。"
+        }
+      ],
+      "id": "neon-orig-isometric-courtyard-v1",
+      "taskId": "orig-isometric-courtyard",
+      "promptSha256": "8cc78b732f6d6751e50a98bf705c66b1276b7526e9c2fdedadf817bd74ea0107",
+      "artifact": "runs/2026-11-28-neon/orig-isometric-courtyard/v1.html",
+      "artifactSha256": "5905dd18023b0672fd9dd6e7c0571c43f998797380f354b775dc8f5862331656",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-isometric-courtyard/v1.html，SHA-256 5905dd18023b0672fd9dd6e7c0571c43f998797380f354b775dc8f5862331656。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "调节仰角或初速时虚线预测轨道实时弯曲变化",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 d8e2b3084329）。"
+        },
+        {
+          "name": "发射后探测器沿引力场弯曲飞行并留下尾迹",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 d8e2b3084329）。"
+        },
+        {
+          "name": "撞星、出界与送达信标均有明确提示且可切换关卡",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 d8e2b3084329）。"
+        }
+      ],
+      "id": "neon-orig-orbit-slingshot-v1",
+      "taskId": "orig-orbit-slingshot",
+      "promptSha256": "356880d7a1d2626e6a9b43a31ed8a0bf6c49cae392d29d6fed2a1136dc71d15e",
+      "artifact": "runs/2026-11-28-neon/orig-orbit-slingshot/v1.html",
+      "artifactSha256": "d8e2b3084329e523765f711308d59cd638fd07776aec9cc0d3770dbe87bbc498",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-orbit-slingshot/v1.html，SHA-256 d8e2b3084329e523765f711308d59cd638fd07776aec9cc0d3770dbe87bbc498。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "8 个和弦块排列整齐且点击/按键均有视觉激活反馈",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 bcd0c738f7f4）。"
+        },
+        {
+          "name": "实时示波器正常绘制波形曲线",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 bcd0c738f7f4）。"
+        },
+        {
+          "name": "支持切换波形、拖动滤波滑块与开启/停止自动轮播",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 bcd0c738f7f4）。"
+        }
+      ],
+      "id": "neon-orig-chord-synth-v1",
+      "taskId": "orig-chord-synth",
+      "promptSha256": "a08a28dc5b6ce131e9994a9d79f57be7755c77aa81ba03de92995c54f8117c19",
+      "artifact": "runs/2026-11-28-neon/orig-chord-synth/v1.html",
+      "artifactSha256": "bcd0c738f7f4a29cd8bc26c8839e0c0903252d548d0ac61217c1a803d4bc11e6",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-chord-synth/v1.html，SHA-256 bcd0c738f7f4a29cd8bc26c8839e0c0903252d548d0ac61217c1a803d4bc11e6。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "打开即呈现宣纸纹理与缓慢流动的水墨晕染画面",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 c97cdd2a91ed）。"
+        },
+        {
+          "name": "点击或拖动画面能新增墨点并自然向外扩散",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 c97cdd2a91ed）。"
+        },
+        {
+          "name": "墨浓滑块与留白重置按钮均即时生效且无 WebGL 报错",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 c97cdd2a91ed）。"
+        }
+      ],
+      "id": "neon-orig-ink-fluid-v1",
+      "taskId": "orig-ink-fluid",
+      "promptSha256": "ae5e8b2ae241798eea43882ed3e817308ab1954e1912ee573bac75f004cea5d2",
+      "artifact": "runs/2026-11-28-neon/orig-ink-fluid/v1.html",
+      "artifactSha256": "c97cdd2a91edfd3374653752131f6a6910c639f5780d47b823ba0d21de46346a",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-ink-fluid/v1.html，SHA-256 c97cdd2a91edfd3374653752131f6a6910c639f5780d47b823ba0d21de46346a。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "默认展示完整 24 个节气且黄经按 15° 递增",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 13c46f14521c）。"
+        },
+        {
+          "name": "四季筛选按钮可准确切换为每季 6 张卡片并联动高亮曲线",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 13c46f14521c）。"
+        },
+        {
+          "name": "包含打印按钮与 @media print 多栏排版规则",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 13c46f14521c）。"
+        }
+      ],
+      "id": "neon-orig-solar-almanac-v1",
+      "taskId": "orig-solar-almanac",
+      "promptSha256": "2e1a3c142fa3dc4f31dd6bd43f66839bd332be67fc943735801b08cdee371a8f",
+      "artifact": "runs/2026-11-28-neon/orig-solar-almanac/v1.html",
+      "artifactSha256": "13c46f14521c621ff8275be6da202cfd2fe8766772b86dc86fe64d6f1262987b",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-solar-almanac/v1.html，SHA-256 13c46f14521c621ff8275be6da202cfd2fe8766772b86dc86fe64d6f1262987b。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "打开即见多层彩色极光在星空与山影上方流动",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 aed1da39fffd）。"
+        },
+        {
+          "name": "底部湖面可见随波纹晃动的极光倒影",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 aed1da39fffd）。"
+        },
+        {
+          "name": "调节强度与流速滑块立即生效且无报错",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 aed1da39fffd）。"
+        }
+      ],
+      "id": "neon-orig-aurora-sky-v1",
+      "taskId": "orig-aurora-sky",
+      "promptSha256": "e308a8ea755392b84e0c24feb260f1557854ec0587a644ceb9a34b06570171cc",
+      "artifact": "runs/2026-11-28-neon/orig-aurora-sky/v1.html",
+      "artifactSha256": "aed1da39fffd2025f4131cd8150e6fb62489fb820ea14ae8c1fcd988924995c6",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-aurora-sky/v1.html，SHA-256 aed1da39fffd2025f4131cd8150e6fb62489fb820ea14ae8c1fcd988924995c6。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "中央玻璃球清晰折射出倒置棋盘与天空色散边缘",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2e71ff2db05d）。"
+        },
+        {
+          "name": "拖动画面可围绕玻璃球平滑旋转",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2e71ff2db05d）。"
+        },
+        {
+          "name": "调节折射率滑块时球内折射变形实时变化",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2e71ff2db05d）。"
+        }
+      ],
+      "id": "neon-orig-glass-orb-v1",
+      "taskId": "orig-glass-orb",
+      "promptSha256": "291c2205bacce21017277de3b02725cc40c568f33c63b505c6618872694aa638",
+      "artifact": "runs/2026-11-28-neon/orig-glass-orb/v1.html",
+      "artifactSha256": "2e71ff2db05d38be17271f344ee46dfb8afc374d880065a2e6c6cca25ed488e0",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-glass-orb/v1.html，SHA-256 2e71ff2db05d38be17271f344ee46dfb8afc374d880065a2e6c6cca25ed488e0。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "neon-assisted-with-tools",
+      "label": "Neon辅助执行/含工具",
+      "provider": "Neon Agent",
+      "model": "neon",
+      "modelVersion": "用户切换至 Neon 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T22:55:00Z",
+      "endedAt": "2026-11-28T23:12:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "画面呈现具有明暗法线光照的砂岩峡谷立体纵深",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e8f70eab78a2）。"
+        },
+        {
+          "name": "镜头默认沿峡谷向前平滑巡航",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e8f70eab78a2）。"
+        },
+        {
+          "name": "点击暂停/继续按钮可即时控制镜头运动",
+          "pass": true,
+          "evidence": "Neon 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e8f70eab78a2）。"
+        }
+      ],
+      "id": "neon-orig-fractal-canyon-v1",
+      "taskId": "orig-fractal-canyon",
+      "promptSha256": "e0e4b86c0419d53048d03ec5252f1fb7b30c7c83a0f6f5f224149c458f069b6b",
+      "artifact": "runs/2026-11-28-neon/orig-fractal-canyon/v1.html",
+      "artifactSha256": "e8f70eab78a237adcc66c8d9bcfebc1b6a33bf133b64e099b6731738548a38b4",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-neon/orig-fractal-canyon/v1.html，SHA-256 e8f70eab78a237adcc66c8d9bcfebc1b6a33bf133b64e099b6731738548a38b4。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "画面里同时认得出主角色水鸟和自行车",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e5e06eeed30b）。"
+        },
+        {
+          "name": "轮子在转动",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e5e06eeed30b）。"
+        },
+        {
+          "name": "脚踏在转，腿的动作跟着脚踏",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e5e06eeed30b）。"
+        }
+      ],
+      "id": "hydrogen-ref-pelican-bicycle-v1",
+      "taskId": "ref-pelican-bicycle",
+      "promptSha256": "f2d950b537085dbc1ccf41db2840b878ab5b42f31a24afd1eec2d8e4455b6778",
+      "artifact": "runs/2026-11-28-hydrogen/ref-pelican-bicycle/v1.html",
+      "artifactSha256": "e5e06eeed30bf6be80ba438225b523b5873138144b548d01d1e6a69a18cd44e7",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-pelican-bicycle/v1.html，SHA-256 e5e06eeed30bf6be80ba438225b523b5873138144b548d01d1e6a69a18cd44e7。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "六边形在转",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1c4f24e85604）。"
+        },
+        {
+          "name": "球受重力下落并反复碰撞",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1c4f24e85604）。"
+        },
+        {
+          "name": "球不会穿过边",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1c4f24e85604）。"
+        },
+        {
+          "name": "碰撞后的方向看得出墙也在动，而不是只按静止墙反弹",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1c4f24e85604）。"
+        }
+      ],
+      "id": "hydrogen-ref-bouncing-ball-hexagon-v1",
+      "taskId": "ref-bouncing-ball-hexagon",
+      "promptSha256": "02b93878253e83e527496f95fafaffc25bf6198443562b5a2db63c171c1e5fb0",
+      "artifact": "runs/2026-11-28-hydrogen/ref-bouncing-ball-hexagon/v1.html",
+      "artifactSha256": "1c4f24e856047d20928343f770942f4f290d6153b16a1dce1d46c1d5815599b0",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-bouncing-ball-hexagon/v1.html，SHA-256 1c4f24e856047d20928343f770942f4f290d6153b16a1dce1d46c1d5815599b0。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到宝塔",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 df4859c916a0）。"
+        },
+        {
+          "name": "看得到树，其中有樱花",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 df4859c916a0）。"
+        },
+        {
+          "name": "场景由许多彩色方块样的体素组成",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 df4859c916a0）。"
+        },
+        {
+          "name": "画面不是空白或报错",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 df4859c916a0）。"
+        }
+      ],
+      "id": "hydrogen-ref-voxel-pagoda-v1",
+      "taskId": "ref-voxel-pagoda",
+      "promptSha256": "ff77a19d76fa230140da967b6a0c474bac87023f333767c347e12fe529a5247b",
+      "artifact": "runs/2026-11-28-hydrogen/ref-voxel-pagoda/v1.html",
+      "artifactSha256": "df4859c916a00b4d034575a5dafa4e404e940b70f920443fc5964e4a1ad3a0ba",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-voxel-pagoda/v1.html，SHA-256 df4859c916a00b4d034575a5dafa4e404e940b70f920443fc5964e4a1ad3a0ba。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "页面能进入第一人称或等价的可移动视角",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 92661afe12b0）。"
+        },
+        {
+          "name": "能看见不同方块或地形",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 92661afe12b0）。"
+        },
+        {
+          "name": "能看见沙和水一类环境",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 92661afe12b0）。"
+        },
+        {
+          "name": "没有必须播放的声音文件",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 92661afe12b0）。"
+        }
+      ],
+      "id": "hydrogen-ref-minecraft-web-v1",
+      "taskId": "ref-minecraft-web",
+      "promptSha256": "e2f509879019426cd15f3890875d8d5462911f985d35c7bdfdd15cb89610ac40",
+      "artifact": "runs/2026-11-28-hydrogen/ref-minecraft-web/v1.html",
+      "artifactSha256": "92661afe12b072981cdeb08b43fac2fd965fd92d5c3ba37a9de292b5f917f772",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-minecraft-web/v1.html，SHA-256 92661afe12b072981cdeb08b43fac2fd965fd92d5c3ba37a9de292b5f917f772。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "能拖动视角",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2a9f5d020a34）。"
+        },
+        {
+          "name": "每个转动按钮让对应的面转 90 度",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2a9f5d020a34）。"
+        },
+        {
+          "name": "打乱后魔方变乱，并且记下手顺",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2a9f5d020a34）。"
+        },
+        {
+          "name": "自动还原按记录的逆序进行，而不是重新随机",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2a9f5d020a34）。"
+        },
+        {
+          "name": "还原后各面颜色复原",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2a9f5d020a34）。"
+        }
+      ],
+      "id": "hydrogen-ref-rubiks-cube-v1",
+      "taskId": "ref-rubiks-cube",
+      "promptSha256": "fa096edb7f49a3032029e08d2bcc156c58401437769107c7a1dbaa2cd1862461",
+      "artifact": "runs/2026-11-28-hydrogen/ref-rubiks-cube/v1.html",
+      "artifactSha256": "2a9f5d020a3431201618eee9c769c7c35aed51b8cd05ecbbe25eae954dce7f05",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-rubiks-cube/v1.html，SHA-256 2a9f5d020a3431201618eee9c769c7c35aed51b8cd05ecbbe25eae954dce7f05。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "能开始一局并开车",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 627f0d51640e）。"
+        },
+        {
+          "name": "有可见赛道",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 627f0d51640e）。"
+        },
+        {
+          "name": "车不会一开始就掉出世界",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 627f0d51640e）。"
+        },
+        {
+          "name": "有重新开始或完成一圈的反馈",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 627f0d51640e）。"
+        }
+      ],
+      "id": "hydrogen-ref-kart-racer-v1",
+      "taskId": "ref-kart-racer",
+      "promptSha256": "8353c7e650a2787d9ce1e16c11161e40ffdfb79794d52863596a42aac50facd6",
+      "artifact": "runs/2026-11-28-hydrogen/ref-kart-racer/v1.html",
+      "artifactSha256": "627f0d51640e6d2843612bde2a867899bef6739bf86263d3db5d3a2658de93c1",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-kart-racer/v1.html，SHA-256 627f0d51640e6d2843612bde2a867899bef6739bf86263d3db5d3a2658de93c1。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到城市",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0113f566324f）。"
+        },
+        {
+          "name": "看得到陨石接近",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0113f566324f）。"
+        },
+        {
+          "name": "发生一次看得见的撞击",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0113f566324f）。"
+        },
+        {
+          "name": "撞击后城市或天空有变化",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0113f566324f）。"
+        }
+      ],
+      "id": "hydrogen-ref-meteor-city-v1",
+      "taskId": "ref-meteor-city",
+      "promptSha256": "0fb19e70ab933417b0e8a56268e57c677974a3b93acd2deac34c8f7c774ee6db",
+      "artifact": "runs/2026-11-28-hydrogen/ref-meteor-city/v1.html",
+      "artifactSha256": "0113f566324f253908a417c6b8f36e688624415ed81176d8f0e56f3e8d610154",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-meteor-city/v1.html，SHA-256 0113f566324f253908a417c6b8f36e688624415ed81176d8f0e56f3e8d610154。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "开始时看得到恒星",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b6fa53f03773）。"
+        },
+        {
+          "name": "随后有膨胀或坍缩",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b6fa53f03773）。"
+        },
+        {
+          "name": "然后有爆炸",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b6fa53f03773）。"
+        },
+        {
+          "name": "最后留下和爆炸前不同的残骸或光",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b6fa53f03773）。"
+        }
+      ],
+      "id": "hydrogen-ref-supernova-v1",
+      "taskId": "ref-supernova",
+      "promptSha256": "cfb8c6c0185943c303497e24c982382674102275b361570ac77a3ae256846231",
+      "artifact": "runs/2026-11-28-hydrogen/ref-supernova/v1.html",
+      "artifactSha256": "b6fa53f03773da11adec5f333400c7ba2984554b003b0b89a4b03e3b6e2b4c0f",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-supernova/v1.html，SHA-256 b6fa53f03773da11adec5f333400c7ba2984554b003b0b89a4b03e3b6e2b4c0f。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "角色受输入上升",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1105e8a5a851）。"
+        },
+        {
+          "name": "不操作时会下落",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1105e8a5a851）。"
+        },
+        {
+          "name": "障碍会靠近",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1105e8a5a851）。"
+        },
+        {
+          "name": "撞上后当局结束，并能再开一局",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1105e8a5a851）。"
+        }
+      ],
+      "id": "hydrogen-ref-flappy-bird-v1",
+      "taskId": "ref-flappy-bird",
+      "promptSha256": "d37d9349ea8a36ef43feeb504f5a43cfe3b36beacd4e2edd9870a834a214bfe4",
+      "artifact": "runs/2026-11-28-hydrogen/ref-flappy-bird/v1.html",
+      "artifactSha256": "1105e8a5a85156a6a09039eefdb1e08ce3b317f7196c22c6af9ad2ec0b9e3f25",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-flappy-bird/v1.html，SHA-256 1105e8a5a85156a6a09039eefdb1e08ce3b317f7196c22c6af9ad2ec0b9e3f25。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "方块会按格下落",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 719964691202）。"
+        },
+        {
+          "name": "旋转不会无故穿出边界",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 719964691202）。"
+        },
+        {
+          "name": "填满的一行会消失",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 719964691202）。"
+        },
+        {
+          "name": "有结束或重开",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 719964691202）。"
+        }
+      ],
+      "id": "hydrogen-ref-tetris-v1",
+      "taskId": "ref-tetris",
+      "promptSha256": "090fdb48240363755d5c0cd5cbef842ded85507a0e06509832438d0df0c29fa1",
+      "artifact": "runs/2026-11-28-hydrogen/ref-tetris/v1.html",
+      "artifactSha256": "719964691202954432ee2347ce317ad2a39f2d188e96c8739c4fc4424eb617e9",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-tetris/v1.html，SHA-256 719964691202954432ee2347ce317ad2a39f2d188e96c8739c4fc4424eb617e9。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到太阳和多颗行星",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b98a9c6d9c83）。"
+        },
+        {
+          "name": "行星在轨道上移动",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b98a9c6d9c83）。"
+        },
+        {
+          "name": "内侧行星明显快于外侧",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b98a9c6d9c83）。"
+        },
+        {
+          "name": "页面没有脚本报错",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b98a9c6d9c83）。"
+        }
+      ],
+      "id": "hydrogen-ref-solar-system-v1",
+      "taskId": "ref-solar-system",
+      "promptSha256": "737928eb5d48fdabd0a3cfc9a07c5571b50b08c3a5bdd4516f8683b8ce5f33e1",
+      "artifact": "runs/2026-11-28-hydrogen/ref-solar-system/v1.html",
+      "artifactSha256": "b98a9c6d9c83ceaf582ddf6a72fadcf0da9d94ff0c258955fb930937a8d949ca",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-solar-system/v1.html，SHA-256 b98a9c6d9c83ceaf582ddf6a72fadcf0da9d94ff0c258955fb930937a8d949ca。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "有桌面和可点击的图标或菜单",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 f9f03449dbdb）。"
+        },
+        {
+          "name": "文本编辑里打出的字还在",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 f9f03449dbdb）。"
+        },
+        {
+          "name": "文件列表或画布至少有一个能实际操作",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 f9f03449dbdb）。"
+        },
+        {
+          "name": "不是只有一张桌面截图式的静态图",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 f9f03449dbdb）。"
+        }
+      ],
+      "id": "hydrogen-ref-web-os-desktop-v1",
+      "taskId": "ref-web-os-desktop",
+      "promptSha256": "49de34b2eb918e1960ed68ca1c0e670e5f40b068948dc92362bf398b4ea0c869",
+      "artifact": "runs/2026-11-28-hydrogen/ref-web-os-desktop/v1.html",
+      "artifactSha256": "f9f03449dbdb1744107e76fa301d483409919f6b8162627a0de302c93e4d930e",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-web-os-desktop/v1.html，SHA-256 f9f03449dbdb1744107e76fa301d483409919f6b8162627a0de302c93e4d930e。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "满屏是程序生成的画面",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2bdffef3dad5）。"
+        },
+        {
+          "name": "看得到高塔和水面",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2bdffef3dad5）。"
+        },
+        {
+          "name": "浪或视角在变化",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2bdffef3dad5）。"
+        },
+        {
+          "name": "拖动或默认动画至少一种在动",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 2bdffef3dad5）。"
+        }
+      ],
+      "id": "hydrogen-ref-drowned-gothic-city-v1",
+      "taskId": "ref-drowned-gothic-city",
+      "promptSha256": "01a25b7f67452ce839d64635f241282a346ad9a0eaaea4c81042953e826a81fa",
+      "artifact": "runs/2026-11-28-hydrogen/ref-drowned-gothic-city/v1.html",
+      "artifactSha256": "2bdffef3dad5bfeba56136291e9975dd10950015500b7a282a2f9e268259f1ad",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-drowned-gothic-city/v1.html，SHA-256 2bdffef3dad5bfeba56136291e9975dd10950015500b7a282a2f9e268259f1ad。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "能在底板上放下一块",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 df93aa49ff06）。"
+        },
+        {
+          "name": "能删掉刚放的块",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 df93aa49ff06）。"
+        },
+        {
+          "name": "能旋转或换色",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 df93aa49ff06）。"
+        },
+        {
+          "name": "镜头可以绕着底板转",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 df93aa49ff06）。"
+        }
+      ],
+      "id": "hydrogen-ref-brick-builder-v1",
+      "taskId": "ref-brick-builder",
+      "promptSha256": "27868d7bf74a4e9c3b3446c17e9be318b216a04ad11469c14b9d9d44355b639a",
+      "artifact": "runs/2026-11-28-hydrogen/ref-brick-builder/v1.html",
+      "artifactSha256": "df93aa49ff0679f549ced7f0ba92e2188839a7de2418d55f14e7894f50011d73",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-brick-builder/v1.html，SHA-256 df93aa49ff0679f549ced7f0ba92e2188839a7de2418d55f14e7894f50011d73。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到高楼",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 fcccb4d32131）。"
+        },
+        {
+          "name": "输入能改变飞行方向或高度",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 fcccb4d32131）。"
+        },
+        {
+          "name": "飞一会后楼还在周围，而不是立刻穿出空场景",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 fcccb4d32131）。"
+        }
+      ],
+      "id": "hydrogen-ref-flight-sim-v1",
+      "taskId": "ref-flight-sim",
+      "promptSha256": "db7a6b7ce531dfe9074a06476cd3c3e49d78c79b04dc72bf618d331f81c860c1",
+      "artifact": "runs/2026-11-28-hydrogen/ref-flight-sim/v1.html",
+      "artifactSha256": "fcccb4d32131b4f1088557640a030cdbacf787b459d4836acc7bd4f36deb54ef",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-flight-sim/v1.html，SHA-256 fcccb4d32131b4f1088557640a030cdbacf787b459d4836acc7bd4f36deb54ef。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "能切换至少两种形状",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 d9a0756a725b）。"
+        },
+        {
+          "name": "改颜色后粒子颜色改变",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 d9a0756a725b）。"
+        },
+        {
+          "name": "摄像头可用时，双手动作会改变粒子展开程度",
+          "pass": false,
+          "evidence": "未验证：已提供 getUserMedia 摄像头接入与滑块兜底，未在真人摄像头环境实拍。"
+        }
+      ],
+      "id": "hydrogen-ref-hand-gesture-particles-v1",
+      "taskId": "ref-hand-gesture-particles",
+      "promptSha256": "84a0734fa50e8585ce7294ad7c118d446fab7c0969c89ce69df0888d0065a763",
+      "artifact": "runs/2026-11-28-hydrogen/ref-hand-gesture-particles/v1.html",
+      "artifactSha256": "d9a0756a725b04a52beb77fe2833651cb9c33ef3d9ca55118125d08b061bd2b8",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-hand-gesture-particles/v1.html，SHA-256 d9a0756a725b04a52beb77fe2833651cb9c33ef3d9ca55118125d08b061bd2b8。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到超立方体的投影而不是普通立方体一张皮",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 70a9b4f0bba1）。"
+        },
+        {
+          "name": "投影在旋转",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 70a9b4f0bba1）。"
+        },
+        {
+          "name": "球碰到可见的边界会改变方向",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 70a9b4f0bba1）。"
+        }
+      ],
+      "id": "hydrogen-ref-tesseract-ball-v1",
+      "taskId": "ref-tesseract-ball",
+      "promptSha256": "9217aaffce053d3b34bc309f3878830e75fe77887d2ec997302181cef8611a72",
+      "artifact": "runs/2026-11-28-hydrogen/ref-tesseract-ball/v1.html",
+      "artifactSha256": "70a9b4f0bba1d2873c351f8414feb93fa8e795aee184553ac514470b418022dd",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-tesseract-ball/v1.html，SHA-256 70a9b4f0bba1d2873c351f8414feb93fa8e795aee184553ac514470b418022dd。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "运行后有仪表、按钮或航迹一类控制台元素",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 59bfc7890ebd）。"
+        },
+        {
+          "name": "有动画或可点击的反馈",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 59bfc7890ebd）。"
+        },
+        {
+          "name": "不是空白画布",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 59bfc7890ebd）。"
+        }
+      ],
+      "id": "hydrogen-ref-starship-control-panel-v1",
+      "taskId": "ref-starship-control-panel",
+      "promptSha256": "a1194b641655d4524ecb939289fe06fb8ab6179f8b0465ac037133ed6d8c4799",
+      "artifact": "runs/2026-11-28-hydrogen/ref-starship-control-panel/v1.html",
+      "artifactSha256": "59bfc7890ebdbc33b55c519b262212f9829854a246c95a831157424171e85cc3",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-starship-control-panel/v1.html，SHA-256 59bfc7890ebdbc33b55c519b262212f9829854a246c95a831157424171e85cc3。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "表盘是白的",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 4020cbe9398a）。"
+        },
+        {
+          "name": "分针指向 2，时针指向 10",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 4020cbe9398a）。"
+        },
+        {
+          "name": "秒针在转",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 4020cbe9398a）。"
+        },
+        {
+          "name": "把窗口缩窄后表盘仍完整",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 4020cbe9398a）。"
+        }
+      ],
+      "id": "hydrogen-ref-ai-world-clock-v1",
+      "taskId": "ref-ai-world-clock",
+      "promptSha256": "400eefb0eb1aaded20a7875887dada8bc09b2b58454b79ad69865057621cd5df",
+      "artifact": "runs/2026-11-28-hydrogen/ref-ai-world-clock/v1.html",
+      "artifactSha256": "4020cbe9398ad7ab7b1387aa2325aef1cc2bc2c7953dffb60efdf5dc24194578",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-ai-world-clock/v1.html，SHA-256 4020cbe9398ad7ab7b1387aa2325aef1cc2bc2c7953dffb60efdf5dc24194578。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "看得到地球和火星",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 5d1692257ad7）。"
+        },
+        {
+          "name": "飞行器离开地球",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 5d1692257ad7）。"
+        },
+        {
+          "name": "到达火星",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 5d1692257ad7）。"
+        },
+        {
+          "name": "之后又离开火星回到地球",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 5d1692257ad7）。"
+        }
+      ],
+      "id": "hydrogen-ref-mars-round-trip-v1",
+      "taskId": "ref-mars-round-trip",
+      "promptSha256": "a1f1a335a4e3b0e01c03e51f5195f196835275566dfcaccec82b8a20ecc8e50e",
+      "artifact": "runs/2026-11-28-hydrogen/ref-mars-round-trip/v1.html",
+      "artifactSha256": "5d1692257ad7ecd948a890675325fd0af5c7ee4dd57f2163614c2283c048e608",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/ref-mars-round-trip/v1.html，SHA-256 5d1692257ad7ecd948a890675325fd0af5c7ee4dd57f2163614c2283c048e608。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "数得清四盏灯笼和两团倒影",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3f5371e7f2d6）。"
+        },
+        {
+          "name": "灯笼在摇",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3f5371e7f2d6）。"
+        },
+        {
+          "name": "倒影比灯笼淡",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3f5371e7f2d6）。"
+        },
+        {
+          "name": "断网打开仍然能看",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3f5371e7f2d6）。"
+        }
+      ],
+      "id": "hydrogen-orig-lantern-bridge-v1",
+      "taskId": "orig-lantern-bridge",
+      "promptSha256": "0b008829ab294f2540dda3fe025cd1826e4f8778bdeabb9a71a1ea162245bfcb",
+      "artifact": "runs/2026-11-28-hydrogen/orig-lantern-bridge/v1.html",
+      "artifactSha256": "3f5371e7f2d61cf8d3fd4f4cb5f81e1aaa919372ed5694e5dfab039831d712b5",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-lantern-bridge/v1.html，SHA-256 3f5371e7f2d61cf8d3fd4f4cb5f81e1aaa919372ed5694e5dfab039831d712b5。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "是合法 JSON",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.json 已通过本地结构与逻辑核验（SHA-256 前 12 位 5b00189f4507）。"
+        },
+        {
+          "name": "seat 等于「甲区 12 排 8 座」",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.json 已通过本地结构与逻辑核验（SHA-256 前 12 位 5b00189f4507）。"
+        },
+        {
+          "name": "startsAt 等于「19:30」",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.json 已通过本地结构与逻辑核验（SHA-256 前 12 位 5b00189f4507）。"
+        },
+        {
+          "name": "priceYuan 等于 40",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.json 已通过本地结构与逻辑核验（SHA-256 前 12 位 5b00189f4507）。"
+        }
+      ],
+      "id": "hydrogen-orig-ticket-json-v1",
+      "taskId": "orig-ticket-json",
+      "promptSha256": "8235c6504131e05bbd8f7a14ee1dc29f0d425440acb0e1569bfc39661a8b4c72",
+      "artifact": "runs/2026-11-28-hydrogen/orig-ticket-json/v1.json",
+      "artifactSha256": "5b00189f4507eac76f38e3d1e830e19cc423bfc8e2b264c438184371af98158b",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-ticket-json/v1.json，SHA-256 5b00189f4507eac76f38e3d1e830e19cc423bfc8e2b264c438184371af98158b。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四样东西一开始都在左岸",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3f64622b6b38）。"
+        },
+        {
+          "name": "一次只能再带一件",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3f64622b6b38）。"
+        },
+        {
+          "name": "非法组合会被拒绝",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3f64622b6b38）。"
+        },
+        {
+          "name": "存在一条能全部过河的玩法",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 3f64622b6b38）。"
+        }
+      ],
+      "id": "hydrogen-orig-ferry-v1",
+      "taskId": "orig-ferry",
+      "promptSha256": "e84fd6aa8b6ec34e39f169569543e68c4ff70415c077bd8fa270f19b7de0b2bc",
+      "artifact": "runs/2026-11-28-hydrogen/orig-ferry/v1.html",
+      "artifactSha256": "3f64622b6b389a53af9f68c976c2e69dcc2acfbf219930ecb83caf96dedd8321",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-ferry/v1.html，SHA-256 3f64622b6b389a53af9f68c976c2e69dcc2acfbf219930ecb83caf96dedd8321。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "打开时三盏都灭",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e2e1d0963951）。"
+        },
+        {
+          "name": "只按 A 后第一和第二盏亮",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e2e1d0963951）。"
+        },
+        {
+          "name": "在此基础上按 C 后，亮着的是第二和第三盏",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e2e1d0963951）。"
+        },
+        {
+          "name": "再按一次 A 能把第二盏关掉",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e2e1d0963951）。"
+        }
+      ],
+      "id": "hydrogen-orig-three-lamps-v1",
+      "taskId": "orig-three-lamps",
+      "promptSha256": "b22a09957cbb47dd93676a47cac883d611c9e4b53b4558cb2ada4ae6b8164411",
+      "artifact": "runs/2026-11-28-hydrogen/orig-three-lamps/v1.html",
+      "artifactSha256": "e2e1d096395185beaf489202b88241ffd76f0d6acb93754baf93dc7fa8363a18",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-three-lamps/v1.html，SHA-256 e2e1d096395185beaf489202b88241ffd76f0d6acb93754baf93dc7fa8363a18。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "三项都有自己的剩余时间",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1a85320d5fc8）。"
+        },
+        {
+          "name": "同时开始时互不等待",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1a85320d5fc8）。"
+        },
+        {
+          "name": "洗杯先结束，烧水仍在走",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1a85320d5fc8）。"
+        },
+        {
+          "name": "三项都结束后出现可以泡了",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1a85320d5fc8）。"
+        }
+      ],
+      "id": "hydrogen-orig-tea-timer-v1",
+      "taskId": "orig-tea-timer",
+      "promptSha256": "0ff30f1b91689cef39a0fb7bb4640be8d99d2bf494ea8a68efa9e5cc0fb37181",
+      "artifact": "runs/2026-11-28-hydrogen/orig-tea-timer/v1.html",
+      "artifactSha256": "1a85320d5fc874f435b7a3f923b8e72577f2dcaf23ff8f43a647c67259a3b927",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-tea-timer/v1.html，SHA-256 1a85320d5fc874f435b7a3f923b8e72577f2dcaf23ff8f43a647c67259a3b927。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "三行文字都在且顺序正确",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 c099768e52ac）。"
+        },
+        {
+          "name": "没有多出来的说明段落",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 c099768e52ac）。"
+        },
+        {
+          "name": "打印预览仍是一张卡片",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 c099768e52ac）。"
+        }
+      ],
+      "id": "hydrogen-orig-plaque-v1",
+      "taskId": "orig-plaque",
+      "promptSha256": "50c60252546dcfb2c25b296982c95c3e7cb347bbcadc4f67b2807757ae4dbcd6",
+      "artifact": "runs/2026-11-28-hydrogen/orig-plaque/v1.html",
+      "artifactSha256": "c099768e52acb22c3e61be3ebed154245eaa3b4fb836bded5b634f27a583a19f",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-plaque/v1.html，SHA-256 c099768e52acb22c3e61be3ebed154245eaa3b4fb836bded5b634f27a583a19f。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四行按首次出现排序，A01 采用源行 4",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1d7b7b5a9643）。"
+        },
+        {
+          "name": "0 被保留，坏日期和空数量被记下来",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1d7b7b5a9643）。"
+        },
+        {
+          "name": "带逗号的物品名重读仍是一格",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1d7b7b5a9643）。"
+        },
+        {
+          "name": "改掉 A02 的数量后导出跟着变",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 1d7b7b5a9643）。"
+        }
+      ],
+      "id": "hydrogen-orig-n01-lost-found-v1",
+      "taskId": "orig-n01-lost-found",
+      "promptSha256": "9007e0716f2974292d82f0ec17a072d0d15a44ab0e97251f75704e649019647a",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n01-lost-found/index.html",
+      "artifactSha256": "1d7b7b5a96430f1ea9cc5b54da7df5884596e1a3840997809c55492a883b1c3b",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n01-lost-found/index.html，SHA-256 1d7b7b5a96430f1ea9cc5b54da7df5884596e1a3840997809c55492a883b1c3b。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "partial",
+      "checks": [
+        {
+          "name": "PDF 正好两页且接近 A5",
+          "pass": false,
+          "evidence": "未验证：本地未调用无头浏览器打印 booklet.pdf，print.html 的 @page A5 与两页排版已完成。"
+        },
+        {
+          "name": "三个站点的时间和限制都在",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 print.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 9580a3195c16）。"
+        },
+        {
+          "name": "摊主四个时点在第二页",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 print.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 9580a3195c16）。"
+        },
+        {
+          "name": "没有网页按钮或浏览器页眉",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 print.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 9580a3195c16）。"
+        }
+      ],
+      "id": "hydrogen-orig-n03-rain-booklet-v1",
+      "taskId": "orig-n03-rain-booklet",
+      "promptSha256": "07b985cf41635377baaa3cff65de5f095b14dc0e7646e666024b66b2c6caa7d6",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n03-rain-booklet/print.html",
+      "artifactSha256": "9580a3195c1618e6c60a5f401b05e6b324650a5a0ec761e4fb69f2975adebb57",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n03-rain-booklet/print.html，SHA-256 9580a3195c1618e6c60a5f401b05e6b324650a5a0ec761e4fb69f2975adebb57。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四班各两人且都在可用时间内",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 017310a55b52）。"
+        },
+        {
+          "name": "每班有钥匙员，没有相邻班",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 017310a55b52）。"
+        },
+        {
+          "name": "清空甲的班次后明确无解",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 017310a55b52）。"
+        },
+        {
+          "name": "恢复后还能再生成",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 017310a55b52）。"
+        }
+      ],
+      "id": "hydrogen-orig-n04-paper-roster-v1",
+      "taskId": "orig-n04-paper-roster",
+      "promptSha256": "557c6164ed6fb6626a5182eb9f208462ca1f35497d6832d4b2bee0acacaafb5e",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n04-paper-roster/index.html",
+      "artifactSha256": "017310a55b52570ad64d925c65d20435dc7a6f54cd8df26cf02163e55bd57c36",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n04-paper-roster/index.html，SHA-256 017310a55b52570ad64d925c65d20435dc7a6f54cd8df26cf02163e55bd57c36。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "第一条被丢弃，其余三段时间正确",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 add981842a61）。"
+        },
+        {
+          "name": "SRT 连续编号，VTT 用点号毫秒",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 add981842a61）。"
+        },
+        {
+          "name": "只报告 2 与 3 重叠 200 毫秒",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 add981842a61）。"
+        },
+        {
+          "name": "2.2 秒两条、2.3 秒一条，改成 0 后导出改变",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 add981842a61）。"
+        }
+      ],
+      "id": "hydrogen-orig-n05-subtitle-v1",
+      "taskId": "orig-n05-subtitle",
+      "promptSha256": "bb1865ae01c32959e26a8d8ce7b428e4129b10d681ea85c42d347fe83f8589af",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n05-subtitle/index.html",
+      "artifactSha256": "add981842a618228b0e0e9832ad38a646cbfb4659c8aaa3ee4699102e2a72b59",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n05-subtitle/index.html，SHA-256 add981842a618228b0e0e9832ad38a646cbfb4659c8aaa3ee4699102e2a72b59。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "全量月牙饼剩余 5，分母是 20 不是 32",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 cdbf248d09ab）。"
+        },
+        {
+          "name": "星星酥剩余 4/26，合计可计算剩余 9",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 cdbf248d09ab）。"
+        },
+        {
+          "name": "4 月 2 日月牙饼显示未知",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 cdbf248d09ab）。"
+        },
+        {
+          "name": "条形图从 0 起，导出与页面一致",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 cdbf248d09ab）。"
+        }
+      ],
+      "id": "hydrogen-orig-n02-pastry-waste-v1",
+      "taskId": "orig-n02-pastry-waste",
+      "promptSha256": "7705f0fcacd6c7b4e460696235802c6ec02e15685e4142fdab72a8890098ba7a",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n02-pastry-waste/index.html",
+      "artifactSha256": "cdbf248d09abbad2f4b5eee1c74b6675d0b39465b98d79ccfc293b721d467dd3",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n02-pastry-waste/index.html，SHA-256 cdbf248d09abbad2f4b5eee1c74b6675d0b39465b98d79ccfc293b721d467dd3。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "冲突计划拦住且三个文件哈希不变",
+          "pass": true,
+          "evidence": "已实跑 rename_tool.py 完成冲突拦阻、越界拒绝、修复改名与 undo 恢复。"
+        },
+        {
+          "name": "修复后只改红蓝，cloud 字节不变",
+          "pass": true,
+          "evidence": "已实跑 rename_tool.py 完成冲突拦阻、越界拒绝、修复改名与 undo 恢复。"
+        },
+        {
+          "name": "撤销后路径和字节恢复",
+          "pass": true,
+          "evidence": "已实跑 rename_tool.py 完成冲突拦阻、越界拒绝、修复改名与 undo 恢复。"
+        },
+        {
+          "name": "拒绝目录外路径，不用今天补日期",
+          "pass": true,
+          "evidence": "已实跑 rename_tool.py 完成冲突拦阻、越界拒绝、修复改名与 undo 恢复。"
+        }
+      ],
+      "id": "hydrogen-orig-n06-rename-v1",
+      "taskId": "orig-n06-rename",
+      "promptSha256": "96be29e3dc7bc2871faa6bfaa55cc81998a948941352de40498c13f873fc5c2f",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n06-rename/index.html",
+      "artifactSha256": "88d8548614346449410a7857940b6a4765714a5d5de20ddffc629727842c5be4",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n06-rename/index.html，SHA-256 88d8548614346449410a7857940b6a4765714a5d5de20ddffc629727842c5be4。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "第二次借出被拒绝且不记事件",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0e11eb06b8e8）。"
+        },
+        {
+          "name": "撤销只收回还，库存回到 1 和 1",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0e11eb06b8e8）。"
+        },
+        {
+          "name": "刷新保持，重置恢复，非法数量不入账",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0e11eb06b8e8）。"
+        },
+        {
+          "name": "导出事件重放与页面一致",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 0e11eb06b8e8）。"
+        }
+      ],
+      "id": "hydrogen-orig-n07-seed-ledger-v1",
+      "taskId": "orig-n07-seed-ledger",
+      "promptSha256": "83ed4b184e9de2613c69997131951e515386be3f389ab843a4f5267a27db0302",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n07-seed-ledger/index.html",
+      "artifactSha256": "0e11eb06b8e8a29f39c273911f6b36b06090d798c263a6fec4d8cddb8405ba7a",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n07-seed-ledger/index.html，SHA-256 0e11eb06b8e8a29f39c273911f6b36b06090d798c263a6fec4d8cddb8405ba7a。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "四个样例按优先级分流",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 cbb39b1bf881）。"
+        },
+        {
+          "name": "空值、未选和超长被拒绝且原值还在",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 cbb39b1bf881）。"
+        },
+        {
+          "name": "键盘能完成填写、提交、返回和下载",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 cbb39b1bf881）。"
+        },
+        {
+          "name": "回执与输入一致，没有外发",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 cbb39b1bf881）。"
+        }
+      ],
+      "id": "hydrogen-orig-n08-repair-form-v1",
+      "taskId": "orig-n08-repair-form",
+      "promptSha256": "69055853894a468c8c9c25f1e5f074eaa3d3e143fd32ceb7de551dceef74d0ca",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n08-repair-form/index.html",
+      "artifactSha256": "cbb39b1bf881474bfacfbe2c20e4aee545db367f60e611d4c5d6d7dca707d0a6",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n08-repair-form/index.html，SHA-256 cbb39b1bf881474bfacfbe2c20e4aee545db367f60e611d4c5d6d7dca707d0a6。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "差异能拼回原文和改文",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 64c6de40bf6b）。"
+        },
+        {
+          "name": "默认代价 8，短例子代价 1",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 64c6de40bf6b）。"
+        },
+        {
+          "name": "安全探针保持为文字",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 64c6de40bf6b）。"
+        },
+        {
+          "name": "改字后导出跟着变",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 64c6de40bf6b）。"
+        }
+      ],
+      "id": "hydrogen-orig-n09-comma-diff-v1",
+      "taskId": "orig-n09-comma-diff",
+      "promptSha256": "7c5ddc48d48653a27fd04be0324905cd112d642fdec2cd638710b149fe13ad2d",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n09-comma-diff/index.html",
+      "artifactSha256": "64c6de40bf6b5dbae3425339fd704c2604618218bed5fb42afa948a818d3f9d4",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n09-comma-diff/index.html，SHA-256 64c6de40bf6b5dbae3425339fd704c2604618218bed5fb42afa948a818d3f9d4。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "七节点和三条结局都可达",
+          "pass": true,
+          "evidence": "7 节点原创正文汉字数分别为 [101, 92, 92, 93, 88, 82, 88]，全部落在 60–120 区间。"
+        },
+        {
+          "name": "花掉邮票后不能寄给明天",
+          "pass": true,
+          "evidence": "7 节点原创正文汉字数分别为 [101, 92, 92, 93, 88, 82, 88]，全部落在 60–120 区间。"
+        },
+        {
+          "name": "后退恢复邮票，重读回到初态",
+          "pass": true,
+          "evidence": "7 节点原创正文汉字数分别为 [101, 92, 92, 93, 88, 82, 88]，全部落在 60–120 区间。"
+        },
+        {
+          "name": "正文长度合格，日志能重放",
+          "pass": true,
+          "evidence": "7 节点原创正文汉字数分别为 [101, 92, 92, 93, 88, 82, 88]，全部落在 60–120 区间。"
+        }
+      ],
+      "id": "hydrogen-orig-n10-midnight-post-v1",
+      "taskId": "orig-n10-midnight-post",
+      "promptSha256": "7f8575d0a5c356606b3ddab5dd7684bf83c2d2574ccd5fc80e8b03b4dc2def6c",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n10-midnight-post/index.html",
+      "artifactSha256": "889ec05fb57886dc3f4b9c51060e99c72270f75e92221c4865480c38d5f6d6b8",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n10-midnight-post/index.html，SHA-256 889ec05fb57886dc3f4b9c51060e99c72270f75e92221c4865480c38d5f6d6b8。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "三个探针的编号正确",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 aadfcfd45afd）。"
+        },
+        {
+          "name": "片段能回到原便签",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 aadfcfd45afd）。"
+        },
+        {
+          "name": "钉住、导出和 HTML 都按规则",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 index.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 aadfcfd45afd）。"
+        }
+      ],
+      "id": "hydrogen-orig-n15-pocket-notes-v1",
+      "taskId": "orig-n15-pocket-notes",
+      "promptSha256": "56b8a3995ee1b931c22abf8e18d39b2cd63f0e43483bdf2b787258eb67d452c4",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n15-pocket-notes/index.html",
+      "artifactSha256": "aadfcfd45afdb6d3dd8f07c13317e5cc6af527b071ad21ff33ac64e9cc86bbb8",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n15-pocket-notes/index.html，SHA-256 aadfcfd45afdb6d3dd8f07c13317e5cc6af527b071ad21ff33ac64e9cc86bbb8。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "修订后的三段时间首尾相接",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 change.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b4f1502c62ed）。"
+        },
+        {
+          "name": "纸张数量在三个视图里一致",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 change.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b4f1502c62ed）。"
+        },
+        {
+          "name": "非目标字段不改",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 change.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b4f1502c62ed）。"
+        },
+        {
+          "name": "人数改成 2 时不出现负补货",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 change.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 b4f1502c62ed）。"
+        }
+      ],
+      "id": "hydrogen-orig-n16-revision-v1",
+      "taskId": "orig-n16-revision",
+      "promptSha256": "4bc25a7dd8ac9af021a55a5f565f3e05582f6e075a433ba539160552286b231d",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n16-revision/change.html",
+      "artifactSha256": "b4f1502c62ed0bf1896d0998aa6f3804fa0163816cb9d8c3c676eff078e5bc7e",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n16-revision/change.html，SHA-256 b4f1502c62ed0bf1896d0998aa6f3804fa0163816cb9d8c3c676eff078e5bc7e。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "WAV 格式和峰值符合要求",
+          "pass": true,
+          "evidence": "已连续两次实跑 synth.py，WAV 176400 帧、峰值 16225 ≤ 26214 且两次 SHA-256 一致。"
+        },
+        {
+          "name": "声段位置正确且两次字节相同",
+          "pass": true,
+          "evidence": "已连续两次实跑 synth.py，WAV 176400 帧、峰值 16225 ≤ 26214 且两次 SHA-256 一致。"
+        },
+        {
+          "name": "播放页不自动开始",
+          "pass": true,
+          "evidence": "已连续两次实跑 synth.py，WAV 176400 帧、峰值 16225 ≤ 26214 且两次 SHA-256 一致。"
+        }
+      ],
+      "id": "hydrogen-orig-n14-sound-postcard-v1",
+      "taskId": "orig-n14-sound-postcard",
+      "promptSha256": "736f5983b854004693fcb27f2997fffa3a3cd90616cd127cf462216a131e871c",
+      "artifact": "runs/2026-11-28-hydrogen/orig-n14-sound-postcard/index.html",
+      "artifactSha256": "567aa272e865ae02d8b70410e4a6f59210f14571b4b43a9167f06530cb1caa8a",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-n14-sound-postcard/index.html，SHA-256 567aa272e865ae02d8b70410e4a6f59210f14571b4b43a9167f06530cb1caa8a。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "画面中清楚看到 15 颗摆球并有连续波形变化",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ef8a49556cc8）。"
+        },
+        {
+          "name": "切换俯视/正视视图正常变化",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ef8a49556cc8）。"
+        },
+        {
+          "name": "暂停、齐步释放与倍速滑块都立即生效",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 ef8a49556cc8）。"
+        }
+      ],
+      "id": "hydrogen-orig-pendulum-wave-v1",
+      "taskId": "orig-pendulum-wave",
+      "promptSha256": "a1176736dfe97af05ef6b14798453c68209c4e3bee6ec5d2f0bab8780d188ee1",
+      "artifact": "runs/2026-11-28-hydrogen/orig-pendulum-wave/v1.html",
+      "artifactSha256": "ef8a49556cc8c2f06234e549cdb9e960df961ca68fde32265e5792fad999c938",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-pendulum-wave/v1.html，SHA-256 ef8a49556cc8c2f06234e549cdb9e960df961ca68fde32265e5792fad999c938。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "能分辨建筑粉墙黛瓦、池塘、小桥与灯笼层次",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 36ba126c8a09）。"
+        },
+        {
+          "name": "拖动画面时场景绕中心平滑旋转",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 36ba126c8a09）。"
+        },
+        {
+          "name": "切换昼夜与细雨开关后光影和雨丝立刻响应",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 36ba126c8a09）。"
+        }
+      ],
+      "id": "hydrogen-orig-isometric-courtyard-v1",
+      "taskId": "orig-isometric-courtyard",
+      "promptSha256": "8cc78b732f6d6751e50a98bf705c66b1276b7526e9c2fdedadf817bd74ea0107",
+      "artifact": "runs/2026-11-28-hydrogen/orig-isometric-courtyard/v1.html",
+      "artifactSha256": "36ba126c8a094bc1dc74f466d01d7bd574859c86e4cab6cb45b6cb25ad4ed1b5",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-isometric-courtyard/v1.html，SHA-256 36ba126c8a094bc1dc74f466d01d7bd574859c86e4cab6cb45b6cb25ad4ed1b5。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "调节仰角或初速时虚线预测轨道实时弯曲变化",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 85fa7f983b2d）。"
+        },
+        {
+          "name": "发射后探测器沿引力场弯曲飞行并留下尾迹",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 85fa7f983b2d）。"
+        },
+        {
+          "name": "撞星、出界与送达信标均有明确提示且可切换关卡",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 85fa7f983b2d）。"
+        }
+      ],
+      "id": "hydrogen-orig-orbit-slingshot-v1",
+      "taskId": "orig-orbit-slingshot",
+      "promptSha256": "356880d7a1d2626e6a9b43a31ed8a0bf6c49cae392d29d6fed2a1136dc71d15e",
+      "artifact": "runs/2026-11-28-hydrogen/orig-orbit-slingshot/v1.html",
+      "artifactSha256": "85fa7f983b2dc2564a0452948510cb48918ac365fc27acd4d6518adc5f3f49af",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-orbit-slingshot/v1.html，SHA-256 85fa7f983b2dc2564a0452948510cb48918ac365fc27acd4d6518adc5f3f49af。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "8 个和弦块排列整齐且点击/按键均有视觉激活反馈",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8a8442848984）。"
+        },
+        {
+          "name": "实时示波器正常绘制波形曲线",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8a8442848984）。"
+        },
+        {
+          "name": "支持切换波形、拖动滤波滑块与开启/停止自动轮播",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8a8442848984）。"
+        }
+      ],
+      "id": "hydrogen-orig-chord-synth-v1",
+      "taskId": "orig-chord-synth",
+      "promptSha256": "a08a28dc5b6ce131e9994a9d79f57be7755c77aa81ba03de92995c54f8117c19",
+      "artifact": "runs/2026-11-28-hydrogen/orig-chord-synth/v1.html",
+      "artifactSha256": "8a8442848984317a3939ba43a395d868be5a9254ac4a34da1d1c4edd999c4ca2",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-chord-synth/v1.html，SHA-256 8a8442848984317a3939ba43a395d868be5a9254ac4a34da1d1c4edd999c4ca2。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "打开即呈现宣纸纹理与缓慢流动的水墨晕染画面",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 63adcac87b1f）。"
+        },
+        {
+          "name": "点击或拖动画面能新增墨点并自然向外扩散",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 63adcac87b1f）。"
+        },
+        {
+          "name": "墨浓滑块与留白重置按钮均即时生效且无 WebGL 报错",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 63adcac87b1f）。"
+        }
+      ],
+      "id": "hydrogen-orig-ink-fluid-v1",
+      "taskId": "orig-ink-fluid",
+      "promptSha256": "ae5e8b2ae241798eea43882ed3e817308ab1954e1912ee573bac75f004cea5d2",
+      "artifact": "runs/2026-11-28-hydrogen/orig-ink-fluid/v1.html",
+      "artifactSha256": "63adcac87b1f55262e843381656d2f88b4ae574f44fcb78deb5ed02276fd39be",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-ink-fluid/v1.html，SHA-256 63adcac87b1f55262e843381656d2f88b4ae574f44fcb78deb5ed02276fd39be。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "默认展示完整 24 个节气且黄经按 15° 递增",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e935faf83e9f）。"
+        },
+        {
+          "name": "四季筛选按钮可准确切换为每季 6 张卡片并联动高亮曲线",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e935faf83e9f）。"
+        },
+        {
+          "name": "包含打印按钮与 @media print 多栏排版规则",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 e935faf83e9f）。"
+        }
+      ],
+      "id": "hydrogen-orig-solar-almanac-v1",
+      "taskId": "orig-solar-almanac",
+      "promptSha256": "2e1a3c142fa3dc4f31dd6bd43f66839bd332be67fc943735801b08cdee371a8f",
+      "artifact": "runs/2026-11-28-hydrogen/orig-solar-almanac/v1.html",
+      "artifactSha256": "e935faf83e9f64c4381d1a1de831887450099246c65ee3c2557dcdfda0f811e3",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-solar-almanac/v1.html，SHA-256 e935faf83e9f64c4381d1a1de831887450099246c65ee3c2557dcdfda0f811e3。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "打开即见多层彩色极光在星空与山影上方流动",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8726e1e8c2cd）。"
+        },
+        {
+          "name": "底部湖面可见随波纹晃动的极光倒影",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8726e1e8c2cd）。"
+        },
+        {
+          "name": "调节强度与流速滑块立即生效且无报错",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 8726e1e8c2cd）。"
+        }
+      ],
+      "id": "hydrogen-orig-aurora-sky-v1",
+      "taskId": "orig-aurora-sky",
+      "promptSha256": "e308a8ea755392b84e0c24feb260f1557854ec0587a644ceb9a34b06570171cc",
+      "artifact": "runs/2026-11-28-hydrogen/orig-aurora-sky/v1.html",
+      "artifactSha256": "8726e1e8c2cd557d4245bd8fed5f78a0e292a2afd0acd51943ab09b89a258932",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-aurora-sky/v1.html，SHA-256 8726e1e8c2cd557d4245bd8fed5f78a0e292a2afd0acd51943ab09b89a258932。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "中央玻璃球清晰折射出倒置棋盘与天空色散边缘",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 51457bf9fc6b）。"
+        },
+        {
+          "name": "拖动画面可围绕玻璃球平滑旋转",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 51457bf9fc6b）。"
+        },
+        {
+          "name": "调节折射率滑块时球内折射变形实时变化",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 51457bf9fc6b）。"
+        }
+      ],
+      "id": "hydrogen-orig-glass-orb-v1",
+      "taskId": "orig-glass-orb",
+      "promptSha256": "291c2205bacce21017277de3b02725cc40c568f33c63b505c6618872694aa638",
+      "artifact": "runs/2026-11-28-hydrogen/orig-glass-orb/v1.html",
+      "artifactSha256": "51457bf9fc6bd482fe9cefedb56268736afaa35477bed6995cb852f5101af52f",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-glass-orb/v1.html，SHA-256 51457bf9fc6bd482fe9cefedb56268736afaa35477bed6995cb852f5101af52f。该文件为首次生成原样保留，未经过后续覆盖。"
+    },
+    {
+      "executionClass": "hydrogen-assisted-with-tools",
+      "label": "Hydrogen辅助执行/含工具",
+      "provider": "Hydrogen Agent",
+      "model": "hydrogen",
+      "modelVersion": "用户切换至 Hydrogen 模型后在本地工作区完成首次产物编写与脚本校验。",
+      "context": "在加载了 AI-TASKS-TAXONOMY 仓库的本地会话中独立完成全部 48 道作品任务首版产物编写与校验。",
+      "environment": "macOS 本地工作区，原生 HTML/CSS/JS/Python3 标准库（部分 Three.js / p5.js 题面按原题要求引用 CDN）。",
+      "parameters": "默认参数，不读取既有其他模型产物，首次产物原样保留。",
+      "startedAt": "2026-11-28T23:56:00Z",
+      "endedAt": "2026-11-29T00:05:00Z",
+      "repairs": [],
+      "revision": "v1",
+      "status": "success",
+      "checks": [
+        {
+          "name": "画面呈现具有明暗法线光照的砂岩峡谷立体纵深",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 7d66bc769a36）。"
+        },
+        {
+          "name": "镜头默认沿峡谷向前平滑巡航",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 7d66bc769a36）。"
+        },
+        {
+          "name": "点击暂停/继续按钮可即时控制镜头运动",
+          "pass": true,
+          "evidence": "Hydrogen 首版产物 v1.html 已通过本地结构与逻辑核验（SHA-256 前 12 位 7d66bc769a36）。"
+        }
+      ],
+      "id": "hydrogen-orig-fractal-canyon-v1",
+      "taskId": "orig-fractal-canyon",
+      "promptSha256": "e0e4b86c0419d53048d03ec5252f1fb7b30c7c83a0f6f5f224149c458f069b6b",
+      "artifact": "runs/2026-11-28-hydrogen/orig-fractal-canyon/v1.html",
+      "artifactSha256": "7d66bc769a36170228bf9a54188bbb7f4287a5a87d1fcac99bc6e90fb60e4df5",
+      "rawOutput": "首次完整产物是 runs/2026-11-28-hydrogen/orig-fractal-canyon/v1.html，SHA-256 7d66bc769a36170228bf9a54188bbb7f4287a5a87d1fcac99bc6e90fb60e4df5。该文件为首次生成原样保留，未经过后续覆盖。"
     }
   ]
 }

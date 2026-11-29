@@ -1,0 +1,38 @@
+{
+  "title": "午夜邮局",
+  "ending": "E2",
+  "finalStamps": 0,
+  "path": [
+    {
+      "step": 0,
+      "node": "A",
+      "label": "门厅",
+      "stamps": 1,
+      "choice": null
+    },
+    {
+      "step": 1,
+      "from": "A",
+      "choice": "先去柜台",
+      "node": "B",
+      "label": "柜台",
+      "stamps": 1
+    },
+    {
+      "step": 2,
+      "from": "B",
+      "choice": "把邮票留着",
+      "node": "D",
+      "label": "分信台",
+      "stamps": 1
+    },
+    {
+      "step": 3,
+      "from": "D",
+      "choice": "寄给明天",
+      "node": "E2",
+      "label": "结局：送达",
+      "stamps": 0
+    }
+  ]
+}

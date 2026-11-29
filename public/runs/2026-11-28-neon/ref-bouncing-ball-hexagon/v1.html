@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ball Bouncing Inside a Spinning Hexagon</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, sans-serif;
+    overflow: hidden;
+  }
+  canvas { display: block; border-radius: 12px; background: #131922; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+  .hud {
+    margin-top: 12px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-size: 13px;
+    color: #9da7b3;
+  }
+  button {
+    background: #21262d;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+  }
+  button:hover { background: #30363d; }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="640"></canvas>
+<div class="hud">
+  <span>Spin: <input id="spin" type="range" min="-2.5" max="2.5" step="0.1" value="0.9"></span>
+  <button id="reset">Reset Ball</button>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const cx = W / 2, cy = H / 2;
+  const hexR = 230;
+  const ballR = 16;
+  const gravity = 820;
+  const restitution = 0.82;
+  const friction = 0.28;
+  const airDrag = 0.9992;
+
+  let omega = 0.9;
+  let angle = 0;
+  let ball = { x: cx + 24, y: cy - 90, vx: 65, vy: 0 };
+  const trail = [];
+
+  document.getElementById("spin").addEventListener("input", (e) => {
+    omega = parseFloat(e.target.value);
+  });
+  document.getElementById("reset").addEventListener("click", () => {
+    ball = { x: cx + (Math.random() - 0.5) * 60, y: cy - 90, vx: (Math.random() - 0.5) * 140, vy: 0 };
+    trail.length = 0;
+  });
+
+  function hexVertices(a) {
+    const verts = [];
+    for (let i = 0; i < 6; i++) {
+      const th = a + (i * Math.PI) / 3;
+      verts.push({ x: cx + Math.cos(th) * hexR, y: cy + Math.sin(th) * hexR });
+    }
+    return verts;
+  }
+
+  function step(dt) {
+    const sub = 8;
+    const h = dt / sub;
+    for (let s = 0; s < sub; s++) {
+      angle += omega * h;
+      ball.vy += gravity * h;
+      ball.vx *= airDrag;
+      ball.vy *= airDrag;
+      ball.x += ball.vx * h;
+      ball.y += ball.vy * h;
+
+      const verts = hexVertices(angle);
+      for (let i = 0; i < 6; i++) {
+        const a = verts[i], b = verts[(i + 1) % 6];
+        const ex = b.x - a.x, ey = b.y - a.y;
+        const len = Math.hypot(ex, ey);
+        const tx = ex / len, ty = ey / len;
+        // Inward normal for CCW vertices on screen (y down -> CW visually, check sign toward center)
+        let nx = -ty, ny = tx;
+        const toCenterX = cx - a.x, toCenterY = cy - a.y;
+        if (nx * toCenterX + ny * toCenterY < 0) { nx = -nx; ny = -ny; }
+
+        const relX = ball.x - a.x, relY = ball.y - a.y;
+        const dist = relX * nx + relY * ny;
+        if (dist < ballR) {
+          const pen = ballR - dist;
+          ball.x += nx * pen;
+          ball.y += ny * pen;
+
+          // Contact point wall velocity due to hexagon rotation: v_wall = omega x r
+          const rx = ball.x - cx, ry = ball.y - cy;
+          const wallVx = -omega * ry;
+          const wallVy = omega * rx;
+
+          const rvx = ball.vx - wallVx;
+          const rvy = ball.vy - wallVy;
+          const vn = rvx * nx + rvy * ny;
+          if (vn < 0) {
+            const vt = rvx * tx + rvy * ty;
+            const newVn = -restitution * vn;
+            const newVt = vt * (1 - friction);
+            ball.vx = wallVx + nx * newVn + tx * newVt;
+            ball.vy = wallVy + ny * newVn + ty * newVt;
+          }
+        }
+      }
+    }
+    trail.push({ x: ball.x, y: ball.y });
+    if (trail.length > 48) trail.shift();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const verts = hexVertices(angle);
+
+    // Draw hexagon
+    ctx.beginPath();
+    verts.forEach((v, idx) => idx === 0 ? ctx.moveTo(v.x, v.y) : ctx.lineTo(v.x, v.y));
+    ctx.closePath();
+    ctx.fillStyle = "#18212e";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#58a6ff";
+    ctx.stroke();
+
+    // Vertex marker to make rotation unmistakable
+    ctx.beginPath();
+    ctx.arc(verts[0].x, verts[0].y, 7, 0, Math.PI * 2);
+    ctx.fillStyle = "#3fb950";
+    ctx.fill();
+
+    // Trail
+    for (let i = 1; i < trail.length; i++) {
+      const alpha = i / trail.length;
+      ctx.beginPath();
+      ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
+      ctx.lineTo(trail[i].x, trail[i].y);
+      ctx.strokeStyle = `rgba(255, 118, 92, ${alpha * 0.55})`;
+      ctx.lineWidth = ballR * 0.65 * alpha;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+
+    // Ball
+    const g = ctx.createRadialGradient(ball.x - 5, ball.y - 5, 2, ball.x, ball.y, ballR);
+    g.addColorStop(0, "#ffd4c7");
+    g.addColorStop(0.45, "#ff6b4a");
+    g.addColorStop(1, "#b5281c");
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ballR, 0, Math.PI * 2);
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.033, (now - last) / 1000);
+    last = now;
+    step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

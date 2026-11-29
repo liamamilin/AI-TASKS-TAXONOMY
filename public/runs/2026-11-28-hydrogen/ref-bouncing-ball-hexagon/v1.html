@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spinning Hexagon Bounce — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #100e17; color: #eceaf5; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { border-radius: 12px; background: #161321; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+</style>
+</head>
+<body>
+<canvas id="c" width="600" height="600"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const cx = 300, cy = 300, R = 225, ballR = 15;
+  const g = 860, rest = 0.84, fric = 0.25, omega = 1.05;
+  let angle = 0;
+  let ball = { x: cx - 35, y: cy - 105, vx: 80, vy: 0 };
+
+  function verts(a) {
+    return Array.from({ length: 6 }, (_, i) => {
+      const th = a + (i * Math.PI) / 3;
+      return { x: cx + Math.cos(th) * R, y: cy + Math.sin(th) * R };
+    });
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.033, (now - last) / 1000);
+    last = now;
+    const sub = 8, h = dt / sub;
+    for (let s = 0; s < sub; s++) {
+      angle += omega * h;
+      ball.vy += g * h;
+      ball.x += ball.vx * h;
+      ball.y += ball.vy * h;
+      const vs = verts(angle);
+      for (let i = 0; i < 6; i++) {
+        const a = vs[i], b = vs[(i + 1) % 6];
+        const ex = b.x - a.x, ey = b.y - a.y, len = Math.hypot(ex, ey);
+        const tx = ex / len, ty = ey / len;
+        let nx = -ty, ny = tx;
+        if (nx * (cx - a.x) + ny * (cy - a.y) < 0) { nx = -nx; ny = -ny; }
+        const dist = (ball.x - a.x) * nx + (ball.y - a.y) * ny;
+        if (dist < ballR) {
+          ball.x += nx * (ballR - dist);
+          ball.y += ny * (ballR - dist);
+          const rx = ball.x - cx, ry = ball.y - cy;
+          const wvx = -omega * ry, wvy = omega * rx;
+          const rvx = ball.vx - wvx, rvy = ball.vy - wvy;
+          const vn = rvx * nx + rvy * ny;
+          if (vn < 0) {
+            const vt = rvx * tx + rvy * ty;
+            ball.vx = wvx + nx * (-rest * vn) + tx * (vt * (1 - fric));
+            ball.vy = wvy + ny * (-rest * vn) + ty * (vt * (1 - fric));
+          }
+        }
+      }
+    }
+
+    ctx.clearRect(0, 0, 600, 600);
+    const vs = verts(angle);
+    ctx.beginPath();
+    vs.forEach((v, i) => i ? ctx.lineTo(v.x, v.y) : ctx.moveTo(v.x, v.y));
+    ctx.closePath();
+    ctx.fillStyle = "#1c182b";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#a78bfa";
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(vs[0].x, vs[0].y, 6, 0, Math.PI * 2);
+    ctx.fillStyle = "#34d399";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ballR, 0, Math.PI * 2);
+    ctx.fillStyle = "#f472b6";
+    ctx.fill();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

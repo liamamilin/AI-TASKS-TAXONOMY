@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight Sim — Hydrogen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#93c5ea;font-family:system-ui;}.hud{position:fixed;top:10px;left:10px;background:rgba(15,15,28,0.75);color:#fff;padding:7px 12px;border-radius:8px;font-size:13px;}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<div class="hud" id="hud">WASD / Arrows: Fly · Alt: 30m</div>
+<script>
+(() => {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x93c5ea); scene.fog = new THREE.Fog(0x93c5ea, 50, 200);
+  const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.1, 300);
+  const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(innerWidth, innerHeight); document.body.appendChild(renderer.domElement);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+  const dl = new THREE.DirectionalLight(0xfff5df, 0.8); dl.position.set(40, 80, 30); scene.add(dl);
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(1000, 1000), new THREE.MeshLambertMaterial({ color: 0x3b4450 })); g.rotation.x = -Math.PI / 2; scene.add(g);
+
+  const SPAN = 200, towers = [];
+  for (let i = 0; i < 96; i++) {
+    let x = ((i * 37) % SPAN) - SPAN / 2, z = ((i * 71) % SPAN) - SPAN / 2;
+    if (Math.abs(x) < 12) x += 15;
+    const h = 20 + ((i * 17) % 50);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(6, h, 6), new THREE.MeshLambertMaterial({ color: 0x4c5d73 }));
+    m.position.set(x, h / 2, z); scene.add(m); towers.push(m);
+  }
+  const st = { x: 0, y: 30, z: 0, yaw: 0, pitch: 0 };
+  const keys = new Set(); addEventListener("keydown", (e) => keys.add(e.code)); addEventListener("keyup", (e) => keys.delete(e.code));
+  addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+  const clk = new THREE.Clock();
+  (function loop() {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, clk.getDelta());
+    const pIn = (keys.has("KeyW") || keys.has("ArrowUp") ? 1 : 0) - (keys.has("KeyS") || keys.has("ArrowDown") ? 1 : 0);
+    const tIn = (keys.has("KeyA") || keys.has("ArrowLeft") ? 1 : 0) - (keys.has("KeyD") || keys.has("ArrowRight") ? 1 : 0);
+    st.pitch = Math.max(-0.5, Math.min(0.5, st.pitch + (pIn * 1.2 - st.pitch) * dt));
+    st.yaw += tIn * 1.2 * dt;
+    st.x -= Math.sin(st.yaw) * 32 * dt;
+    st.y = Math.max(8, Math.min(110, st.y + Math.sin(st.pitch) * 32 * dt));
+    st.z -= Math.cos(st.yaw) * 32 * dt;
+    for (const t of towers) {
+      if (t.position.x - st.x > SPAN / 2) t.position.x -= SPAN;
+      if (t.position.x - st.x < -SPAN / 2) t.position.x += SPAN;
+      if (t.position.z - st.z > SPAN / 2) t.position.z -= SPAN;
+      if (t.position.z - st.z < -SPAN / 2) t.position.z += SPAN;
+    }
+    g.position.set(st.x, 0, st.z);
+    camera.position.set(st.x, st.y, st.z);
+    camera.rotation.order = "YXZ"; camera.rotation.y = st.yaw; camera.rotation.x = st.pitch;
+    document.getElementById("hud").textContent = `WASD / Arrows: Fly · Alt: ${st.y.toFixed(0)}m`;
+    renderer.render(scene, camera);
+  })();
+})();
+</script>
+</body>
+</html>

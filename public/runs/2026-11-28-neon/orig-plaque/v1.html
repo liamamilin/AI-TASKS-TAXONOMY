@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>展品 No. 014</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100vh;
+    background: #ffffff;
+    color: #111111;
+    font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, "Times New Roman", serif;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+  }
+  .plaque {
+    width: min(100%, 340px);
+    background: #ffffff;
+    border: 1.5px solid #111111;
+    padding: 36px 28px;
+    text-align: center;
+  }
+  .no { font-size: 13px; letter-spacing: 0.14em; margin-bottom: 14px; }
+  .title { font-size: 26px; font-weight: 700; margin-bottom: 16px; }
+  .note { font-size: 16px; letter-spacing: 0.06em; }
+  @media print {
+    body { padding: 0; }
+    .plaque { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <article class="plaque">
+    <p class="no">展品 No. 014</p>
+    <p class="title">门外那盏灯</p>
+    <p class="note">先加热再进门</p>
+  </article>
+</body>
+</html>

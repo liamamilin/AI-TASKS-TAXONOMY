@@ -1,0 +1,36 @@
+{
+  "delta_ms": -700,
+  "dropped": [
+    {
+      "originalIndex": 1,
+      "text": "片头"
+    }
+  ],
+  "overlaps": [
+    {
+      "a": 2,
+      "b": 3,
+      "overlapMs": 200
+    }
+  ],
+  "cues": [
+    {
+      "originalIndex": 2,
+      "start": 300,
+      "end": 2300,
+      "text": "小纸船出发了"
+    },
+    {
+      "originalIndex": 3,
+      "start": 2100,
+      "end": 3300,
+      "text": "风把它吹向窗边"
+    },
+    {
+      "originalIndex": 4,
+      "start": 4300,
+      "end": 6300,
+      "text": "<i>这是原样文字</i>"
+    }
+  ]
+}

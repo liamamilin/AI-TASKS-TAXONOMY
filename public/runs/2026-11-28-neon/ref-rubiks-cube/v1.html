@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubik's Cube 3D</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #141820; color: #eef2f7; font-family: system-ui, sans-serif; overflow: hidden; }
+  .ui {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(20, 26, 36, 0.88); border: 1px solid #303b4f; border-radius: 12px;
+    padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; align-items: center;
+    max-width: 96vw;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  button {
+    background: #253045; color: #fff; border: 1px solid #3d4f6e; border-radius: 6px;
+    padding: 6px 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  button:hover { background: #364766; }
+  .primary { background: #2b7fff; border-color: #4d94ff; }
+  .status { font-size: 13px; color: #9ec5fe; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+<div class="ui">
+  <div class="row" id="moveBtns"></div>
+  <div class="row">
+    <button class="primary" id="scrambleBtn">Scramble (12)</button>
+    <button class="primary" id="solveBtn">Auto Unscramble (500ms)</button>
+    <span class="status" id="status">Solved</span>
+  </div>
+</div>
+<script>
+(() => {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x141820);
+  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+  camera.position.set(5.2, 4.4, 5.8);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  document.body.appendChild(renderer.domElement);
+
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+  const l1 = new THREE.DirectionalLight(0xffffff, 0.85);
+  l1.position.set(8, 12, 10);
+  scene.add(l1);
+  const l2 = new THREE.DirectionalLight(0xd0e2ff, 0.35);
+  l2.position.set(-8, -6, -10);
+  scene.add(l2);
+
+  // Standard Rubik's colors: +X Red, -X Orange, +Y White, -Y Yellow, +Z Green, -Z Blue
+  const COLORS = {
+    px: 0xc41e3a, nx: 0xff5800,
+    py: 0xffffff, ny: 0xffd500,
+    pz: 0x009e60, nz: 0x0051ba,
+    in: 0x16181c
+  };
+
+  const cubies = [];
+  const cubeGroup = new THREE.Group();
+  scene.add(cubeGroup);
+  const geo = new THREE.BoxGeometry(0.94, 0.94, 0.94);
+
+  for (let x = -1; x <= 1; x++) {
+    for (let y = -1; y <= 1; y++) {
+      for (let z = -1; z <= 1; z++) {
+        const mats = [
+          new THREE.MeshStandardMaterial({ color: x === 1 ? COLORS.px : COLORS.in, roughness: 0.35 }),
+          new THREE.MeshStandardMaterial({ color: x === -1 ? COLORS.nx : COLORS.in, roughness: 0.35 }),
+          new THREE.MeshStandardMaterial({ color: y === 1 ? COLORS.py : COLORS.in, roughness: 0.35 }),
+          new THREE.MeshStandardMaterial({ color: y === -1 ? COLORS.ny : COLORS.in, roughness: 0.35 }),
+          new THREE.MeshStandardMaterial({ color: z === 1 ? COLORS.pz : COLORS.in, roughness: 0.35 }),
+          new THREE.MeshStandardMaterial({ color: z === -1 ? COLORS.nz : COLORS.in, roughness: 0.35 }),
+        ];
+        const m = new THREE.Mesh(geo, mats);
+        m.position.set(x, y, z);
+        m.userData.initPos = new THREE.Vector3(x, y, z);
+        m.userData.initQuat = new THREE.Quaternion();
+        cubeGroup.add(m);
+        cubies.push(m);
+      }
+    }
+  }
+
+  const MOVES = {
+    "U":  { axis: "y", layer:  1, dir: -1, inv: "U′" },
+    "U′": { axis: "y", layer:  1, dir:  1, inv: "U" },
+    "D":  { axis: "y", layer: -1, dir:  1, inv: "D′" },
+    "D′": { axis: "y", layer: -1, dir: -1, inv: "D" },
+    "L":  { axis: "x", layer: -1, dir:  1, inv: "L′" },
+    "L′": { axis: "x", layer: -1, dir: -1, inv: "L" },
+    "R":  { axis: "x", layer:  1, dir: -1, inv: "R′" },
+    "R′": { axis: "x", layer:  1, dir:  1, inv: "R" },
+    "F":  { axis: "z", layer:  1, dir: -1, inv: "F′" },
+    "F′": { axis: "z", layer:  1, dir:  1, inv: "F" },
+    "B":  { axis: "z", layer: -1, dir:  1, inv: "B′" },
+    "B′": { axis: "z", layer: -1, dir: -1, inv: "B" }
+  };
+
+  const history = [];
+  const queue = [];
+  let active = null;
+  let autoTimer = null;
+  const statusEl = document.getElementById("status");
+
+  function isSolved() {
+    const wp = new THREE.Vector3();
+    const wq = new THREE.Quaternion();
+    for (const c of cubies) {
+      c.getWorldPosition(wp);
+      c.getWorldQuaternion(wq);
+      if (wp.distanceTo(c.userData.initPos) > 0.05) return false;
+      if (Math.abs(wq.dot(c.userData.initQuat)) < 0.995) return false;
+    }
+    return true;
+  }
+
+  function updateStatus() {
+    statusEl.textContent = isSolved() ? "Solved" : `Scrambled (${history.length} moves)`;
+  }
+
+  function enqueueMove(name, record = true, duration = 220) {
+    queue.push({ name, record, duration });
+  }
+
+  function startNextMove() {
+    if (active || !queue.length) return;
+    const job = queue.shift();
+    const def = MOVES[job.name];
+    if (job.record) history.push(job.name);
+    const pivot = new THREE.Group();
+    cubeGroup.add(pivot);
+    const selected = cubies.filter((c) => Math.round(c.position[def.axis]) === def.layer);
+    selected.forEach((c) => pivot.attach(c));
+    active = { pivot, selected, axis: def.axis, target: def.dir * (Math.PI / 2), start: performance.now(), duration: job.duration };
+  }
+
+  function finishActiveMove() {
+    const { pivot, selected, axis, target } = active;
+    pivot.rotation[axis] = target;
+    pivot.updateMatrixWorld();
+    selected.forEach((c) => {
+      cubeGroup.attach(c);
+      c.position.set(Math.round(c.position.x), Math.round(c.position.y), Math.round(c.position.z));
+    });
+    cubeGroup.remove(pivot);
+    active = null;
+    updateStatus();
+  }
+
+  const moveBtns = document.getElementById("moveBtns");
+  Object.keys(MOVES).forEach((name) => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.onclick = () => {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      enqueueMove(name, true, 220);
+    };
+    moveBtns.appendChild(b);
+  });
+
+  document.getElementById("scrambleBtn").onclick = () => {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+    const names = Object.keys(MOVES);
+    for (let i = 0; i < 12; i++) {
+      enqueueMove(names[Math.floor(Math.random() * names.length)], true, 120);
+    }
+  };
+
+  document.getElementById("solveBtn").onclick = () => {
+    if (autoTimer) clearInterval(autoTimer);
+    if (!history.length) return;
+    const step = () => {
+      if (!history.length) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        return;
+      }
+      const lastMove = history.pop();
+      enqueueMove(MOVES[lastMove].inv, false, 240);
+    };
+    step();
+    autoTimer = setInterval(step, 500);
+  };
+
+  window.addEventListener("resize", () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  function animate(now) {
+    requestAnimationFrame(animate);
+    if (!active && queue.length) startNextMove();
+    if (active) {
+      const p = Math.min(1, (now - active.start) / active.duration);
+      const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      active.pivot.rotation[active.axis] = active.target * ease;
+      if (p >= 1) finishActiveMove();
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>

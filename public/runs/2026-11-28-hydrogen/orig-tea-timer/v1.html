@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泡茶计时板 — Hydrogen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; background: #f5f3ff; font-family: system-ui; padding: 16px; }
+  .card { width: min(100%, 440px); background: #fff; border: 1px solid #ddd6fe; border-radius: 14px; padding: 20px; }
+  .item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 10px; margin-top: 10px; }
+  button { padding: 6px 12px; border-radius: 7px; border: none; background: #6d28d9; color: #fff; cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>泡茶计时板</h1>
+  <div id="list"></div>
+  <p id="done" style="margin-top:14px;font-weight:700;color:#15803d;min-height:22px;"></p>
+</main>
+<script>
+(() => {
+  const st = [{ n: "烧水", r: 480, on: false, ok: false, end: 0 }, { n: "洗杯", r: 120, on: false, ok: false, end: 0 }, { n: "找茶叶", r: 60, on: false, ok: false, end: 0 }];
+  const fmt = (s) => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, "0")}`;
+  function render() {
+    document.getElementById("list").innerHTML = st.map((x, i) => `<div class="item"><span>${x.n}</span><strong id="t${i}">${fmt(x.r)}</strong><button data-i="${i}" ${x.on || x.ok ? "disabled" : ""}>${x.ok ? "完成" : x.on ? "走表中" : "开始"}</button></div>`).join("");
+    document.getElementById("done").textContent = st.every((x) => x.ok) ? "可以泡了" : "";
+  }
+  document.getElementById("list").onclick = (e) => {
+    const b = e.target.closest("button[data-i]"); if (!b) return;
+    const x = st[b.dataset.i]; if (x.on || x.ok) return; x.on = true; x.end = Date.now() + x.r * 1000; render();
+  };
+  setInterval(() => {
+    let ch = false; const now = Date.now();
+    st.forEach((x, i) => {
+      if (!x.on) return;
+      x.r = Math.max(0, (x.end - now) / 1000);
+      const el = document.getElementById("t" + i); if (el) el.textContent = fmt(x.r);
+      if (x.r <= 0) { x.on = false; x.ok = true; ch = true; }
+    });
+    if (ch) render();
+  }, 200);
+  render();
+})();
+</script>
+</body>
+</html>

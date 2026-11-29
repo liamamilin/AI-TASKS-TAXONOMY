@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>失物招领离线清洗台</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #f6f7f9; color: #1c2430; font-family: system-ui, sans-serif; line-height: 1.5; }
+  main { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .card { background: #fff; border: 1px solid #d8dee6; border-radius: 12px; padding: 16px; }
+  h1 { margin: 0 0 6px; font-size: 20px; }
+  h2 { margin: 0 0 10px; font-size: 16px; }
+  textarea { width: 100%; min-height: 140px; font-family: ui-monospace, monospace; font-size: 13px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button { padding: 7px 14px; border-radius: 8px; border: 1px solid #2563eb; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+  button.ghost { background: #fff; color: #2563eb; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
+  th { background: #f1f5f9; }
+  ul { margin: 0; padding-left: 20px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h1>失物招领离线数据清洗台（合成数据示例）</h1>
+    <textarea id="rawInput"></textarea>
+    <div class="actions">
+      <button id="cleanBtn" type="button">执行清洗</button>
+      <button id="dlCsv" class="ghost" type="button">下载 cleaned.csv</button>
+      <button id="dlIssues" class="ghost" type="button">下载 issues.json</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>规范化结果（按首次 id 出现排序，同 id 保留最后出现行）</h2>
+    <div class="table-wrap"><table id="outTable"><thead><tr><th>id</th><th>item</th><th>date</th><th>zone</th><th>count</th><th>采用源行</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="card">
+    <h2>问题与替代审计清单</h2>
+    <ul id="issuesList"></ul>
+  </section>
+</main>
+<script>
+(() => {
+  const DEFAULT_CSV = 'id,item,date,zone,count\n A01 ,"纸伞,蓝色",2026/04/01,东门,1\nA02,手套,2026-04-02,West,0\nA01,"纸伞,蓝色",2026-04-03,East,2\nA03,围巾,04/05/26,西门,\nA04,帽子,2026-02-30,北门,-1\n';
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = "", inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQ) {
+        if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') inQ = false;
+        else cell += ch;
+      } else {
+        if (ch === '"') inQ = true;
+        else if (ch === ",") { row.push(cell); cell = ""; }
+        else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+        else if (ch !== "\r") cell += ch;
+      }
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter((r) => !(r.length === 1 && r[0] === ""));
+  }
+
+  function escapeCSV(v) {
+    const s = v === null || v === undefined ? "" : String(v);
+    return /[",\n\r]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+  }
+
+  function normalizeDate(raw) {
+    const s = raw.trim();
+    const m = /^(\d{4})[-\/](\d{2})[-\/](\d{2})$/.exec(s);
+    if (!m) return { ok: false, val: "" };
+    const y = +m[1], mo = +m[2], d = +m[3];
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() + 1 !== mo || dt.getUTCDate() !== d) return { ok: false, val: "" };
+    return { ok: true, val: `${m[1]}-${m[2]}-${m[3]}` };
+  }
+
+  function normalizeZone(raw) {
+    const s = raw.trim();
+    if (s === "东门" || s === "East") return { ok: true, val: "East" };
+    if (s === "西门" || s === "West") return { ok: true, val: "West" };
+    return { ok: false, val: "unknown" };
+  }
+
+  function normalizeCount(raw) {
+    const s = raw.trim();
+    if (/^\d+$/.test(s)) return { ok: true, val: String(Number(s)) };
+    return { ok: false, val: "" };
+  }
+
+  let latest = { rows: [], issues: [], csvText: "" };
+
+  function runClean() {
+    const parsed = parseCSV(document.getElementById("rawInput").value);
+    const issues = [];
+    const order = [];
+    const byId = new Map();
+
+    for (let i = 1; i < parsed.length; i++) {
+      const srcLine = i + 1; // Header is line 1
+      const r = parsed[i];
+      const id = (r[0] || "").trim();
+      const item = (r[1] || "").trim();
+      const dRes = normalizeDate(r[2] || "");
+      const zRes = normalizeZone(r[3] || "");
+      const cRes = normalizeCount(r[4] || "");
+
+      if (!dRes.ok) issues.push({ type: "invalid_date", field: "date", original: r[2] || "", sourceLine: srcLine, id });
+      if (!zRes.ok) issues.push({ type: "unknown_zone", field: "zone", original: r[3] || "", sourceLine: srcLine, id });
+      if (!cRes.ok) issues.push({ type: "invalid_count", field: "count", original: r[4] || "", sourceLine: srcLine, id });
+
+      if (byId.has(id)) {
+        const prev = byId.get(id);
+        issues.push({ type: "duplicate_replaced", field: "id", id, replacedSourceLine: prev.sourceLine, keptSourceLine: srcLine });
+      } else {
+        order.push(id);
+      }
+      byId.set(id, { id, item, date: dRes.val, zone: zRes.val, count: cRes.val, sourceLine: srcLine });
+    }
+
+    const rows = order.map((id) => byId.get(id));
+    const lines = ["id,item,date,zone,count", ...rows.map((x) => [x.id, x.item, x.date, x.zone, x.count].map(escapeCSV).join(","))];
+    latest = { rows, issues, csvText: lines.join("\n") + "\n" };
+
+    const tbody = document.querySelector("#outTable tbody");
+    tbody.innerHTML = "";
+    for (const x of rows) {
+      const tr = document.createElement("tr");
+      [x.id, x.item, x.date, x.zone, x.count, String(x.sourceLine)].forEach((v) => {
+        const td = document.createElement("td");
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+
+    const ul = document.getElementById("issuesList");
+    ul.innerHTML = "";
+    for (const iss of issues) {
+      const li = document.createElement("li");
+      li.textContent = iss.type === "duplicate_replaced"
+        ? `重复 id=${iss.id}：保留源行 ${iss.keptSourceLine}，替代源行 ${iss.replacedSourceLine}`
+        : `源行 ${iss.sourceLine}（id=${iss.id}）字段 ${iss.field} 异常，原值="${iss.original}"`;
+      ul.appendChild(li);
+    }
+  }
+
+  function download(name, content, mime) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+    a.download = name;
+    a.click();
+  }
+
+  document.getElementById("rawInput").value = DEFAULT_CSV;
+  document.getElementById("cleanBtn").onclick = runClean;
+  document.getElementById("dlCsv").onclick = () => download("cleaned.csv", latest.csvText, "text/csv;charset=utf-8");
+  document.getElementById("dlIssues").onclick = () => download("issues.json", JSON.stringify({ issues: latest.issues }, null, 2), "application/json");
+  runClean();
+})();
+</script>
+</body>
+</html>

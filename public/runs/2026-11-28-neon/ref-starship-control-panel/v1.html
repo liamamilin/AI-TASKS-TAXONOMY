@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starship Control Panel (p5.js)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #040812; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+</head>
+<body>
+<script>
+let warp = 3.2;
+let redAlert = false;
+let shields = 88;
+let radarAngle = 0;
+let buttons = [];
+let blips = [];
+
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  textFont('monospace');
+  for (let i = 0; i < 9; i++) {
+    blips.push({ a: random(TWO_PI), r: random(0.2, 0.85), v: random(0.002, 0.006) });
+  }
+  layoutButtons();
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+  layoutButtons();
+}
+
+function layoutButtons() {
+  const bw = min(130, width * 0.2);
+  const bh = 36;
+  const y = height - 56;
+  const labels = ['WARP +', 'WARP -', 'RED ALERT', 'PULSE'];
+  const startX = (width - (labels.length * bw + (labels.length - 1) * 12)) / 2;
+  buttons = labels.map((label, i) => ({ x: startX + i * (bw + 12), y, w: bw, h: bh, label }));
+}
+
+function draw() {
+  background(redAlert ? color(22, 5, 10) : color(5, 11, 22));
+  const primary = redAlert ? color(255, 82, 82) : color(56, 217, 255);
+  const accent = redAlert ? color(255, 190, 90) : color(110, 255, 185);
+
+  // Outer LCARS-inspired console frame
+  noFill();
+  stroke(primary);
+  strokeWeight(2);
+  rect(16, 16, width - 32, height - 32, 16);
+
+  // Header
+  noStroke();
+  fill(primary);
+  textSize(15);
+  text(`USS ASTRAEA // BRIDGE HELM  |  WARP ${warp.toFixed(1)}  |  SHIELDS ${shields.toFixed(0)}%`, 32, 42);
+  textAlign(RIGHT);
+  text(redAlert ? 'CONDITION: RED ALERT' : 'CONDITION: NOMINAL', width - 32, 42);
+  textAlign(LEFT);
+
+  // Left: Tactical Radar
+  const radR = min(width * 0.2, height * 0.26, 150);
+  const rx = width * 0.26, ry = height * 0.45;
+  push();
+  translate(rx, ry);
+  noFill();
+  stroke(red(primary), green(primary), blue(primary), 120);
+  for (let k = 1; k <= 3; k++) circle(0, 0, (radR * 2 * k) / 3);
+  line(-radR, 0, radR, 0);
+  line(0, -radR, 0, radR);
+  radarAngle += 0.03 + warp * 0.005;
+  stroke(accent);
+  strokeWeight(2.5);
+  line(0, 0, cos(radarAngle) * radR, sin(radarAngle) * radR);
+  for (const b of blips) {
+    b.a += b.v;
+    const bx = cos(b.a) * radR * b.r;
+    const by = sin(b.a) * radR * b.r;
+    noStroke();
+    fill(accent);
+    circle(bx, by, 6);
+  }
+  pop();
+
+  // Right: Warp Core Harmonic Waveform & Telemetry Bars
+  const wx = width * 0.52, wy = height * 0.22, ww = width * 0.42, wh = height * 0.24;
+  noFill();
+  stroke(primary);
+  strokeWeight(1.5);
+  rect(wx, wy, ww, wh, 8);
+  beginShape();
+  stroke(accent);
+  strokeWeight(2);
+  for (let i = 0; i <= 80; i++) {
+    const px = wx + (i / 80) * ww;
+    const py = wy + wh / 2 + sin(i * 0.25 + frameCount * 0.08 * (1 + warp * 0.3)) * (wh * 0.32) * cos(i * 0.06);
+    vertex(px, py);
+  }
+  endShape();
+
+  // Telemetry bars
+  const bars = [
+    ['REACTOR', 0.45 + 0.1 * warp + 0.04 * sin(frameCount * 0.05)],
+    ['THRUST', min(1, warp / 9.9)],
+    ['SHIELDS', shields / 100],
+    ['NAV LOCK', 0.88 + 0.05 * cos(frameCount * 0.04)]
+  ];
+  const by0 = wy + wh + 24;
+  bars.forEach(([name, val], idx) => {
+    const y = by0 + idx * 32;
+    noStroke();
+    fill(primary);
+    textSize(12);
+    text(name, wx, y + 14);
+    fill(20, 35, 55);
+    rect(wx + 86, y + 3, ww - 86, 14, 4);
+    fill(accent);
+    rect(wx + 86, y + 3, (ww - 86) * constrain(val, 0.05, 1), 14, 4);
+  });
+
+  // Interactive Buttons
+  for (const b of buttons) {
+    const hover = mouseX >= b.x && mouseX <= b.x + b.w && mouseY >= b.y && mouseY <= b.y + b.h;
+    stroke(primary);
+    strokeWeight(1.5);
+    fill(hover ? color(red(primary), green(primary), blue(primary), 70) : color(12, 24, 42));
+    rect(b.x, b.y, b.w, b.h, 8);
+    noStroke();
+    fill(240);
+    textAlign(CENTER, CENTER);
+    textSize(12);
+    text(b.label, b.x + b.w / 2, b.y + b.h / 2);
+  }
+  textAlign(LEFT, BASELINE);
+}
+
+function mousePressed() {
+  for (const b of buttons) {
+    if (mouseX >= b.x && mouseX <= b.x + b.w && mouseY >= b.y && mouseY <= b.y + b.h) {
+      if (b.label === 'WARP +') warp = min(9.9, warp + 0.8);
+      if (b.label === 'WARP -') warp = max(0.0, warp - 0.8);
+      if (b.label === 'RED ALERT') redAlert = !redAlert;
+      if (b.label === 'PULSE') shields = min(100, shields + 5);
+    }
+  }
+}
+</script>
+</body>
+</html>
